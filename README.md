@@ -91,8 +91,13 @@ to reproduce it without REA), the verification standard, and how to submit chang
 
 ## License
 
-The documentation, diagrams, and original analysis (including the decoded EEPROM
-parameter map) are licensed under **[CC BY 4.0](LICENSE)** — use them for anything,
-including commercially, as long as you give credit. See the copyright note above
-before redistributing the raw `reverse-engineering/` artifacts, which are derivative
-works of Elecraft's firmware and are a separate question from this license.
+This repository is dual-licensed:
+
+- **Documentation, diagrams, and original analysis** (everything in `docs/`, this
+  README, and the decoded EEPROM parameter map) — **[CC BY 4.0](LICENSE)**. Use them
+  for anything, including commercially, as long as you give credit.
+- **The Ghidra scripts** in `reverse-engineering/scripts/` — **[GPL-3.0-or-later](reverse-engineering/scripts/LICENSE)**, since they're software.
+
+The raw `reverse-engineering/` disassembly, decompilation, and decoded binaries are a
+separate matter from either license: they are derivative works of Elecraft's firmware
+(see the copyright note above) — redistribute them at your own discretion.

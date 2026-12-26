@@ -1,3 +1,15 @@
+/*
+ * PX3 firmware reverse-engineering: Ghidra analysis script.
+ * Copyright (C) 2026 KW9D <https://github.com/ssamjung2>
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * This program is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation, either version 3 of the License, or (at your option)
+ * any later version. See the LICENSE file in this directory for the full text.
+ */
+
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.*;
 import ghidra.program.model.mem.*;

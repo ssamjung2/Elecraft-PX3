@@ -116,6 +116,10 @@ re-running anything.
 
 Please read the copyright note in the [README](README.md) before contributing. In short:
 
+- **Licensing of your contributions.** Docs, diagrams, and analysis are **CC BY 4.0**;
+  the Ghidra scripts in `reverse-engineering/scripts/` are **GPL-3.0-or-later**. By
+  contributing, you agree your changes are offered under whichever of these covers the
+  file you touched. Keep the SPDX header on each script.
 - **Do not** commit the original `px3m0148.hex` or any full firmware image. It's
   Elecraft's copyrighted work and is `.gitignore`d here.
 - The write-ups, diagrams, and the EEPROM map are original analysis. The **raw
