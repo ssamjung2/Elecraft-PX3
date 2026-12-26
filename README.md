@@ -88,3 +88,11 @@ disassembly from the HEX image.
 
 See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full REA analysis workflow (and how
 to reproduce it without REA), the verification standard, and how to submit changes.
+
+## License
+
+The documentation, diagrams, and original analysis (including the decoded EEPROM
+parameter map) are licensed under **[CC BY 4.0](LICENSE)** — use them for anything,
+including commercially, as long as you give credit. See the copyright note above
+before redistributing the raw `reverse-engineering/` artifacts, which are derivative
+works of Elecraft's firmware and are a separate question from this license.
