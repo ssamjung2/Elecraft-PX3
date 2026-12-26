@@ -71,13 +71,20 @@ dsPIC over a serial bus. See [USB, keyboard & text](06-usb-keyboard-and-text.md)
 Program flash, as it appears in the 01.48 image. The additive update checksum
 covers `0x0`–`0x557FE`.
 
-| Region (program addr) | Contents |
-| --- | --- |
-| `0x000000`–`0x000210` | Vectors; reset vector → application at `0x210`. |
-| `0x000210`–`0x02CDA8` | **Application** code (01.48). |
-| `0x02CDA8`–~`0x4FFFF` | Largely erased — free space for added code. |
-| ~`0x050000`–`0x055800` | Application constant data / strings / tables. |
-| `0x07FC000`+ | **Boot loader** v01.17 (separate program, own flash routines). |
+| Region (program addr) | Size (span · words) | Contents |
+| --- | --- | --- |
+| `0x000000`–`0x000210` | `0x210` · 264 words | Vectors; reset vector → application at `0x210`. |
+| `0x000210`–`0x02CDA8` | `0x2CB98` · ~91.6 Kwords | **Application** code (01.48). |
+| `0x02CDA8`–~`0x04FFFF` | ~`0x23258` · ~72 Kwords | Largely erased — free space for added code. |
+| ~`0x050000`–`0x055800` | `0x5800` · ~11.3 Kwords | Application constant data / strings / tables. |
+| `0x07FC000`+ | ≈ 32 KB image · ~10.9 Kwords | **Boot loader** v01.17 (separate program, own flash routines). |
+
+Sizes are given as the program-address span (hex) and the equivalent count of 24-bit
+instruction words. On this chip program memory advances **2 address units per
+instruction word**, and each word stores **3 bytes**, so raw flash used ≈ words × 3
+(e.g. the application is ~91.6 Kwords ≈ 268 KB). The update checksum range
+`0x0`–`0x557FE` is ~175 Kwords — the full application flash. The ~72 Kwords of erased
+space is the room available for added code (see the [modding guide](07-modding-guide.md)).
 
 Configuration and user data (menu settings, calibration, 50 messages, 50 macros)
 live off-chip in the I2C EEPROM, not in program flash — see
