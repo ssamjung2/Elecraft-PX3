@@ -44,7 +44,16 @@ The mass-storage functions, all under the MSD menu, are:
 | Export macros + messages | `XportMacr` | a file |
 | Import macros + messages | `ImportMacr` | reads it back |
 
-File timestamps come from a **real-time clock in the PX3** set through `MSD menu → Set Clock` (the firmware formats dates as `%.2d/%.2d/%.4d %.2d:%.2d:%.2d`). The MSD must be FAT32. Firmware itself can also be loaded from the stick — that path is the boot loader (separate write-up).
+File timestamps come from a **firmware-maintained calendar clock** (year / month /
+day / hour / minute / second), set through `MSD menu → Set Clock` (handler `0x119CC`);
+the firmware formats dates as `%.2d/%.2d/%.4d %.2d:%.2d:%.2d`. Note this is **not** the
+dsPIC's hardware RTCC peripheral — that block is never touched — and no external I²C RTC
+chip was found, so the clock is kept in software. That almost certainly means it does
+**not** survive power-off and has to be re-set each session (easy to confirm on the
+bench: set it, power-cycle, check). Its exact storage and tick source aren't pinned down
+(`0x119CC` lands in a region the saved disassembly didn't cover). The MSD must be FAT32.
+Firmware itself can also be loaded from the stick — that path is the boot loader
+(separate write-up).
 
 ## Keyboard operation
 

@@ -87,6 +87,18 @@ render, the calibrator generator, and the exact per-record framing of a download
 stream. For most feature mods you won't need these; for deep DSP changes you will, and
 a connected radio plus a logic analyzer is the faster route than more static analysis.
 
+**The clock, if you're thinking about a logger.** A QSO logger is a natural mod — the
+frequency/mode already arrive from the KX3, the FAT32 file-write path already exists
+(it's what config-save and screenshots use), and the firmware already has date/time
+*formatters* (`%04d-%02d-%02d`, `%02d:%02d:%02d`) and a `Set Clock` menu. The catch is
+the timestamp: the PX3's clock is a **software calendar clock**, not a hardware RTC (the
+dsPIC RTCC is unused and no RTC chip was found), so it almost certainly resets at
+power-off and would have to be re-set each session — or the log left un-timestamped and
+time added on the PC. Before building a logger, pin down three things that static
+analysis hasn't: where the clock fields live in RAM, what ticks them, and whether they
+persist (the `Set Clock` handler at `0x119CC` is the place to start, but it sits in a
+region the current disassembly didn't cover).
+
 ---
 
 *Previous: [← USB, keyboard & text](06-usb-keyboard-and-text.md) · [Back to README](../README.md)*
