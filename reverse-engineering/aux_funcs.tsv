@@ -1,0 +1,34 @@
+rom:7fc042	FUN_rom_7fc042	60	0	
+rom:7fc086	FUN_rom_7fc086	172	0	
+rom:7fc6a6	aux_7fc6a6	6300	1	
+rom:7fd2f4	aux_7fd2f4	392	1	
+rom:7fd3b8	aux_7fd3b8	1120	2	
+rom:7fd5e8	aux_7fd5e8	1292	2	
+rom:7fd86e	aux_7fd86e	172	1	rom:7fd5e8 
+rom:7fd8c4	aux_7fd8c4	1304	0	rom:7fe69a rom:7fe60c rom:7fd2f4 rom:7fde86 rom:7fe090 rom:7fddd0 rom:7fc6a6 rom:7fde0e rom:7fe6aa rom:7fdeb2 rom:7fdf28 rom:7fd86e rom:7fd3b8 rom:7fe6a2 rom:7fdc40 
+rom:7fdc40	FUN_rom_7fdc40	800	1	rom:7fdff8 rom:7fe69a rom:7fd5e8 rom:7fde0e rom:7fdeb2 rom:7fde6e rom:7fd3b8 
+rom:7fddd0	FUN_rom_7fddd0	124	1	
+rom:7fde0e	FUN_rom_7fde0e	192	2	
+rom:7fde6e	FUN_rom_7fde6e	48	1	
+rom:7fde86	FUN_rom_7fde86	88	2	
+rom:7fdeb2	FUN_rom_7fdeb2	236	2	rom:7fe69a 
+rom:7fdf28	FUN_rom_7fdf28	176	2	
+rom:7fdf80	aux_7fdf80	36	2	rom:7fde86 rom:7fdf28 
+rom:7fdf92	aux_7fdf92	40	0	rom:7fdf80 
+rom:7fdfa6	aux_7fdfa6	64	0	rom:7fdf80 
+rom:7fdfc6	aux_7fdfc6	100	0	
+rom:7fdff8	FUN_rom_7fdff8	304	1	
+rom:7fe090	FUN_rom_7fe090	1516	1	
+rom:7fe386	FUN_rom_7fe386	192	4	
+rom:7fe3e6	aux_7fe3e6	76	0	rom:7fe386 
+rom:7fe40c	FUN_rom_7fe40c	232	3	rom:7fe386 
+rom:7fe480	FUN_rom_7fe480	136	2	rom:7fe40c rom:7fe386 
+rom:7fe4c4	FUN_rom_7fe4c4	236	1	rom:7fe386 
+rom:7fe53a	FUN_rom_7fe53a	68	3	rom:7fe40c rom:7fe480 
+rom:7fe55c	FUN_rom_7fe55c	80	1	rom:7fe40c rom:7fe480 rom:7fe4c4 
+rom:7fe584	aux_7fe584	56	0	rom:7fe53a 
+rom:7fe5a0	FUN_rom_7fe5a0	216	1	rom:7fe53a rom:7fe55c 
+rom:7fe60c	FUN_rom_7fe60c	96	1	rom:7fe5a0 rom:7fe53a 
+rom:7fe69a	FUN_rom_7fe69a	16	3	
+rom:7fe6a2	vec_210	12	1	rom:000210 
+rom:7fe6aa	FUN_rom_7fe6aa	8	1	

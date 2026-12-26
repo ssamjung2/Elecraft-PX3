@@ -1,0 +1,16 @@
+# The original Elecraft firmware image — never publish.
+*.hex
+px3m0148.hex
+
+# Raw disassembly / decompilation / decoded binaries are derivative works of
+# Elecraft's copyrighted firmware. Un-comment the next line to ship only the
+# docs, diagrams, Ghidra scripts, and the EEPROM parameter map (recommended).
+# reverse-engineering/
+
+# But always keep the scripts (they regenerate everything above from the HEX)
+# and the parameter map (original analysis):
+!reverse-engineering/scripts/
+!reverse-engineering/eeprom_param_map.csv
+
+# macOS
+.DS_Store

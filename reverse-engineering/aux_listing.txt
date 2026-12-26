@@ -1,0 +1,8174 @@
+rom:7fc001	nopr
+rom:7fc003	and.w W14,#0x1f,W1
+rom:7fc005	nop
+rom:7fc007	ior.w W10,W0,W0
+rom:7fc009	nop
+rom:7fc00b	nop
+rom:7fc00d	nop
+rom:7fc00f	nop
+rom:7fc011	nop
+rom:7fc013	addc.w W14,W0,W0
+rom:7fc015	bra sa,0x7fc059
+rom:7fc017	bra sa,0x7fc073
+rom:7fc019	nop
+rom:7fc01b	bra oa,0x7fc01d
+rom:7fc01d	mpy W4*W5,ACCA,[W8],,W4,[W10]+=2,,W4
+rom:7fc020	mov.w #0x7f,W1
+rom:7fc022	rcall 0x7fc042
+rom:7fc024	mov.w #0x0,W0
+rom:7fc026	cp0.w W0
+rom:7fc028	bra z,0x7fc02e
+rom:7fc02a	call 0x000000
+rom:7fc02e	call 0x7fd8c4
+rom:7fc032	break
+rom:7fc034	reset
+rom:7fc036	mov.w #0x5c6,W0
+rom:7fc038	cp0.w W0
+rom:7fc03a	bra z,0x7fc040
+rom:7fc03c	mov.w #0x2ff,W0
+rom:7fc03e	mov.w W0,DSRPAG
+rom:7fc040	return
+rom:7fc042	mov.w W1,0x0054
+rom:7fc044	mov.w W0,W1
+rom:7fc046	clr.w W0
+rom:7fc048	bra 0x7fc07e
+rom:7fc04a	add.w W1,#0x2,W1
+rom:7fc04c	addc.w 0x0054
+rom:7fc04e	tblrdl.w [W1],W3
+rom:7fc050	add.w W1,#0x2,W1
+rom:7fc052	addc.w 0x0054
+rom:7fc054	tblrdl.w [W1],W5
+rom:7fc056	add.w W1,#0x2,W1
+rom:7fc059	nop
+rom:7fc05b	add.w W14,#0xb,W1
+rom:7fc05e	and.w #0x7f,W5
+rom:7fc060	mov.w W6,DSWPAG
+rom:7fc062	cp.b W5,#0x0
+rom:7fc064	bra nz,0x7fc076
+rom:7fc066	clr.b [W2]
+rom:7fc068	inc.w W2,W2
+rom:7fc06a	bra nc,0x7fc070
+rom:7fc06c	inc.w DSWPAG
+rom:7fc06e	bset.w W2,#0xf
+rom:7fc070	dec.w W3,W3
+rom:7fc072	bra gtu,0x7fc066
+rom:7fc074	bra 0x7fc07e
+rom:7fc076	cp.w W5,#0x1
+rom:7fc078	bra z,0x7fc07c
+rom:7fc07a	setm.w W4
+rom:7fc07c	rcall 0x7fc086
+rom:7fc07e	tblrdl.w [W1],W2
+rom:7fc080	cp0.w W2
+rom:7fc082	bra nz,0x7fc04a
+rom:7fc084	return
+rom:7fc086	btst.c W4,#0xd
+rom:7fc088	addc.w W2,#0x2,[W15]
+rom:7fc08a	bra nc,0x7fc0c4
+rom:7fc08c	mov.w W1,W5
+rom:7fc08e	tblrdl.b [W5++],[W2]
+rom:7fc090	inc.w W2,W2
+rom:7fc092	bra nc,0x7fc098
+rom:7fc094	inc.w DSWPAG
+rom:7fc096	bset.w W2,#0xf
+rom:7fc098	dec.w W3,W3
+rom:7fc09a	bra z,0x7fc0ba
+rom:7fc09c	tblrdl.b [W5--],[W2]
+rom:7fc09e	inc.w W2,W2
+rom:7fc0a0	bra nc,0x7fc0a6
+rom:7fc0a2	inc.w DSWPAG
+rom:7fc0a4	bset.w W2,#0xf
+rom:7fc0a6	dec.w W3,W3
+rom:7fc0a8	bra z,0x7fc0ba
+rom:7fc0aa	cp0.w W4
+rom:7fc0ac	bra z,0x7fc0ba
+rom:7fc0ae	tblrdh.b [W5],[W2]
+rom:7fc0b0	inc.w W2,W2
+rom:7fc0b2	bra nc,0x7fc0b8
+rom:7fc0b4	inc.w DSWPAG
+rom:7fc0b6	bset.w W2,#0xf
+rom:7fc0b8	dec.w W3,W3
+rom:7fc0ba	inc2.w W1,W1
+rom:7fc0bc	addc.w 0x0054
+rom:7fc0be	cp0.w W3
+rom:7fc0c0	bra nz,0x7fc086
+rom:7fc0c2	return
+rom:7fc0c4	tblrdl.w [W1],W5
+rom:7fc0c6	mov.b W5,[W2++]
+rom:7fc0c8	dec.w W3,W3
+rom:7fc0ca	bra z,0x7fc0ba
+rom:7fc0cc	lsr.w W5,#0x8,W5
+rom:7fc0ce	mov.b W5,[W2++]
+rom:7fc0d0	dec.w W3,W3
+rom:7fc0d2	bra z,0x7fc0ba
+rom:7fc0d4	cp0.w W4
+rom:7fc0d6	bra z,0x7fc0ba
+rom:7fc0d8	tblrdh.b [W1],[W2++]
+rom:7fc0da	bra 0x7fc0b8
+rom:7fc0dc	break
+rom:7fc0de	reset
+rom:7fc0e0	nop
+rom:7fc0e2	nop
+rom:7fc0e4	nop
+rom:7fc0e6	nop
+rom:7fc0e8	nop
+rom:7fc0ea	nop
+rom:7fc0ec	nop
+rom:7fc0ee	nop
+rom:7fc0f0	nop
+rom:7fc0f2	nop
+rom:7fc0f4	nop
+rom:7fc0f6	nop
+rom:7fc0f8	nop
+rom:7fc0fa	nop
+rom:7fc0fc	nop
+rom:7fc0fe	nop
+rom:7fc100	nop
+rom:7fc102	nop
+rom:7fc104	nop
+rom:7fc106	nop
+rom:7fc108	nop
+rom:7fc10a	nop
+rom:7fc10c	nop
+rom:7fc10e	nop
+rom:7fc110	nop
+rom:7fc112	nop
+rom:7fc114	nop
+rom:7fc116	nop
+rom:7fc118	nop
+rom:7fc11a	nop
+rom:7fc11c	nop
+rom:7fc11e	nop
+rom:7fc120	nop
+rom:7fc122	nop
+rom:7fc124	nop
+rom:7fc126	nop
+rom:7fc128	nop
+rom:7fc12a	nop
+rom:7fc12c	nop
+rom:7fc12e	nop
+rom:7fc130	nop
+rom:7fc132	nop
+rom:7fc134	nop
+rom:7fc136	nop
+rom:7fc138	nop
+rom:7fc13a	nop
+rom:7fc13c	nop
+rom:7fc13e	nop
+rom:7fc140	nop
+rom:7fc142	nop
+rom:7fc144	nop
+rom:7fc146	nop
+rom:7fc148	nop
+rom:7fc14a	nop
+rom:7fc14c	nop
+rom:7fc14e	nop
+rom:7fc150	nop
+rom:7fc152	nop
+rom:7fc154	nop
+rom:7fc156	nop
+rom:7fc158	nop
+rom:7fc15a	nop
+rom:7fc15c	nop
+rom:7fc15e	nop
+rom:7fc160	nop
+rom:7fc162	nop
+rom:7fc164	nop
+rom:7fc166	nop
+rom:7fc168	nop
+rom:7fc16a	nop
+rom:7fc16c	nop
+rom:7fc16e	nop
+rom:7fc170	nop
+rom:7fc172	nop
+rom:7fc174	nop
+rom:7fc176	nop
+rom:7fc178	nop
+rom:7fc17a	nop
+rom:7fc17c	nop
+rom:7fc17e	nop
+rom:7fc180	nop
+rom:7fc182	nop
+rom:7fc184	nop
+rom:7fc186	nop
+rom:7fc188	nop
+rom:7fc18a	nop
+rom:7fc18c	nop
+rom:7fc18e	nop
+rom:7fc190	nop
+rom:7fc192	nop
+rom:7fc194	nop
+rom:7fc196	nop
+rom:7fc198	nop
+rom:7fc19a	nop
+rom:7fc19c	nop
+rom:7fc19e	nop
+rom:7fc1a0	nop
+rom:7fc1a2	nop
+rom:7fc1a4	nop
+rom:7fc1a6	nop
+rom:7fc1a8	nop
+rom:7fc1aa	nop
+rom:7fc1ac	nop
+rom:7fc1ae	nop
+rom:7fc1b0	nop
+rom:7fc1b2	nop
+rom:7fc1b4	nop
+rom:7fc1b6	nop
+rom:7fc1b8	nop
+rom:7fc1ba	nop
+rom:7fc1bc	nop
+rom:7fc1be	nop
+rom:7fc1c0	nop
+rom:7fc1c2	nop
+rom:7fc1c4	nop
+rom:7fc1c6	nop
+rom:7fc1c8	nop
+rom:7fc1ca	nop
+rom:7fc1cc	nop
+rom:7fc1ce	nop
+rom:7fc1d0	nop
+rom:7fc1d2	nop
+rom:7fc1d4	nop
+rom:7fc1d6	nop
+rom:7fc1d8	nop
+rom:7fc1da	nop
+rom:7fc1dc	nop
+rom:7fc1de	nop
+rom:7fc1e0	nop
+rom:7fc1e2	nop
+rom:7fc1e4	nop
+rom:7fc1e6	nop
+rom:7fc1e8	nop
+rom:7fc1ea	nop
+rom:7fc1ec	nop
+rom:7fc1ee	nop
+rom:7fc1f0	nop
+rom:7fc1f2	nop
+rom:7fc1f4	nop
+rom:7fc1f6	nop
+rom:7fc1f8	nop
+rom:7fc1fa	nop
+rom:7fc1fc	nop
+rom:7fc1fe	nop
+rom:7fc200	nop
+rom:7fc202	nop
+rom:7fc204	nop
+rom:7fc206	nop
+rom:7fc208	nop
+rom:7fc20a	nop
+rom:7fc20c	nop
+rom:7fc20e	nop
+rom:7fc210	nop
+rom:7fc212	nop
+rom:7fc214	nop
+rom:7fc216	nop
+rom:7fc218	nop
+rom:7fc21a	nop
+rom:7fc21c	nop
+rom:7fc21e	nop
+rom:7fc220	nop
+rom:7fc222	nop
+rom:7fc224	nop
+rom:7fc226	nop
+rom:7fc228	nop
+rom:7fc22a	nop
+rom:7fc22c	nop
+rom:7fc22e	nop
+rom:7fc230	nop
+rom:7fc232	nop
+rom:7fc234	nop
+rom:7fc236	nop
+rom:7fc238	nop
+rom:7fc23a	nop
+rom:7fc23c	nop
+rom:7fc23e	nop
+rom:7fc240	nop
+rom:7fc242	nop
+rom:7fc244	nop
+rom:7fc246	nop
+rom:7fc248	nop
+rom:7fc24a	nop
+rom:7fc24c	nop
+rom:7fc24e	nop
+rom:7fc250	nop
+rom:7fc252	nop
+rom:7fc254	nop
+rom:7fc256	nop
+rom:7fc258	nop
+rom:7fc25a	nop
+rom:7fc25c	nop
+rom:7fc25e	nop
+rom:7fc260	nop
+rom:7fc262	nop
+rom:7fc264	nop
+rom:7fc266	nop
+rom:7fc268	nop
+rom:7fc26a	nop
+rom:7fc26c	nop
+rom:7fc26e	nop
+rom:7fc270	nop
+rom:7fc272	nop
+rom:7fc274	nop
+rom:7fc276	nop
+rom:7fc278	nop
+rom:7fc27a	nop
+rom:7fc27c	nop
+rom:7fc27e	nop
+rom:7fc280	nop
+rom:7fc282	nop
+rom:7fc284	nop
+rom:7fc286	nop
+rom:7fc288	nop
+rom:7fc28a	nop
+rom:7fc28c	nop
+rom:7fc28e	nop
+rom:7fc290	nop
+rom:7fc292	nop
+rom:7fc294	nop
+rom:7fc296	nop
+rom:7fc298	nop
+rom:7fc29a	nop
+rom:7fc29c	nop
+rom:7fc29e	nop
+rom:7fc2a0	nop
+rom:7fc2a2	nop
+rom:7fc2a4	nop
+rom:7fc2a6	nop
+rom:7fc2a8	nop
+rom:7fc2aa	nop
+rom:7fc2ac	nop
+rom:7fc2ae	nop
+rom:7fc2b0	nop
+rom:7fc2b2	nop
+rom:7fc2b4	nop
+rom:7fc2b6	nop
+rom:7fc2b8	nop
+rom:7fc2ba	nop
+rom:7fc2bc	nop
+rom:7fc2be	nop
+rom:7fc2c0	nop
+rom:7fc2c2	nop
+rom:7fc2c4	nop
+rom:7fc2c6	nop
+rom:7fc2c8	nop
+rom:7fc2ca	nop
+rom:7fc2cc	nop
+rom:7fc2ce	nop
+rom:7fc2d0	nop
+rom:7fc2d2	nop
+rom:7fc2d4	nop
+rom:7fc2d6	nop
+rom:7fc2d8	nop
+rom:7fc2da	nop
+rom:7fc2dc	nop
+rom:7fc2de	nop
+rom:7fc2e0	nop
+rom:7fc2e2	nop
+rom:7fc2e4	nop
+rom:7fc2e6	nop
+rom:7fc2e8	nop
+rom:7fc2ea	nop
+rom:7fc2ec	nop
+rom:7fc2ee	nop
+rom:7fc2f0	nop
+rom:7fc2f2	nop
+rom:7fc2f4	nop
+rom:7fc2f6	nop
+rom:7fc2f8	nop
+rom:7fc2fa	nop
+rom:7fc2fc	nop
+rom:7fc2fe	nop
+rom:7fc300	nop
+rom:7fc302	nop
+rom:7fc304	nop
+rom:7fc306	nop
+rom:7fc308	nop
+rom:7fc30a	nop
+rom:7fc30c	nop
+rom:7fc30e	nop
+rom:7fc310	nop
+rom:7fc312	nop
+rom:7fc314	nop
+rom:7fc316	nop
+rom:7fc318	nop
+rom:7fc31a	nop
+rom:7fc31c	nop
+rom:7fc31e	nop
+rom:7fc320	nop
+rom:7fc322	nop
+rom:7fc324	nop
+rom:7fc326	nop
+rom:7fc328	nop
+rom:7fc32a	nop
+rom:7fc32c	nop
+rom:7fc32e	nop
+rom:7fc330	nop
+rom:7fc332	nop
+rom:7fc334	nop
+rom:7fc336	nop
+rom:7fc338	nop
+rom:7fc33a	nop
+rom:7fc33c	nop
+rom:7fc33e	nop
+rom:7fc340	nop
+rom:7fc342	nop
+rom:7fc344	nop
+rom:7fc346	nop
+rom:7fc348	nop
+rom:7fc34a	nop
+rom:7fc34c	nop
+rom:7fc34e	nop
+rom:7fc350	nop
+rom:7fc352	nop
+rom:7fc354	nop
+rom:7fc356	nop
+rom:7fc358	nop
+rom:7fc35a	nop
+rom:7fc35c	nop
+rom:7fc35e	nop
+rom:7fc360	nop
+rom:7fc362	nop
+rom:7fc364	nop
+rom:7fc366	nop
+rom:7fc368	nop
+rom:7fc36a	nop
+rom:7fc36c	nop
+rom:7fc36e	nop
+rom:7fc370	nop
+rom:7fc372	nop
+rom:7fc374	nop
+rom:7fc376	nop
+rom:7fc378	nop
+rom:7fc37a	nop
+rom:7fc37c	nop
+rom:7fc37e	nop
+rom:7fc380	nop
+rom:7fc382	nop
+rom:7fc384	nop
+rom:7fc386	nop
+rom:7fc388	nop
+rom:7fc38a	nop
+rom:7fc38c	nop
+rom:7fc38e	nop
+rom:7fc390	nop
+rom:7fc392	nop
+rom:7fc394	nop
+rom:7fc396	nop
+rom:7fc398	nop
+rom:7fc39a	nop
+rom:7fc39c	nop
+rom:7fc39e	nop
+rom:7fc3a0	nop
+rom:7fc3a2	nop
+rom:7fc3a4	nop
+rom:7fc3a6	nop
+rom:7fc3a8	nop
+rom:7fc3aa	nop
+rom:7fc3ac	nop
+rom:7fc3ae	nop
+rom:7fc3b0	nop
+rom:7fc3b2	nop
+rom:7fc3b4	nop
+rom:7fc3b6	nop
+rom:7fc3b8	nop
+rom:7fc3ba	nop
+rom:7fc3bc	nop
+rom:7fc3be	nop
+rom:7fc3c0	nop
+rom:7fc3c2	nop
+rom:7fc3c4	nop
+rom:7fc3c6	nop
+rom:7fc3c8	nop
+rom:7fc3ca	nop
+rom:7fc3cc	nop
+rom:7fc3ce	nop
+rom:7fc3d0	nop
+rom:7fc3d2	nop
+rom:7fc3d4	nop
+rom:7fc3d6	nop
+rom:7fc3d8	nop
+rom:7fc3da	nop
+rom:7fc3dc	nop
+rom:7fc3de	nop
+rom:7fc3e0	nop
+rom:7fc3e2	nop
+rom:7fc3e4	nop
+rom:7fc3e6	nop
+rom:7fc3e8	nop
+rom:7fc3ea	nop
+rom:7fc3ec	nop
+rom:7fc3ee	nop
+rom:7fc3f0	nop
+rom:7fc3f2	nop
+rom:7fc3f4	nop
+rom:7fc3f6	nop
+rom:7fc3f8	nop
+rom:7fc3fa	nop
+rom:7fc3fc	nop
+rom:7fc3fe	nop
+rom:7fc400	nop
+rom:7fc402	nop
+rom:7fc404	nop
+rom:7fc406	nop
+rom:7fc408	nop
+rom:7fc40a	nop
+rom:7fc40c	nop
+rom:7fc40e	nop
+rom:7fc410	nop
+rom:7fc412	nop
+rom:7fc414	nop
+rom:7fc416	nop
+rom:7fc418	nop
+rom:7fc41a	nop
+rom:7fc41c	nop
+rom:7fc41e	nop
+rom:7fc420	nop
+rom:7fc422	nop
+rom:7fc424	nop
+rom:7fc426	nop
+rom:7fc428	nop
+rom:7fc42a	nop
+rom:7fc42c	nop
+rom:7fc42e	nop
+rom:7fc430	nop
+rom:7fc432	nop
+rom:7fc434	nop
+rom:7fc436	nop
+rom:7fc438	nop
+rom:7fc43a	nop
+rom:7fc43c	nop
+rom:7fc43e	nop
+rom:7fc440	nop
+rom:7fc442	nop
+rom:7fc444	nop
+rom:7fc446	nop
+rom:7fc448	nop
+rom:7fc44a	nop
+rom:7fc44c	nop
+rom:7fc44e	nop
+rom:7fc450	nop
+rom:7fc452	nop
+rom:7fc454	nop
+rom:7fc456	nop
+rom:7fc458	nop
+rom:7fc45a	nop
+rom:7fc45c	nop
+rom:7fc45e	nop
+rom:7fc460	nop
+rom:7fc462	nop
+rom:7fc464	nop
+rom:7fc466	nop
+rom:7fc468	nop
+rom:7fc46a	nop
+rom:7fc46c	nop
+rom:7fc46e	nop
+rom:7fc470	nop
+rom:7fc472	nop
+rom:7fc474	nop
+rom:7fc476	nop
+rom:7fc478	nop
+rom:7fc47a	nop
+rom:7fc47c	nop
+rom:7fc47e	nop
+rom:7fc480	nop
+rom:7fc482	nop
+rom:7fc484	nop
+rom:7fc486	nop
+rom:7fc488	nop
+rom:7fc48a	nop
+rom:7fc48c	nop
+rom:7fc48e	nop
+rom:7fc490	nop
+rom:7fc492	nop
+rom:7fc494	nop
+rom:7fc496	nop
+rom:7fc498	nop
+rom:7fc49a	nop
+rom:7fc49c	nop
+rom:7fc49e	nop
+rom:7fc4a0	nop
+rom:7fc4a2	nop
+rom:7fc4a4	nop
+rom:7fc4a6	nop
+rom:7fc4a8	nop
+rom:7fc4aa	nop
+rom:7fc4ac	nop
+rom:7fc4ae	nop
+rom:7fc4b0	nop
+rom:7fc4b2	nop
+rom:7fc4b4	nop
+rom:7fc4b6	nop
+rom:7fc4b8	nop
+rom:7fc4ba	nop
+rom:7fc4bc	nop
+rom:7fc4be	nop
+rom:7fc4c0	nop
+rom:7fc4c2	nop
+rom:7fc4c4	nop
+rom:7fc4c6	nop
+rom:7fc4c8	nop
+rom:7fc4ca	nop
+rom:7fc4cc	nop
+rom:7fc4ce	nop
+rom:7fc4d0	nop
+rom:7fc4d2	nop
+rom:7fc4d4	nop
+rom:7fc4d6	nop
+rom:7fc4d8	nop
+rom:7fc4da	nop
+rom:7fc4dc	nop
+rom:7fc4de	nop
+rom:7fc4e0	nop
+rom:7fc4e2	nop
+rom:7fc4e4	nop
+rom:7fc4e6	nop
+rom:7fc4e8	nop
+rom:7fc4ea	nop
+rom:7fc4ec	nop
+rom:7fc4ee	nop
+rom:7fc4f0	nop
+rom:7fc4f2	nop
+rom:7fc4f4	nop
+rom:7fc4f6	nop
+rom:7fc4f8	nop
+rom:7fc4fa	nop
+rom:7fc4fc	nop
+rom:7fc4fe	nop
+rom:7fc500	nop
+rom:7fc502	nop
+rom:7fc504	nop
+rom:7fc506	nop
+rom:7fc508	nop
+rom:7fc50a	nop
+rom:7fc50c	nop
+rom:7fc50e	nop
+rom:7fc510	nop
+rom:7fc512	nop
+rom:7fc514	nop
+rom:7fc516	nop
+rom:7fc518	nop
+rom:7fc51a	nop
+rom:7fc51c	nop
+rom:7fc51e	nop
+rom:7fc520	nop
+rom:7fc522	nop
+rom:7fc524	nop
+rom:7fc526	nop
+rom:7fc528	nop
+rom:7fc52a	nop
+rom:7fc52c	nop
+rom:7fc52e	nop
+rom:7fc530	nop
+rom:7fc532	nop
+rom:7fc534	nop
+rom:7fc536	nop
+rom:7fc538	nop
+rom:7fc53a	nop
+rom:7fc53c	nop
+rom:7fc53e	nop
+rom:7fc540	nop
+rom:7fc542	nop
+rom:7fc544	nop
+rom:7fc546	nop
+rom:7fc548	nop
+rom:7fc54a	nop
+rom:7fc54c	nop
+rom:7fc54e	nop
+rom:7fc550	nop
+rom:7fc552	nop
+rom:7fc554	nop
+rom:7fc556	nop
+rom:7fc558	nop
+rom:7fc55a	nop
+rom:7fc55c	nop
+rom:7fc55e	nop
+rom:7fc560	nop
+rom:7fc562	nop
+rom:7fc564	nop
+rom:7fc566	nop
+rom:7fc568	nop
+rom:7fc56a	nop
+rom:7fc56c	nop
+rom:7fc56e	nop
+rom:7fc570	nop
+rom:7fc572	nop
+rom:7fc574	nop
+rom:7fc576	nop
+rom:7fc578	nop
+rom:7fc57a	nop
+rom:7fc57c	nop
+rom:7fc57e	nop
+rom:7fc580	nop
+rom:7fc582	nop
+rom:7fc584	nop
+rom:7fc586	nop
+rom:7fc588	nop
+rom:7fc58a	nop
+rom:7fc58c	nop
+rom:7fc58e	nop
+rom:7fc590	nop
+rom:7fc592	nop
+rom:7fc594	nop
+rom:7fc596	nop
+rom:7fc598	nop
+rom:7fc59a	nop
+rom:7fc59c	nop
+rom:7fc59e	nop
+rom:7fc5a0	nop
+rom:7fc5a2	nop
+rom:7fc5a4	nop
+rom:7fc5a6	nop
+rom:7fc5a8	nop
+rom:7fc5aa	nop
+rom:7fc5ac	nop
+rom:7fc5ae	nop
+rom:7fc5b0	nop
+rom:7fc5b2	nop
+rom:7fc5b4	nop
+rom:7fc5b6	nop
+rom:7fc5b8	nop
+rom:7fc5ba	nop
+rom:7fc5bc	nop
+rom:7fc5be	nop
+rom:7fc5c0	nop
+rom:7fc5c2	nop
+rom:7fc5c4	nop
+rom:7fc5c6	nop
+rom:7fc5c8	nop
+rom:7fc5ca	nop
+rom:7fc5cc	nop
+rom:7fc5ce	nop
+rom:7fc5d0	nop
+rom:7fc5d2	nop
+rom:7fc5d4	nop
+rom:7fc5d6	nop
+rom:7fc5d8	nop
+rom:7fc5da	nop
+rom:7fc5dc	nop
+rom:7fc5de	nop
+rom:7fc5e0	nop
+rom:7fc5e2	nop
+rom:7fc5e4	nop
+rom:7fc5e6	nop
+rom:7fc5e8	nop
+rom:7fc5ea	nop
+rom:7fc5ec	nop
+rom:7fc5ee	nop
+rom:7fc5f0	nop
+rom:7fc5f2	nop
+rom:7fc5f4	nop
+rom:7fc5f6	nop
+rom:7fc5f8	nop
+rom:7fc5fa	nop
+rom:7fc5fc	nop
+rom:7fc5fe	nop
+rom:7fc600	nop
+rom:7fc602	nop
+rom:7fc604	nop
+rom:7fc606	nop
+rom:7fc608	nop
+rom:7fc60a	nop
+rom:7fc60c	nop
+rom:7fc60e	nop
+rom:7fc610	nop
+rom:7fc612	nop
+rom:7fc614	nop
+rom:7fc616	nop
+rom:7fc618	nop
+rom:7fc61a	nop
+rom:7fc61c	nop
+rom:7fc61e	nop
+rom:7fc620	nop
+rom:7fc622	nop
+rom:7fc624	nop
+rom:7fc626	nop
+rom:7fc628	nop
+rom:7fc62a	nop
+rom:7fc62c	nop
+rom:7fc62e	nop
+rom:7fc630	nop
+rom:7fc632	nop
+rom:7fc634	nop
+rom:7fc636	nop
+rom:7fc638	nop
+rom:7fc63a	nop
+rom:7fc63c	nop
+rom:7fc63e	nop
+rom:7fc640	nop
+rom:7fc642	nop
+rom:7fc644	nop
+rom:7fc646	nop
+rom:7fc648	nop
+rom:7fc64a	nop
+rom:7fc64c	nop
+rom:7fc64e	nop
+rom:7fc650	nop
+rom:7fc652	nop
+rom:7fc654	nop
+rom:7fc656	nop
+rom:7fc658	nop
+rom:7fc65a	nop
+rom:7fc65c	nop
+rom:7fc65e	nop
+rom:7fc660	nop
+rom:7fc662	nop
+rom:7fc664	nop
+rom:7fc666	nop
+rom:7fc668	nop
+rom:7fc66a	nop
+rom:7fc66c	nop
+rom:7fc66e	nop
+rom:7fc670	nop
+rom:7fc672	nop
+rom:7fc674	nop
+rom:7fc676	nop
+rom:7fc678	nop
+rom:7fc67a	nop
+rom:7fc67c	nop
+rom:7fc67e	nop
+rom:7fc680	nop
+rom:7fc682	nop
+rom:7fc684	nop
+rom:7fc686	nop
+rom:7fc688	nop
+rom:7fc68a	nop
+rom:7fc68c	nop
+rom:7fc68e	nop
+rom:7fc690	nop
+rom:7fc692	nop
+rom:7fc694	nop
+rom:7fc696	nop
+rom:7fc698	nop
+rom:7fc69a	nop
+rom:7fc69c	nop
+rom:7fc69e	nop
+rom:7fc6a0	nop
+rom:7fc6a2	nop
+rom:7fc6a4	nop
+rom:7fc6a6	lnk #0xa
+rom:7fc6a8	mov.w #0xe54,W0
+rom:7fc6aa	mov.w [W0],W1
+rom:7fc6ac	mov.w #0xfffd,W0
+rom:7fc6ae	and.w W1,W0,W1
+rom:7fc6b0	mov.w #0xe54,W0
+rom:7fc6b2	mov.w W1,[W0]
+rom:7fc6b4	mov.w #0xe54,W0
+rom:7fc6b6	mov.w [W0],W1
+rom:7fc6b8	mov.w #0xfffe,W0
+rom:7fc6ba	and.w W1,W0,W1
+rom:7fc6bc	mov.w #0xe54,W0
+rom:7fc6be	mov.w W1,[W0]
+rom:7fc6c0	mov.w #0x2,W1
+rom:7fc6c2	mov.w #0xe32,W0
+rom:7fc6c4	mov.w W1,[W0]
+rom:7fc6c6	mov.w #0xe64,W0
+rom:7fc6c8	mov.w [W0],W1
+rom:7fc6ca	mov.w #0xfffd,W0
+rom:7fc6cc	and.w W1,W0,W1
+rom:7fc6ce	mov.w #0xe64,W0
+rom:7fc6d0	mov.w W1,[W0]
+rom:7fc6d2	mov.w #0xe64,W0
+rom:7fc6d4	mov.w [W0],W1
+rom:7fc6d6	mov.w #0x4003,W0
+rom:7fc6d8	ior.w W1,W0,W1
+rom:7fc6da	mov.w #0xe64,W0
+rom:7fc6dc	mov.w W1,[W0]
+rom:7fc6de	mov.w #0x4000,W1
+rom:7fc6e0	mov.w #0xe32,W0
+rom:7fc6e2	mov.w W1,[W0]
+rom:7fc6e4	mov.w #0xe64,W0
+rom:7fc6e6	mov.w [W0],W1
+rom:7fc6e8	mov.w #0xbfff,W0
+rom:7fc6ea	and.w W1,W0,W1
+rom:7fc6ec	mov.w #0xe64,W0
+rom:7fc6ee	mov.w W1,[W0]
+rom:7fc6f0	mov.w #0xe64,W0
+rom:7fc6f2	mov.w [W0],W1
+rom:7fc6f4	mov.w #0xbfff,W0
+rom:7fc6f6	and.w W1,W0,W1
+rom:7fc6f8	mov.w #0xe64,W0
+rom:7fc6fa	mov.w W1,[W0]
+rom:7fc6fc	mov.w #0xe64,W0
+rom:7fc6fe	mov.w [W0],W1
+rom:7fc700	mov.w #0xbfff,W0
+rom:7fc702	and.w W1,W0,W1
+rom:7fc704	mov.w #0xe64,W0
+rom:7fc706	mov.w W1,[W0]
+rom:7fc708	mov.w #0xe64,W0
+rom:7fc70a	mov.w [W0],W1
+rom:7fc70c	mov.w #0xbfff,W0
+rom:7fc70e	and.w W1,W0,W1
+rom:7fc710	mov.w #0xe64,W0
+rom:7fc712	mov.w W1,[W0]
+rom:7fc714	mov.w #0xe64,W0
+rom:7fc716	mov.w [W0],W1
+rom:7fc718	mov.w #0xbfff,W0
+rom:7fc71a	and.w W1,W0,W1
+rom:7fc71c	mov.w #0xe64,W0
+rom:7fc71e	mov.w W1,[W0]
+rom:7fc720	mov.w #0xe64,W0
+rom:7fc722	mov.w [W0],W1
+rom:7fc724	mov.w #0xbfff,W0
+rom:7fc726	and.w W1,W0,W1
+rom:7fc728	mov.w #0xe64,W0
+rom:7fc72a	mov.w W1,[W0]
+rom:7fc72c	mov.w #0xe64,W0
+rom:7fc72e	mov.w [W0],W1
+rom:7fc730	mov.w #0x4003,W0
+rom:7fc732	ior.w W1,W0,W1
+rom:7fc734	mov.w #0xe64,W0
+rom:7fc736	mov.w W1,[W0]
+rom:7fc738	mov.w #0x4,W1
+rom:7fc73a	mov.w #0xe32,W0
+rom:7fc73c	mov.w W1,[W0]
+rom:7fc73e	mov.w #0xe64,W0
+rom:7fc740	mov.w [W0],W1
+rom:7fc742	mov.w #0xfffd,W0
+rom:7fc744	and.w W1,W0,W1
+rom:7fc746	mov.w #0xe64,W0
+rom:7fc748	mov.w W1,[W0]
+rom:7fc74a	mov.w #0xe64,W0
+rom:7fc74c	mov.w [W0],W1
+rom:7fc74e	mov.w #0x4003,W0
+rom:7fc750	ior.w W1,W0,W1
+rom:7fc752	mov.w #0xe64,W0
+rom:7fc754	mov.w W1,[W0]
+rom:7fc756	clr.w W1
+rom:7fc758	mov.w #0xe32,W0
+rom:7fc75a	mov.w W1,[W0]
+rom:7fc75c	mov.w #0xe64,W0
+rom:7fc75e	mov.w [W0],W1
+rom:7fc760	mov.w #0xbfff,W0
+rom:7fc762	and.w W1,W0,W1
+rom:7fc764	mov.w #0xe64,W0
+rom:7fc766	mov.w W1,[W0]
+rom:7fc768	mov.w #0xe64,W0
+rom:7fc76a	mov.w [W0],W1
+rom:7fc76c	mov.w #0xbfff,W0
+rom:7fc76e	and.w W1,W0,W1
+rom:7fc770	mov.w #0xe64,W0
+rom:7fc772	mov.w W1,[W0]
+rom:7fc774	mov.w #0xe64,W0
+rom:7fc776	mov.w [W0],W1
+rom:7fc778	mov.w #0xbfff,W0
+rom:7fc77a	and.w W1,W0,W1
+rom:7fc77c	mov.w #0xe64,W0
+rom:7fc77e	mov.w W1,[W0]
+rom:7fc780	mov.w #0xe64,W0
+rom:7fc782	mov.w [W0],W1
+rom:7fc784	mov.w #0xbfff,W0
+rom:7fc786	and.w W1,W0,W1
+rom:7fc788	mov.w #0xe64,W0
+rom:7fc78a	mov.w W1,[W0]
+rom:7fc78c	mov.w #0xe64,W0
+rom:7fc78e	mov.w [W0],W1
+rom:7fc790	mov.w #0xbfff,W0
+rom:7fc792	and.w W1,W0,W1
+rom:7fc794	mov.w #0xe64,W0
+rom:7fc796	mov.w W1,[W0]
+rom:7fc798	mov.w #0xe64,W0
+rom:7fc79a	mov.w [W0],W1
+rom:7fc79c	mov.w #0xbfff,W0
+rom:7fc79e	and.w W1,W0,W1
+rom:7fc7a0	mov.w #0xe64,W0
+rom:7fc7a2	mov.w W1,[W0]
+rom:7fc7a4	mov.w #0xe64,W0
+rom:7fc7a6	mov.w [W0],W1
+rom:7fc7a8	mov.w #0x4003,W0
+rom:7fc7aa	ior.w W1,W0,W1
+rom:7fc7ac	mov.w #0xe64,W0
+rom:7fc7ae	mov.w W1,[W0]
+rom:7fc7b0	mov.w #0x5,W1
+rom:7fc7b2	mov.w #0xe32,W0
+rom:7fc7b4	mov.w W1,[W0]
+rom:7fc7b6	mov.w #0xe64,W0
+rom:7fc7b8	mov.w [W0],W1
+rom:7fc7ba	mov.w #0xfffd,W0
+rom:7fc7bc	and.w W1,W0,W1
+rom:7fc7be	mov.w #0xe64,W0
+rom:7fc7c0	mov.w W1,[W0]
+rom:7fc7c2	mov.w #0xe64,W0
+rom:7fc7c4	mov.w [W0],W1
+rom:7fc7c6	mov.w #0x4003,W0
+rom:7fc7c8	ior.w W1,W0,W1
+rom:7fc7ca	mov.w #0xe64,W0
+rom:7fc7cc	mov.w W1,[W0]
+rom:7fc7ce	mov.w #0xf000,W1
+rom:7fc7d0	mov.w #0xe32,W0
+rom:7fc7d2	mov.w W1,[W0]
+rom:7fc7d4	mov.w #0xe64,W0
+rom:7fc7d6	mov.w [W0],W1
+rom:7fc7d8	mov.w #0xbfff,W0
+rom:7fc7da	and.w W1,W0,W1
+rom:7fc7dc	mov.w #0xe64,W0
+rom:7fc7de	mov.w W1,[W0]
+rom:7fc7e0	mov.w #0xe64,W0
+rom:7fc7e2	mov.w [W0],W1
+rom:7fc7e4	mov.w #0xbfff,W0
+rom:7fc7e6	and.w W1,W0,W1
+rom:7fc7e8	mov.w #0xe64,W0
+rom:7fc7ea	mov.w W1,[W0]
+rom:7fc7ec	mov.w #0xe64,W0
+rom:7fc7ee	mov.w [W0],W1
+rom:7fc7f0	mov.w #0xbfff,W0
+rom:7fc7f2	and.w W1,W0,W1
+rom:7fc7f4	mov.w #0xe64,W0
+rom:7fc7f6	mov.w W1,[W0]
+rom:7fc7f8	mov.w #0xe64,W0
+rom:7fc7fa	mov.w [W0],W1
+rom:7fc7fc	mov.w #0xbfff,W0
+rom:7fc7fe	and.w W1,W0,W1
+rom:7fc800	mov.w #0xe64,W0
+rom:7fc802	mov.w W1,[W0]
+rom:7fc804	mov.w #0xe64,W0
+rom:7fc806	mov.w [W0],W1
+rom:7fc808	mov.w #0xbfff,W0
+rom:7fc80a	and.w W1,W0,W1
+rom:7fc80c	mov.w #0xe64,W0
+rom:7fc80e	mov.w W1,[W0]
+rom:7fc810	mov.w #0xe64,W0
+rom:7fc812	mov.w [W0],W1
+rom:7fc814	mov.w #0xbfff,W0
+rom:7fc816	and.w W1,W0,W1
+rom:7fc818	mov.w #0xe64,W0
+rom:7fc81a	mov.w W1,[W0]
+rom:7fc81c	mov.w #0xe64,W0
+rom:7fc81e	mov.w [W0],W1
+rom:7fc820	mov.w #0x4003,W0
+rom:7fc822	ior.w W1,W0,W1
+rom:7fc824	mov.w #0xe64,W0
+rom:7fc826	mov.w W1,[W0]
+rom:7fc828	mov.w #0x4,W1
+rom:7fc82a	mov.w #0xe32,W0
+rom:7fc82c	mov.w W1,[W0]
+rom:7fc82e	mov.w #0xe64,W0
+rom:7fc830	mov.w [W0],W1
+rom:7fc832	mov.w #0xfffd,W0
+rom:7fc834	and.w W1,W0,W1
+rom:7fc836	mov.w #0xe64,W0
+rom:7fc838	mov.w W1,[W0]
+rom:7fc83a	mov.w #0xe64,W0
+rom:7fc83c	mov.w [W0],W1
+rom:7fc83e	mov.w #0x4003,W0
+rom:7fc840	ior.w W1,W0,W1
+rom:7fc842	mov.w #0xe64,W0
+rom:7fc844	mov.w W1,[W0]
+rom:7fc846	mov.w #0xfcfc,W1
+rom:7fc848	mov.w #0xe32,W0
+rom:7fc84a	mov.w W1,[W0]
+rom:7fc84c	mov.w #0xe64,W0
+rom:7fc84e	mov.w [W0],W1
+rom:7fc850	mov.w #0xbfff,W0
+rom:7fc852	and.w W1,W0,W1
+rom:7fc854	mov.w #0xe64,W0
+rom:7fc856	mov.w W1,[W0]
+rom:7fc858	mov.w #0xe64,W0
+rom:7fc85a	mov.w [W0],W1
+rom:7fc85c	mov.w #0xbfff,W0
+rom:7fc85e	and.w W1,W0,W1
+rom:7fc860	mov.w #0xe64,W0
+rom:7fc862	mov.w W1,[W0]
+rom:7fc864	mov.w #0xe64,W0
+rom:7fc866	mov.w [W0],W1
+rom:7fc868	mov.w #0xbfff,W0
+rom:7fc86a	and.w W1,W0,W1
+rom:7fc86c	mov.w #0xe64,W0
+rom:7fc86e	mov.w W1,[W0]
+rom:7fc870	mov.w #0xe64,W0
+rom:7fc872	mov.w [W0],W1
+rom:7fc874	mov.w #0xbfff,W0
+rom:7fc876	and.w W1,W0,W1
+rom:7fc878	mov.w #0xe64,W0
+rom:7fc87a	mov.w W1,[W0]
+rom:7fc87c	mov.w #0xe64,W0
+rom:7fc87e	mov.w [W0],W1
+rom:7fc880	mov.w #0xbfff,W0
+rom:7fc882	and.w W1,W0,W1
+rom:7fc884	mov.w #0xe64,W0
+rom:7fc886	mov.w W1,[W0]
+rom:7fc888	mov.w #0xe64,W0
+rom:7fc88a	mov.w [W0],W1
+rom:7fc88c	mov.w #0xbfff,W0
+rom:7fc88e	and.w W1,W0,W1
+rom:7fc890	mov.w #0xe64,W0
+rom:7fc892	mov.w W1,[W0]
+rom:7fc894	mov.w #0xe64,W0
+rom:7fc896	mov.w [W0],W1
+rom:7fc898	mov.w #0x4003,W0
+rom:7fc89a	ior.w W1,W0,W1
+rom:7fc89c	mov.w #0xe64,W0
+rom:7fc89e	mov.w W1,[W0]
+rom:7fc8a0	mov.w #0x5,W1
+rom:7fc8a2	mov.w #0xe32,W0
+rom:7fc8a4	mov.w W1,[W0]
+rom:7fc8a6	mov.w #0xe64,W0
+rom:7fc8a8	mov.w [W0],W1
+rom:7fc8aa	mov.w #0xfffd,W0
+rom:7fc8ac	and.w W1,W0,W1
+rom:7fc8ae	mov.w #0xe64,W0
+rom:7fc8b0	mov.w W1,[W0]
+rom:7fc8b2	mov.w #0xe64,W0
+rom:7fc8b4	mov.w [W0],W1
+rom:7fc8b6	mov.w #0x4003,W0
+rom:7fc8b8	ior.w W1,W0,W1
+rom:7fc8ba	mov.w #0xe64,W0
+rom:7fc8bc	mov.w W1,[W0]
+rom:7fc8be	mov.w #0xf7fc,W1
+rom:7fc8c0	mov.w #0xe32,W0
+rom:7fc8c2	mov.w W1,[W0]
+rom:7fc8c4	mov.w #0xe64,W0
+rom:7fc8c6	mov.w [W0],W1
+rom:7fc8c8	mov.w #0xbfff,W0
+rom:7fc8ca	and.w W1,W0,W1
+rom:7fc8cc	mov.w #0xe64,W0
+rom:7fc8ce	mov.w W1,[W0]
+rom:7fc8d0	mov.w #0xe64,W0
+rom:7fc8d2	mov.w [W0],W1
+rom:7fc8d4	mov.w #0xbfff,W0
+rom:7fc8d6	and.w W1,W0,W1
+rom:7fc8d8	mov.w #0xe64,W0
+rom:7fc8da	mov.w W1,[W0]
+rom:7fc8dc	mov.w #0xe64,W0
+rom:7fc8de	mov.w [W0],W1
+rom:7fc8e0	mov.w #0xbfff,W0
+rom:7fc8e2	and.w W1,W0,W1
+rom:7fc8e4	mov.w #0xe64,W0
+rom:7fc8e6	mov.w W1,[W0]
+rom:7fc8e8	mov.w #0xe64,W0
+rom:7fc8ea	mov.w [W0],W1
+rom:7fc8ec	mov.w #0xbfff,W0
+rom:7fc8ee	and.w W1,W0,W1
+rom:7fc8f0	mov.w #0xe64,W0
+rom:7fc8f2	mov.w W1,[W0]
+rom:7fc8f4	mov.w #0xe64,W0
+rom:7fc8f6	mov.w [W0],W1
+rom:7fc8f8	mov.w #0xbfff,W0
+rom:7fc8fa	and.w W1,W0,W1
+rom:7fc8fc	mov.w #0xe64,W0
+rom:7fc8fe	mov.w W1,[W0]
+rom:7fc900	mov.w #0xe64,W0
+rom:7fc902	mov.w [W0],W1
+rom:7fc904	mov.w #0xbfff,W0
+rom:7fc906	and.w W1,W0,W1
+rom:7fc908	mov.w #0xe64,W0
+rom:7fc90a	mov.w W1,[W0]
+rom:7fc90c	mov.w #0xe64,W0
+rom:7fc90e	mov.w [W0],W1
+rom:7fc910	mov.w #0x4003,W0
+rom:7fc912	ior.w W1,W0,W1
+rom:7fc914	mov.w #0xe64,W0
+rom:7fc916	mov.w W1,[W0]
+rom:7fc918	mov.w #0x8,W1
+rom:7fc91a	mov.w #0xe32,W0
+rom:7fc91c	mov.w W1,[W0]
+rom:7fc91e	mov.w #0xe64,W0
+rom:7fc920	mov.w [W0],W1
+rom:7fc922	mov.w #0xfffd,W0
+rom:7fc924	and.w W1,W0,W1
+rom:7fc926	mov.w #0xe64,W0
+rom:7fc928	mov.w W1,[W0]
+rom:7fc92a	mov.w #0xe64,W0
+rom:7fc92c	mov.w [W0],W1
+rom:7fc92e	mov.w #0x4003,W0
+rom:7fc930	ior.w W1,W0,W1
+rom:7fc932	mov.w #0xe64,W0
+rom:7fc934	mov.w W1,[W0]
+rom:7fc936	mov.w #0x21,W1
+rom:7fc938	mov.w #0xe32,W0
+rom:7fc93a	mov.w W1,[W0]
+rom:7fc93c	mov.w #0xe64,W0
+rom:7fc93e	mov.w [W0],W1
+rom:7fc940	mov.w #0xbfff,W0
+rom:7fc942	and.w W1,W0,W1
+rom:7fc944	mov.w #0xe64,W0
+rom:7fc946	mov.w W1,[W0]
+rom:7fc948	mov.w #0xe64,W0
+rom:7fc94a	mov.w [W0],W1
+rom:7fc94c	mov.w #0xbfff,W0
+rom:7fc94e	and.w W1,W0,W1
+rom:7fc950	mov.w #0xe64,W0
+rom:7fc952	mov.w W1,[W0]
+rom:7fc954	mov.w #0xe64,W0
+rom:7fc956	mov.w [W0],W1
+rom:7fc958	mov.w #0xbfff,W0
+rom:7fc95a	and.w W1,W0,W1
+rom:7fc95c	mov.w #0xe64,W0
+rom:7fc95e	mov.w W1,[W0]
+rom:7fc960	mov.w #0xe64,W0
+rom:7fc962	mov.w [W0],W1
+rom:7fc964	mov.w #0xbfff,W0
+rom:7fc966	and.w W1,W0,W1
+rom:7fc968	mov.w #0xe64,W0
+rom:7fc96a	mov.w W1,[W0]
+rom:7fc96c	mov.w #0xe64,W0
+rom:7fc96e	mov.w [W0],W1
+rom:7fc970	mov.w #0xbfff,W0
+rom:7fc972	and.w W1,W0,W1
+rom:7fc974	mov.w #0xe64,W0
+rom:7fc976	mov.w W1,[W0]
+rom:7fc978	mov.w #0xe64,W0
+rom:7fc97a	mov.w [W0],W1
+rom:7fc97c	mov.w #0xbfff,W0
+rom:7fc97e	and.w W1,W0,W1
+rom:7fc980	mov.w #0xe64,W0
+rom:7fc982	mov.w W1,[W0]
+rom:7fc984	mov.w #0xe64,W0
+rom:7fc986	mov.w [W0],W1
+rom:7fc988	mov.w #0x4003,W0
+rom:7fc98a	ior.w W1,W0,W1
+rom:7fc98c	mov.w #0xe64,W0
+rom:7fc98e	mov.w W1,[W0]
+rom:7fc990	mov.w #0x9,W1
+rom:7fc992	mov.w #0xe32,W0
+rom:7fc994	mov.w W1,[W0]
+rom:7fc996	mov.w #0xe64,W0
+rom:7fc998	mov.w [W0],W1
+rom:7fc99a	mov.w #0xfffd,W0
+rom:7fc99c	and.w W1,W0,W1
+rom:7fc99e	mov.w #0xe64,W0
+rom:7fc9a0	mov.w W1,[W0]
+rom:7fc9a2	mov.w #0xe64,W0
+rom:7fc9a4	mov.w [W0],W1
+rom:7fc9a6	mov.w #0x4003,W0
+rom:7fc9a8	ior.w W1,W0,W1
+rom:7fc9aa	mov.w #0xe64,W0
+rom:7fc9ac	mov.w W1,[W0]
+rom:7fc9ae	mov.w #0x41,W1
+rom:7fc9b0	mov.w #0xe32,W0
+rom:7fc9b2	mov.w W1,[W0]
+rom:7fc9b4	mov.w #0xe64,W0
+rom:7fc9b6	mov.w [W0],W1
+rom:7fc9b8	mov.w #0xbfff,W0
+rom:7fc9ba	and.w W1,W0,W1
+rom:7fc9bc	mov.w #0xe64,W0
+rom:7fc9be	mov.w W1,[W0]
+rom:7fc9c0	mov.w #0xe64,W0
+rom:7fc9c2	mov.w [W0],W1
+rom:7fc9c4	mov.w #0xbfff,W0
+rom:7fc9c6	and.w W1,W0,W1
+rom:7fc9c8	mov.w #0xe64,W0
+rom:7fc9ca	mov.w W1,[W0]
+rom:7fc9cc	mov.w #0xe64,W0
+rom:7fc9ce	mov.w [W0],W1
+rom:7fc9d0	mov.w #0xbfff,W0
+rom:7fc9d2	and.w W1,W0,W1
+rom:7fc9d4	mov.w #0xe64,W0
+rom:7fc9d6	mov.w W1,[W0]
+rom:7fc9d8	mov.w #0xe64,W0
+rom:7fc9da	mov.w [W0],W1
+rom:7fc9dc	mov.w #0xbfff,W0
+rom:7fc9de	and.w W1,W0,W1
+rom:7fc9e0	mov.w #0xe64,W0
+rom:7fc9e2	mov.w W1,[W0]
+rom:7fc9e4	mov.w #0xe64,W0
+rom:7fc9e6	mov.w [W0],W1
+rom:7fc9e8	mov.w #0xbfff,W0
+rom:7fc9ea	and.w W1,W0,W1
+rom:7fc9ec	mov.w #0xe64,W0
+rom:7fc9ee	mov.w W1,[W0]
+rom:7fc9f0	mov.w #0xe64,W0
+rom:7fc9f2	mov.w [W0],W1
+rom:7fc9f4	mov.w #0xbfff,W0
+rom:7fc9f6	and.w W1,W0,W1
+rom:7fc9f8	mov.w #0xe64,W0
+rom:7fc9fa	mov.w W1,[W0]
+rom:7fc9fc	mov.w #0xe64,W0
+rom:7fc9fe	mov.w [W0],W1
+rom:7fca00	mov.w #0x4003,W0
+rom:7fca02	ior.w W1,W0,W1
+rom:7fca04	mov.w #0xe64,W0
+rom:7fca06	mov.w W1,[W0]
+rom:7fca08	mov.w #0xa,W1
+rom:7fca0a	mov.w #0xe32,W0
+rom:7fca0c	mov.w W1,[W0]
+rom:7fca0e	mov.w #0xe64,W0
+rom:7fca10	mov.w [W0],W1
+rom:7fca12	mov.w #0xfffd,W0
+rom:7fca14	and.w W1,W0,W1
+rom:7fca16	mov.w #0xe64,W0
+rom:7fca18	mov.w W1,[W0]
+rom:7fca1a	mov.w #0xe64,W0
+rom:7fca1c	mov.w [W0],W1
+rom:7fca1e	mov.w #0x4003,W0
+rom:7fca20	ior.w W1,W0,W1
+rom:7fca22	mov.w #0xe64,W0
+rom:7fca24	mov.w W1,[W0]
+rom:7fca26	mov.w #0x3b,W1
+rom:7fca28	mov.w #0xe32,W0
+rom:7fca2a	mov.w W1,[W0]
+rom:7fca2c	mov.w #0xe64,W0
+rom:7fca2e	mov.w [W0],W1
+rom:7fca30	mov.w #0xbfff,W0
+rom:7fca32	and.w W1,W0,W1
+rom:7fca34	mov.w #0xe64,W0
+rom:7fca36	mov.w W1,[W0]
+rom:7fca38	mov.w #0xe64,W0
+rom:7fca3a	mov.w [W0],W1
+rom:7fca3c	mov.w #0xbfff,W0
+rom:7fca3e	and.w W1,W0,W1
+rom:7fca40	mov.w #0xe64,W0
+rom:7fca42	mov.w W1,[W0]
+rom:7fca44	mov.w #0xe64,W0
+rom:7fca46	mov.w [W0],W1
+rom:7fca48	mov.w #0xbfff,W0
+rom:7fca4a	and.w W1,W0,W1
+rom:7fca4c	mov.w #0xe64,W0
+rom:7fca4e	mov.w W1,[W0]
+rom:7fca50	mov.w #0xe64,W0
+rom:7fca52	mov.w [W0],W1
+rom:7fca54	mov.w #0xbfff,W0
+rom:7fca56	and.w W1,W0,W1
+rom:7fca58	mov.w #0xe64,W0
+rom:7fca5a	mov.w W1,[W0]
+rom:7fca5c	mov.w #0xe64,W0
+rom:7fca5e	mov.w [W0],W1
+rom:7fca60	mov.w #0xbfff,W0
+rom:7fca62	and.w W1,W0,W1
+rom:7fca64	mov.w #0xe64,W0
+rom:7fca66	mov.w W1,[W0]
+rom:7fca68	mov.w #0xe64,W0
+rom:7fca6a	mov.w [W0],W1
+rom:7fca6c	mov.w #0xbfff,W0
+rom:7fca6e	and.w W1,W0,W1
+rom:7fca70	mov.w #0xe64,W0
+rom:7fca72	mov.w W1,[W0]
+rom:7fca74	mov.w #0xe64,W0
+rom:7fca76	mov.w [W0],W1
+rom:7fca78	mov.w #0x4003,W0
+rom:7fca7a	ior.w W1,W0,W1
+rom:7fca7c	mov.w #0xe64,W0
+rom:7fca7e	mov.w W1,[W0]
+rom:7fca80	mov.w #0xb,W1
+rom:7fca82	mov.w #0xe32,W0
+rom:7fca84	mov.w W1,[W0]
+rom:7fca86	mov.w #0xe64,W0
+rom:7fca88	mov.w [W0],W1
+rom:7fca8a	mov.w #0xfffd,W0
+rom:7fca8c	and.w W1,W0,W1
+rom:7fca8e	mov.w #0xe64,W0
+rom:7fca90	mov.w W1,[W0]
+rom:7fca92	mov.w #0xe64,W0
+rom:7fca94	mov.w [W0],W1
+rom:7fca96	mov.w #0x4003,W0
+rom:7fca98	ior.w W1,W0,W1
+rom:7fca9a	mov.w #0xe64,W0
+rom:7fca9c	mov.w W1,[W0]
+rom:7fca9e	mov.w #0x27,W1
+rom:7fcaa0	mov.w #0xe32,W0
+rom:7fcaa2	mov.w W1,[W0]
+rom:7fcaa4	mov.w #0xe64,W0
+rom:7fcaa6	mov.w [W0],W1
+rom:7fcaa8	mov.w #0xbfff,W0
+rom:7fcaaa	and.w W1,W0,W1
+rom:7fcaac	mov.w #0xe64,W0
+rom:7fcaae	mov.w W1,[W0]
+rom:7fcab0	mov.w #0xe64,W0
+rom:7fcab2	mov.w [W0],W1
+rom:7fcab4	mov.w #0xbfff,W0
+rom:7fcab6	and.w W1,W0,W1
+rom:7fcab8	mov.w #0xe64,W0
+rom:7fcaba	mov.w W1,[W0]
+rom:7fcabc	mov.w #0xe64,W0
+rom:7fcabe	mov.w [W0],W1
+rom:7fcac0	mov.w #0xbfff,W0
+rom:7fcac2	and.w W1,W0,W1
+rom:7fcac4	mov.w #0xe64,W0
+rom:7fcac6	mov.w W1,[W0]
+rom:7fcac8	mov.w #0xe64,W0
+rom:7fcaca	mov.w [W0],W1
+rom:7fcacc	mov.w #0xbfff,W0
+rom:7fcace	and.w W1,W0,W1
+rom:7fcad0	mov.w #0xe64,W0
+rom:7fcad2	mov.w W1,[W0]
+rom:7fcad4	mov.w #0xe64,W0
+rom:7fcad6	mov.w [W0],W1
+rom:7fcad8	mov.w #0xbfff,W0
+rom:7fcada	and.w W1,W0,W1
+rom:7fcadc	mov.w #0xe64,W0
+rom:7fcade	mov.w W1,[W0]
+rom:7fcae0	mov.w #0xe64,W0
+rom:7fcae2	mov.w [W0],W1
+rom:7fcae4	mov.w #0xbfff,W0
+rom:7fcae6	and.w W1,W0,W1
+rom:7fcae8	mov.w #0xe64,W0
+rom:7fcaea	mov.w W1,[W0]
+rom:7fcaec	mov.w #0xe64,W0
+rom:7fcaee	mov.w [W0],W1
+rom:7fcaf0	mov.w #0x4003,W0
+rom:7fcaf2	ior.w W1,W0,W1
+rom:7fcaf4	mov.w #0xe64,W0
+rom:7fcaf6	mov.w W1,[W0]
+rom:7fcaf8	mov.w #0xc,W1
+rom:7fcafa	mov.w #0xe32,W0
+rom:7fcafc	mov.w W1,[W0]
+rom:7fcafe	mov.w #0xe64,W0
+rom:7fcb00	mov.w [W0],W1
+rom:7fcb02	mov.w #0xfffd,W0
+rom:7fcb04	and.w W1,W0,W1
+rom:7fcb06	mov.w #0xe64,W0
+rom:7fcb08	mov.w W1,[W0]
+rom:7fcb0a	mov.w #0xe64,W0
+rom:7fcb0c	mov.w [W0],W1
+rom:7fcb0e	mov.w #0x4003,W0
+rom:7fcb10	ior.w W1,W0,W1
+rom:7fcb12	mov.w #0xe64,W0
+rom:7fcb14	mov.w W1,[W0]
+rom:7fcb16	mov.w #0x11d,W1
+rom:7fcb18	mov.w #0xe32,W0
+rom:7fcb1a	mov.w W1,[W0]
+rom:7fcb1c	mov.w #0xe64,W0
+rom:7fcb1e	mov.w [W0],W1
+rom:7fcb20	mov.w #0xbfff,W0
+rom:7fcb22	and.w W1,W0,W1
+rom:7fcb24	mov.w #0xe64,W0
+rom:7fcb26	mov.w W1,[W0]
+rom:7fcb28	mov.w #0xe64,W0
+rom:7fcb2a	mov.w [W0],W1
+rom:7fcb2c	mov.w #0xbfff,W0
+rom:7fcb2e	and.w W1,W0,W1
+rom:7fcb30	mov.w #0xe64,W0
+rom:7fcb32	mov.w W1,[W0]
+rom:7fcb34	mov.w #0xe64,W0
+rom:7fcb36	mov.w [W0],W1
+rom:7fcb38	mov.w #0xbfff,W0
+rom:7fcb3a	and.w W1,W0,W1
+rom:7fcb3c	mov.w #0xe64,W0
+rom:7fcb3e	mov.w W1,[W0]
+rom:7fcb40	mov.w #0xe64,W0
+rom:7fcb42	mov.w [W0],W1
+rom:7fcb44	mov.w #0xbfff,W0
+rom:7fcb46	and.w W1,W0,W1
+rom:7fcb48	mov.w #0xe64,W0
+rom:7fcb4a	mov.w W1,[W0]
+rom:7fcb4c	mov.w #0xe64,W0
+rom:7fcb4e	mov.w [W0],W1
+rom:7fcb50	mov.w #0xbfff,W0
+rom:7fcb52	and.w W1,W0,W1
+rom:7fcb54	mov.w #0xe64,W0
+rom:7fcb56	mov.w W1,[W0]
+rom:7fcb58	mov.w #0xe64,W0
+rom:7fcb5a	mov.w [W0],W1
+rom:7fcb5c	mov.w #0xbfff,W0
+rom:7fcb5e	and.w W1,W0,W1
+rom:7fcb60	mov.w #0xe64,W0
+rom:7fcb62	mov.w W1,[W0]
+rom:7fcb64	mov.w #0xe64,W0
+rom:7fcb66	mov.w [W0],W1
+rom:7fcb68	mov.w #0x4003,W0
+rom:7fcb6a	ior.w W1,W0,W1
+rom:7fcb6c	mov.w #0xe64,W0
+rom:7fcb6e	mov.w W1,[W0]
+rom:7fcb70	mov.w #0xe,W1
+rom:7fcb72	mov.w #0xe32,W0
+rom:7fcb74	mov.w W1,[W0]
+rom:7fcb76	mov.w #0xe64,W0
+rom:7fcb78	mov.w [W0],W1
+rom:7fcb7a	mov.w #0xfffd,W0
+rom:7fcb7c	and.w W1,W0,W1
+rom:7fcb7e	mov.w #0xe64,W0
+rom:7fcb80	mov.w W1,[W0]
+rom:7fcb82	mov.w #0xe64,W0
+rom:7fcb84	mov.w [W0],W1
+rom:7fcb86	mov.w #0x4003,W0
+rom:7fcb88	ior.w W1,W0,W1
+rom:7fcb8a	mov.w #0xe64,W0
+rom:7fcb8c	mov.w W1,[W0]
+rom:7fcb8e	mov.w #0x10f,W1
+rom:7fcb90	mov.w #0xe32,W0
+rom:7fcb92	mov.w W1,[W0]
+rom:7fcb94	mov.w #0xe64,W0
+rom:7fcb96	mov.w [W0],W1
+rom:7fcb98	mov.w #0xbfff,W0
+rom:7fcb9a	and.w W1,W0,W1
+rom:7fcb9c	mov.w #0xe64,W0
+rom:7fcb9e	mov.w W1,[W0]
+rom:7fcba0	mov.w #0xe64,W0
+rom:7fcba2	mov.w [W0],W1
+rom:7fcba4	mov.w #0xbfff,W0
+rom:7fcba6	and.w W1,W0,W1
+rom:7fcba8	mov.w #0xe64,W0
+rom:7fcbaa	mov.w W1,[W0]
+rom:7fcbac	mov.w #0xe64,W0
+rom:7fcbae	mov.w [W0],W1
+rom:7fcbb0	mov.w #0xbfff,W0
+rom:7fcbb2	and.w W1,W0,W1
+rom:7fcbb4	mov.w #0xe64,W0
+rom:7fcbb6	mov.w W1,[W0]
+rom:7fcbb8	mov.w #0xe64,W0
+rom:7fcbba	mov.w [W0],W1
+rom:7fcbbc	mov.w #0xbfff,W0
+rom:7fcbbe	and.w W1,W0,W1
+rom:7fcbc0	mov.w #0xe64,W0
+rom:7fcbc2	mov.w W1,[W0]
+rom:7fcbc4	mov.w #0xe64,W0
+rom:7fcbc6	mov.w [W0],W1
+rom:7fcbc8	mov.w #0xbfff,W0
+rom:7fcbca	and.w W1,W0,W1
+rom:7fcbcc	mov.w #0xe64,W0
+rom:7fcbce	mov.w W1,[W0]
+rom:7fcbd0	mov.w #0xe64,W0
+rom:7fcbd2	mov.w [W0],W1
+rom:7fcbd4	mov.w #0xbfff,W0
+rom:7fcbd6	and.w W1,W0,W1
+rom:7fcbd8	mov.w #0xe64,W0
+rom:7fcbda	mov.w W1,[W0]
+rom:7fcbdc	mov.w #0xe64,W0
+rom:7fcbde	mov.w [W0],W1
+rom:7fcbe0	mov.w #0x4003,W0
+rom:7fcbe2	ior.w W1,W0,W1
+rom:7fcbe4	mov.w #0xe64,W0
+rom:7fcbe6	mov.w W1,[W0]
+rom:7fcbe8	mov.w #0xf,W1
+rom:7fcbea	mov.w #0xe32,W0
+rom:7fcbec	mov.w W1,[W0]
+rom:7fcbee	mov.w #0xe64,W0
+rom:7fcbf0	mov.w [W0],W1
+rom:7fcbf2	mov.w #0xfffd,W0
+rom:7fcbf4	and.w W1,W0,W1
+rom:7fcbf6	mov.w #0xe64,W0
+rom:7fcbf8	mov.w W1,[W0]
+rom:7fcbfa	mov.w #0xe64,W0
+rom:7fcbfc	mov.w [W0],W1
+rom:7fcbfe	mov.w #0x4003,W0
+rom:7fcc00	ior.w W1,W0,W1
+rom:7fcc02	mov.w #0xe64,W0
+rom:7fcc04	mov.w W1,[W0]
+rom:7fcc06	mov.w #0xc,W1
+rom:7fcc08	mov.w #0xe32,W0
+rom:7fcc0a	mov.w W1,[W0]
+rom:7fcc0c	mov.w #0xe64,W0
+rom:7fcc0e	mov.w [W0],W1
+rom:7fcc10	mov.w #0xbfff,W0
+rom:7fcc12	and.w W1,W0,W1
+rom:7fcc14	mov.w #0xe64,W0
+rom:7fcc16	mov.w W1,[W0]
+rom:7fcc18	mov.w #0xe64,W0
+rom:7fcc1a	mov.w [W0],W1
+rom:7fcc1c	mov.w #0xbfff,W0
+rom:7fcc1e	and.w W1,W0,W1
+rom:7fcc20	mov.w #0xe64,W0
+rom:7fcc22	mov.w W1,[W0]
+rom:7fcc24	mov.w #0xe64,W0
+rom:7fcc26	mov.w [W0],W1
+rom:7fcc28	mov.w #0xbfff,W0
+rom:7fcc2a	and.w W1,W0,W1
+rom:7fcc2c	mov.w #0xe64,W0
+rom:7fcc2e	mov.w W1,[W0]
+rom:7fcc30	mov.w #0xe64,W0
+rom:7fcc32	mov.w [W0],W1
+rom:7fcc34	mov.w #0xbfff,W0
+rom:7fcc36	and.w W1,W0,W1
+rom:7fcc38	mov.w #0xe64,W0
+rom:7fcc3a	mov.w W1,[W0]
+rom:7fcc3c	mov.w #0xe64,W0
+rom:7fcc3e	mov.w [W0],W1
+rom:7fcc40	mov.w #0xbfff,W0
+rom:7fcc42	and.w W1,W0,W1
+rom:7fcc44	mov.w #0xe64,W0
+rom:7fcc46	mov.w W1,[W0]
+rom:7fcc48	mov.w #0xe64,W0
+rom:7fcc4a	mov.w [W0],W1
+rom:7fcc4c	mov.w #0xbfff,W0
+rom:7fcc4e	and.w W1,W0,W1
+rom:7fcc50	mov.w #0xe64,W0
+rom:7fcc52	mov.w W1,[W0]
+rom:7fcc54	mov.w #0xe64,W0
+rom:7fcc56	mov.w [W0],W1
+rom:7fcc58	mov.w #0x4003,W0
+rom:7fcc5a	ior.w W1,W0,W1
+rom:7fcc5c	mov.w #0xe64,W0
+rom:7fcc5e	mov.w W1,[W0]
+rom:7fcc60	mov.w #0x10,W1
+rom:7fcc62	mov.w #0xe32,W0
+rom:7fcc64	mov.w W1,[W0]
+rom:7fcc66	mov.w #0xe64,W0
+rom:7fcc68	mov.w [W0],W1
+rom:7fcc6a	mov.w #0xfffd,W0
+rom:7fcc6c	and.w W1,W0,W1
+rom:7fcc6e	mov.w #0xe64,W0
+rom:7fcc70	mov.w W1,[W0]
+rom:7fcc72	mov.w #0xe64,W0
+rom:7fcc74	mov.w [W0],W1
+rom:7fcc76	mov.w #0x4003,W0
+rom:7fcc78	ior.w W1,W0,W1
+rom:7fcc7a	mov.w #0xe64,W0
+rom:7fcc7c	mov.w W1,[W0]
+rom:7fcc7e	mov.w #0x20,W1
+rom:7fcc80	mov.w #0xe32,W0
+rom:7fcc82	mov.w W1,[W0]
+rom:7fcc84	mov.w #0xe64,W0
+rom:7fcc86	mov.w [W0],W1
+rom:7fcc88	mov.w #0xbfff,W0
+rom:7fcc8a	and.w W1,W0,W1
+rom:7fcc8c	mov.w #0xe64,W0
+rom:7fcc8e	mov.w W1,[W0]
+rom:7fcc90	mov.w #0xe64,W0
+rom:7fcc92	mov.w [W0],W1
+rom:7fcc94	mov.w #0xbfff,W0
+rom:7fcc96	and.w W1,W0,W1
+rom:7fcc98	mov.w #0xe64,W0
+rom:7fcc9a	mov.w W1,[W0]
+rom:7fcc9c	mov.w #0xe64,W0
+rom:7fcc9e	mov.w [W0],W1
+rom:7fcca0	mov.w #0xbfff,W0
+rom:7fcca2	and.w W1,W0,W1
+rom:7fcca4	mov.w #0xe64,W0
+rom:7fcca6	mov.w W1,[W0]
+rom:7fcca8	mov.w #0xe64,W0
+rom:7fccaa	mov.w [W0],W1
+rom:7fccac	mov.w #0xbfff,W0
+rom:7fccae	and.w W1,W0,W1
+rom:7fccb0	mov.w #0xe64,W0
+rom:7fccb2	mov.w W1,[W0]
+rom:7fccb4	mov.w #0xe64,W0
+rom:7fccb6	mov.w [W0],W1
+rom:7fccb8	mov.w #0xbfff,W0
+rom:7fccba	and.w W1,W0,W1
+rom:7fccbc	mov.w #0xe64,W0
+rom:7fccbe	mov.w W1,[W0]
+rom:7fccc0	mov.w #0xe64,W0
+rom:7fccc2	mov.w [W0],W1
+rom:7fccc4	mov.w #0xbfff,W0
+rom:7fccc6	and.w W1,W0,W1
+rom:7fccc8	mov.w #0xe64,W0
+rom:7fccca	mov.w W1,[W0]
+rom:7fcccc	mov.w #0xe64,W0
+rom:7fccce	mov.w [W0],W1
+rom:7fccd0	mov.w #0x4003,W0
+rom:7fccd2	ior.w W1,W0,W1
+rom:7fccd4	mov.w #0xe64,W0
+rom:7fccd6	mov.w W1,[W0]
+rom:7fccd8	mov.w #0x11,W1
+rom:7fccda	mov.w #0xe32,W0
+rom:7fccdc	mov.w W1,[W0]
+rom:7fccde	mov.w #0xe64,W0
+rom:7fcce0	mov.w [W0],W1
+rom:7fcce2	mov.w #0xfffd,W0
+rom:7fcce4	and.w W1,W0,W1
+rom:7fcce6	mov.w #0xe64,W0
+rom:7fcce8	mov.w W1,[W0]
+rom:7fccea	mov.w #0xe64,W0
+rom:7fccec	mov.w [W0],W1
+rom:7fccee	mov.w #0x4003,W0
+rom:7fccf0	ior.w W1,W0,W1
+rom:7fccf2	mov.w #0xe64,W0
+rom:7fccf4	mov.w W1,[W0]
+rom:7fccf6	clr.w W1
+rom:7fccf8	mov.w #0xe32,W0
+rom:7fccfa	mov.w W1,[W0]
+rom:7fccfc	mov.w #0xe64,W0
+rom:7fccfe	mov.w [W0],W1
+rom:7fcd00	mov.w #0xbfff,W0
+rom:7fcd02	and.w W1,W0,W1
+rom:7fcd04	mov.w #0xe64,W0
+rom:7fcd06	mov.w W1,[W0]
+rom:7fcd08	mov.w #0xe64,W0
+rom:7fcd0a	mov.w [W0],W1
+rom:7fcd0c	mov.w #0xbfff,W0
+rom:7fcd0e	and.w W1,W0,W1
+rom:7fcd10	mov.w #0xe64,W0
+rom:7fcd12	mov.w W1,[W0]
+rom:7fcd14	mov.w #0xe64,W0
+rom:7fcd16	mov.w [W0],W1
+rom:7fcd18	mov.w #0xbfff,W0
+rom:7fcd1a	and.w W1,W0,W1
+rom:7fcd1c	mov.w #0xe64,W0
+rom:7fcd1e	mov.w W1,[W0]
+rom:7fcd20	mov.w #0xe64,W0
+rom:7fcd22	mov.w [W0],W1
+rom:7fcd24	mov.w #0xbfff,W0
+rom:7fcd26	and.w W1,W0,W1
+rom:7fcd28	mov.w #0xe64,W0
+rom:7fcd2a	mov.w W1,[W0]
+rom:7fcd2c	mov.w #0xe64,W0
+rom:7fcd2e	mov.w [W0],W1
+rom:7fcd30	mov.w #0xbfff,W0
+rom:7fcd32	and.w W1,W0,W1
+rom:7fcd34	mov.w #0xe64,W0
+rom:7fcd36	mov.w W1,[W0]
+rom:7fcd38	mov.w #0xe64,W0
+rom:7fcd3a	mov.w [W0],W1
+rom:7fcd3c	mov.w #0xbfff,W0
+rom:7fcd3e	and.w W1,W0,W1
+rom:7fcd40	mov.w #0xe64,W0
+rom:7fcd42	mov.w W1,[W0]
+rom:7fcd44	mov.w #0xe64,W0
+rom:7fcd46	mov.w [W0],W1
+rom:7fcd48	mov.w #0x4003,W0
+rom:7fcd4a	ior.w W1,W0,W1
+rom:7fcd4c	mov.w #0xe64,W0
+rom:7fcd4e	mov.w W1,[W0]
+rom:7fcd50	mov.w #0x12,W1
+rom:7fcd52	mov.w #0xe32,W0
+rom:7fcd54	mov.w W1,[W0]
+rom:7fcd56	mov.w #0xe64,W0
+rom:7fcd58	mov.w [W0],W1
+rom:7fcd5a	mov.w #0xfffd,W0
+rom:7fcd5c	and.w W1,W0,W1
+rom:7fcd5e	mov.w #0xe64,W0
+rom:7fcd60	mov.w W1,[W0]
+rom:7fcd62	mov.w #0xe64,W0
+rom:7fcd64	mov.w [W0],W1
+rom:7fcd66	mov.w #0x4003,W0
+rom:7fcd68	ior.w W1,W0,W1
+rom:7fcd6a	mov.w #0xe64,W0
+rom:7fcd6c	mov.w W1,[W0]
+rom:7fcd6e	mov.w #0x7,W1
+rom:7fcd70	mov.w #0xe32,W0
+rom:7fcd72	mov.w W1,[W0]
+rom:7fcd74	mov.w #0xe64,W0
+rom:7fcd76	mov.w [W0],W1
+rom:7fcd78	mov.w #0xbfff,W0
+rom:7fcd7a	and.w W1,W0,W1
+rom:7fcd7c	mov.w #0xe64,W0
+rom:7fcd7e	mov.w W1,[W0]
+rom:7fcd80	mov.w #0xe64,W0
+rom:7fcd82	mov.w [W0],W1
+rom:7fcd84	mov.w #0xbfff,W0
+rom:7fcd86	and.w W1,W0,W1
+rom:7fcd88	mov.w #0xe64,W0
+rom:7fcd8a	mov.w W1,[W0]
+rom:7fcd8c	mov.w #0xe64,W0
+rom:7fcd8e	mov.w [W0],W1
+rom:7fcd90	mov.w #0xbfff,W0
+rom:7fcd92	and.w W1,W0,W1
+rom:7fcd94	mov.w #0xe64,W0
+rom:7fcd96	mov.w W1,[W0]
+rom:7fcd98	mov.w #0xe64,W0
+rom:7fcd9a	mov.w [W0],W1
+rom:7fcd9c	mov.w #0xbfff,W0
+rom:7fcd9e	and.w W1,W0,W1
+rom:7fcda0	mov.w #0xe64,W0
+rom:7fcda2	mov.w W1,[W0]
+rom:7fcda4	mov.w #0xe64,W0
+rom:7fcda6	mov.w [W0],W1
+rom:7fcda8	mov.w #0xbfff,W0
+rom:7fcdaa	and.w W1,W0,W1
+rom:7fcdac	mov.w #0xe64,W0
+rom:7fcdae	mov.w W1,[W0]
+rom:7fcdb0	mov.w #0xe64,W0
+rom:7fcdb2	mov.w [W0],W1
+rom:7fcdb4	mov.w #0xbfff,W0
+rom:7fcdb6	and.w W1,W0,W1
+rom:7fcdb8	mov.w #0xe64,W0
+rom:7fcdba	mov.w W1,[W0]
+rom:7fcdbc	mov.w #0xe64,W0
+rom:7fcdbe	mov.w [W0],W1
+rom:7fcdc0	mov.w #0x4003,W0
+rom:7fcdc2	ior.w W1,W0,W1
+rom:7fcdc4	mov.w #0xe64,W0
+rom:7fcdc6	mov.w W1,[W0]
+rom:7fcdc8	mov.w #0x13,W1
+rom:7fcdca	mov.w #0xe32,W0
+rom:7fcdcc	mov.w W1,[W0]
+rom:7fcdce	mov.w #0xe64,W0
+rom:7fcdd0	mov.w [W0],W1
+rom:7fcdd2	mov.w #0xfffd,W0
+rom:7fcdd4	and.w W1,W0,W1
+rom:7fcdd6	mov.w #0xe64,W0
+rom:7fcdd8	mov.w W1,[W0]
+rom:7fcdda	mov.w #0xe64,W0
+rom:7fcddc	mov.w [W0],W1
+rom:7fcdde	mov.w #0x4003,W0
+rom:7fcde0	ior.w W1,W0,W1
+rom:7fcde2	mov.w #0xe64,W0
+rom:7fcde4	mov.w W1,[W0]
+rom:7fcde6	clr.w W1
+rom:7fcde8	mov.w #0xe32,W0
+rom:7fcdea	mov.w W1,[W0]
+rom:7fcdec	mov.w #0xe64,W0
+rom:7fcdee	mov.w [W0],W1
+rom:7fcdf0	mov.w #0xbfff,W0
+rom:7fcdf2	and.w W1,W0,W1
+rom:7fcdf4	mov.w #0xe64,W0
+rom:7fcdf6	mov.w W1,[W0]
+rom:7fcdf8	mov.w #0xe64,W0
+rom:7fcdfa	mov.w [W0],W1
+rom:7fcdfc	mov.w #0xbfff,W0
+rom:7fcdfe	and.w W1,W0,W1
+rom:7fce00	mov.w #0xe64,W0
+rom:7fce02	mov.w W1,[W0]
+rom:7fce04	mov.w #0xe64,W0
+rom:7fce06	mov.w [W0],W1
+rom:7fce08	mov.w #0xbfff,W0
+rom:7fce0a	and.w W1,W0,W1
+rom:7fce0c	mov.w #0xe64,W0
+rom:7fce0e	mov.w W1,[W0]
+rom:7fce10	mov.w #0xe64,W0
+rom:7fce12	mov.w [W0],W1
+rom:7fce14	mov.w #0xbfff,W0
+rom:7fce16	and.w W1,W0,W1
+rom:7fce18	mov.w #0xe64,W0
+rom:7fce1a	mov.w W1,[W0]
+rom:7fce1c	mov.w #0xe64,W0
+rom:7fce1e	mov.w [W0],W1
+rom:7fce20	mov.w #0xbfff,W0
+rom:7fce22	and.w W1,W0,W1
+rom:7fce24	mov.w #0xe64,W0
+rom:7fce26	mov.w W1,[W0]
+rom:7fce28	mov.w #0xe64,W0
+rom:7fce2a	mov.w [W0],W1
+rom:7fce2c	mov.w #0xbfff,W0
+rom:7fce2e	and.w W1,W0,W1
+rom:7fce30	mov.w #0xe64,W0
+rom:7fce32	mov.w W1,[W0]
+rom:7fce34	mov.w #0xe64,W0
+rom:7fce36	mov.w [W0],W1
+rom:7fce38	mov.w #0x4003,W0
+rom:7fce3a	ior.w W1,W0,W1
+rom:7fce3c	mov.w #0xe64,W0
+rom:7fce3e	mov.w W1,[W0]
+rom:7fce40	mov.w #0x18,W1
+rom:7fce42	mov.w #0xe32,W0
+rom:7fce44	mov.w W1,[W0]
+rom:7fce46	mov.w #0xe64,W0
+rom:7fce48	mov.w [W0],W1
+rom:7fce4a	mov.w #0xfffd,W0
+rom:7fce4c	and.w W1,W0,W1
+rom:7fce4e	mov.w #0xe64,W0
+rom:7fce50	mov.w W1,[W0]
+rom:7fce52	mov.w #0xe64,W0
+rom:7fce54	mov.w [W0],W1
+rom:7fce56	mov.w #0x4003,W0
+rom:7fce58	ior.w W1,W0,W1
+rom:7fce5a	mov.w #0xe64,W0
+rom:7fce5c	mov.w W1,[W0]
+rom:7fce5e	clr.w W1
+rom:7fce60	mov.w #0xe32,W0
+rom:7fce62	mov.w W1,[W0]
+rom:7fce64	mov.w #0xe64,W0
+rom:7fce66	mov.w [W0],W1
+rom:7fce68	mov.w #0xbfff,W0
+rom:7fce6a	and.w W1,W0,W1
+rom:7fce6c	mov.w #0xe64,W0
+rom:7fce6e	mov.w W1,[W0]
+rom:7fce70	mov.w #0xe64,W0
+rom:7fce72	mov.w [W0],W1
+rom:7fce74	mov.w #0xbfff,W0
+rom:7fce76	and.w W1,W0,W1
+rom:7fce78	mov.w #0xe64,W0
+rom:7fce7a	mov.w W1,[W0]
+rom:7fce7c	mov.w #0xe64,W0
+rom:7fce7e	mov.w [W0],W1
+rom:7fce80	mov.w #0xbfff,W0
+rom:7fce82	and.w W1,W0,W1
+rom:7fce84	mov.w #0xe64,W0
+rom:7fce86	mov.w W1,[W0]
+rom:7fce88	mov.w #0xe64,W0
+rom:7fce8a	mov.w [W0],W1
+rom:7fce8c	mov.w #0xbfff,W0
+rom:7fce8e	and.w W1,W0,W1
+rom:7fce90	mov.w #0xe64,W0
+rom:7fce92	mov.w W1,[W0]
+rom:7fce94	mov.w #0xe64,W0
+rom:7fce96	mov.w [W0],W1
+rom:7fce98	mov.w #0xbfff,W0
+rom:7fce9a	and.w W1,W0,W1
+rom:7fce9c	mov.w #0xe64,W0
+rom:7fce9e	mov.w W1,[W0]
+rom:7fcea0	mov.w #0xe64,W0
+rom:7fcea2	mov.w [W0],W1
+rom:7fcea4	mov.w #0xbfff,W0
+rom:7fcea6	and.w W1,W0,W1
+rom:7fcea8	mov.w #0xe64,W0
+rom:7fceaa	mov.w W1,[W0]
+rom:7fceac	mov.w #0xe64,W0
+rom:7fceae	mov.w [W0],W1
+rom:7fceb0	mov.w #0x4003,W0
+rom:7fceb2	ior.w W1,W0,W1
+rom:7fceb4	mov.w #0xe64,W0
+rom:7fceb6	mov.w W1,[W0]
+rom:7fceb8	mov.w #0x1a,W1
+rom:7fceba	mov.w #0xe32,W0
+rom:7fcebc	mov.w W1,[W0]
+rom:7fcebe	mov.w #0xe64,W0
+rom:7fcec0	mov.w [W0],W1
+rom:7fcec2	mov.w #0xfffd,W0
+rom:7fcec4	and.w W1,W0,W1
+rom:7fcec6	mov.w #0xe64,W0
+rom:7fcec8	mov.w W1,[W0]
+rom:7fceca	mov.w #0xe64,W0
+rom:7fcecc	mov.w [W0],W1
+rom:7fcece	mov.w #0x4003,W0
+rom:7fced0	ior.w W1,W0,W1
+rom:7fced2	mov.w #0xe64,W0
+rom:7fced4	mov.w W1,[W0]
+rom:7fced6	clr.w W1
+rom:7fced8	mov.w #0xe32,W0
+rom:7fceda	mov.w W1,[W0]
+rom:7fcedc	mov.w #0xe64,W0
+rom:7fcede	mov.w [W0],W1
+rom:7fcee0	mov.w #0xbfff,W0
+rom:7fcee2	and.w W1,W0,W1
+rom:7fcee4	mov.w #0xe64,W0
+rom:7fcee6	mov.w W1,[W0]
+rom:7fcee8	mov.w #0xe64,W0
+rom:7fceea	mov.w [W0],W1
+rom:7fceec	mov.w #0xbfff,W0
+rom:7fceee	and.w W1,W0,W1
+rom:7fcef0	mov.w #0xe64,W0
+rom:7fcef2	mov.w W1,[W0]
+rom:7fcef4	mov.w #0xe64,W0
+rom:7fcef6	mov.w [W0],W1
+rom:7fcef8	mov.w #0xbfff,W0
+rom:7fcefa	and.w W1,W0,W1
+rom:7fcefc	mov.w #0xe64,W0
+rom:7fcefe	mov.w W1,[W0]
+rom:7fcf00	mov.w #0xe64,W0
+rom:7fcf02	mov.w [W0],W1
+rom:7fcf04	mov.w #0xbfff,W0
+rom:7fcf06	and.w W1,W0,W1
+rom:7fcf08	mov.w #0xe64,W0
+rom:7fcf0a	mov.w W1,[W0]
+rom:7fcf0c	mov.w #0xe64,W0
+rom:7fcf0e	mov.w [W0],W1
+rom:7fcf10	mov.w #0xbfff,W0
+rom:7fcf12	and.w W1,W0,W1
+rom:7fcf14	mov.w #0xe64,W0
+rom:7fcf16	mov.w W1,[W0]
+rom:7fcf18	mov.w #0xe64,W0
+rom:7fcf1a	mov.w [W0],W1
+rom:7fcf1c	mov.w #0xbfff,W0
+rom:7fcf1e	and.w W1,W0,W1
+rom:7fcf20	mov.w #0xe64,W0
+rom:7fcf22	mov.w W1,[W0]
+rom:7fcf24	mov.w #0xe64,W0
+rom:7fcf26	mov.w [W0],W1
+rom:7fcf28	mov.w #0x4003,W0
+rom:7fcf2a	ior.w W1,W0,W1
+rom:7fcf2c	mov.w #0xe64,W0
+rom:7fcf2e	mov.w W1,[W0]
+rom:7fcf30	mov.w #0x38,W1
+rom:7fcf32	mov.w #0xe32,W0
+rom:7fcf34	mov.w W1,[W0]
+rom:7fcf36	mov.w #0xe64,W0
+rom:7fcf38	mov.w [W0],W1
+rom:7fcf3a	mov.w #0xfffd,W0
+rom:7fcf3c	and.w W1,W0,W1
+rom:7fcf3e	mov.w #0xe64,W0
+rom:7fcf40	mov.w W1,[W0]
+rom:7fcf42	mov.w #0xe64,W0
+rom:7fcf44	mov.w [W0],W1
+rom:7fcf46	mov.w #0x4003,W0
+rom:7fcf48	ior.w W1,W0,W1
+rom:7fcf4a	mov.w #0xe64,W0
+rom:7fcf4c	mov.w W1,[W0]
+rom:7fcf4e	mov.w #0x203,W1
+rom:7fcf50	mov.w #0xe32,W0
+rom:7fcf52	mov.w W1,[W0]
+rom:7fcf54	mov.w #0xe64,W0
+rom:7fcf56	mov.w [W0],W1
+rom:7fcf58	mov.w #0xbfff,W0
+rom:7fcf5a	and.w W1,W0,W1
+rom:7fcf5c	mov.w #0xe64,W0
+rom:7fcf5e	mov.w W1,[W0]
+rom:7fcf60	mov.w #0xe64,W0
+rom:7fcf62	mov.w [W0],W1
+rom:7fcf64	mov.w #0xbfff,W0
+rom:7fcf66	and.w W1,W0,W1
+rom:7fcf68	mov.w #0xe64,W0
+rom:7fcf6a	mov.w W1,[W0]
+rom:7fcf6c	mov.w #0xe64,W0
+rom:7fcf6e	mov.w [W0],W1
+rom:7fcf70	mov.w #0xbfff,W0
+rom:7fcf72	and.w W1,W0,W1
+rom:7fcf74	mov.w #0xe64,W0
+rom:7fcf76	mov.w W1,[W0]
+rom:7fcf78	mov.w #0xe64,W0
+rom:7fcf7a	mov.w [W0],W1
+rom:7fcf7c	mov.w #0xbfff,W0
+rom:7fcf7e	and.w W1,W0,W1
+rom:7fcf80	mov.w #0xe64,W0
+rom:7fcf82	mov.w W1,[W0]
+rom:7fcf84	mov.w #0xe64,W0
+rom:7fcf86	mov.w [W0],W1
+rom:7fcf88	mov.w #0xbfff,W0
+rom:7fcf8a	and.w W1,W0,W1
+rom:7fcf8c	mov.w #0xe64,W0
+rom:7fcf8e	mov.w W1,[W0]
+rom:7fcf90	mov.w #0xe64,W0
+rom:7fcf92	mov.w [W0],W1
+rom:7fcf94	mov.w #0xbfff,W0
+rom:7fcf96	and.w W1,W0,W1
+rom:7fcf98	mov.w #0xe64,W0
+rom:7fcf9a	mov.w W1,[W0]
+rom:7fcf9c	mov.w #0xe64,W0
+rom:7fcf9e	mov.w [W0],W1
+rom:7fcfa0	mov.w #0x4003,W0
+rom:7fcfa2	ior.w W1,W0,W1
+rom:7fcfa4	mov.w #0xe64,W0
+rom:7fcfa6	mov.w W1,[W0]
+rom:7fcfa8	mov.w #0x3a,W1
+rom:7fcfaa	mov.w #0xe32,W0
+rom:7fcfac	mov.w W1,[W0]
+rom:7fcfae	mov.w #0xe64,W0
+rom:7fcfb0	mov.w [W0],W1
+rom:7fcfb2	mov.w #0xfffd,W0
+rom:7fcfb4	and.w W1,W0,W1
+rom:7fcfb6	mov.w #0xe64,W0
+rom:7fcfb8	mov.w W1,[W0]
+rom:7fcfba	mov.w #0xe64,W0
+rom:7fcfbc	mov.w [W0],W1
+rom:7fcfbe	mov.w #0x4003,W0
+rom:7fcfc0	ior.w W1,W0,W1
+rom:7fcfc2	mov.w #0xe64,W0
+rom:7fcfc4	mov.w W1,[W0]
+rom:7fcfc6	mov.w #0x7f7f,W1
+rom:7fcfc8	mov.w #0xe32,W0
+rom:7fcfca	mov.w W1,[W0]
+rom:7fcfcc	mov.w #0xe64,W0
+rom:7fcfce	mov.w [W0],W1
+rom:7fcfd0	mov.w #0xbfff,W0
+rom:7fcfd2	and.w W1,W0,W1
+rom:7fcfd4	mov.w #0xe64,W0
+rom:7fcfd6	mov.w W1,[W0]
+rom:7fcfd8	mov.w #0xe64,W0
+rom:7fcfda	mov.w [W0],W1
+rom:7fcfdc	mov.w #0xbfff,W0
+rom:7fcfde	and.w W1,W0,W1
+rom:7fcfe0	mov.w #0xe64,W0
+rom:7fcfe2	mov.w W1,[W0]
+rom:7fcfe4	mov.w #0xe64,W0
+rom:7fcfe6	mov.w [W0],W1
+rom:7fcfe8	mov.w #0xbfff,W0
+rom:7fcfea	and.w W1,W0,W1
+rom:7fcfec	mov.w #0xe64,W0
+rom:7fcfee	mov.w W1,[W0]
+rom:7fcff0	mov.w #0xe64,W0
+rom:7fcff2	mov.w [W0],W1
+rom:7fcff4	mov.w #0xbfff,W0
+rom:7fcff6	and.w W1,W0,W1
+rom:7fcff8	mov.w #0xe64,W0
+rom:7fcffa	mov.w W1,[W0]
+rom:7fcffc	mov.w #0xe64,W0
+rom:7fcffe	mov.w [W0],W1
+rom:7fd000	mov.w #0xbfff,W0
+rom:7fd002	and.w W1,W0,W1
+rom:7fd004	mov.w #0xe64,W0
+rom:7fd006	mov.w W1,[W0]
+rom:7fd008	mov.w #0xe64,W0
+rom:7fd00a	mov.w [W0],W1
+rom:7fd00c	mov.w #0xbfff,W0
+rom:7fd00e	and.w W1,W0,W1
+rom:7fd010	mov.w #0xe64,W0
+rom:7fd012	mov.w W1,[W0]
+rom:7fd014	mov.w #0xe64,W0
+rom:7fd016	mov.w [W0],W1
+rom:7fd018	mov.w #0x4003,W0
+rom:7fd01a	ior.w W1,W0,W1
+rom:7fd01c	mov.w #0xe64,W0
+rom:7fd01e	mov.w W1,[W0]
+rom:7fd020	mov.w #0x3b,W1
+rom:7fd022	mov.w #0xe32,W0
+rom:7fd024	mov.w W1,[W0]
+rom:7fd026	mov.w #0xe64,W0
+rom:7fd028	mov.w [W0],W1
+rom:7fd02a	mov.w #0xfffd,W0
+rom:7fd02c	and.w W1,W0,W1
+rom:7fd02e	mov.w #0xe64,W0
+rom:7fd030	mov.w W1,[W0]
+rom:7fd032	mov.w #0xe64,W0
+rom:7fd034	mov.w [W0],W1
+rom:7fd036	mov.w #0x4003,W0
+rom:7fd038	ior.w W1,W0,W1
+rom:7fd03a	mov.w #0xe64,W0
+rom:7fd03c	mov.w W1,[W0]
+rom:7fd03e	clr.w W1
+rom:7fd040	mov.w #0xe32,W0
+rom:7fd042	mov.w W1,[W0]
+rom:7fd044	mov.w #0xe64,W0
+rom:7fd046	mov.w [W0],W1
+rom:7fd048	mov.w #0xbfff,W0
+rom:7fd04a	and.w W1,W0,W1
+rom:7fd04c	mov.w #0xe64,W0
+rom:7fd04e	mov.w W1,[W0]
+rom:7fd050	mov.w #0xe64,W0
+rom:7fd052	mov.w [W0],W1
+rom:7fd054	mov.w #0xbfff,W0
+rom:7fd056	and.w W1,W0,W1
+rom:7fd058	mov.w #0xe64,W0
+rom:7fd05a	mov.w W1,[W0]
+rom:7fd05c	mov.w #0xe64,W0
+rom:7fd05e	mov.w [W0],W1
+rom:7fd060	mov.w #0xbfff,W0
+rom:7fd062	and.w W1,W0,W1
+rom:7fd064	mov.w #0xe64,W0
+rom:7fd066	mov.w W1,[W0]
+rom:7fd068	mov.w #0xe64,W0
+rom:7fd06a	mov.w [W0],W1
+rom:7fd06c	mov.w #0xbfff,W0
+rom:7fd06e	and.w W1,W0,W1
+rom:7fd070	mov.w #0xe64,W0
+rom:7fd072	mov.w W1,[W0]
+rom:7fd074	mov.w #0xe64,W0
+rom:7fd076	mov.w [W0],W1
+rom:7fd078	mov.w #0xbfff,W0
+rom:7fd07a	and.w W1,W0,W1
+rom:7fd07c	mov.w #0xe64,W0
+rom:7fd07e	mov.w W1,[W0]
+rom:7fd080	mov.w #0xe64,W0
+rom:7fd082	mov.w [W0],W1
+rom:7fd084	mov.w #0xbfff,W0
+rom:7fd086	and.w W1,W0,W1
+rom:7fd088	mov.w #0xe64,W0
+rom:7fd08a	mov.w W1,[W0]
+rom:7fd08c	mov.w #0xe64,W0
+rom:7fd08e	mov.w [W0],W1
+rom:7fd090	mov.w #0x4003,W0
+rom:7fd092	ior.w W1,W0,W1
+rom:7fd094	mov.w #0xe64,W0
+rom:7fd096	mov.w W1,[W0]
+rom:7fd098	mov.w #0x3c,W1
+rom:7fd09a	mov.w #0xe32,W0
+rom:7fd09c	mov.w W1,[W0]
+rom:7fd09e	mov.w #0xe64,W0
+rom:7fd0a0	mov.w [W0],W1
+rom:7fd0a2	mov.w #0xfffd,W0
+rom:7fd0a4	and.w W1,W0,W1
+rom:7fd0a6	mov.w #0xe64,W0
+rom:7fd0a8	mov.w W1,[W0]
+rom:7fd0aa	mov.w #0xe64,W0
+rom:7fd0ac	mov.w [W0],W1
+rom:7fd0ae	mov.w #0x4003,W0
+rom:7fd0b0	ior.w W1,W0,W1
+rom:7fd0b2	mov.w #0xe64,W0
+rom:7fd0b4	mov.w W1,[W0]
+rom:7fd0b6	mov.w #0x78,W1
+rom:7fd0b8	mov.w #0xe32,W0
+rom:7fd0ba	mov.w W1,[W0]
+rom:7fd0bc	mov.w #0xe64,W0
+rom:7fd0be	mov.w [W0],W1
+rom:7fd0c0	mov.w #0xbfff,W0
+rom:7fd0c2	and.w W1,W0,W1
+rom:7fd0c4	mov.w #0xe64,W0
+rom:7fd0c6	mov.w W1,[W0]
+rom:7fd0c8	mov.w #0xe64,W0
+rom:7fd0ca	mov.w [W0],W1
+rom:7fd0cc	mov.w #0xbfff,W0
+rom:7fd0ce	and.w W1,W0,W1
+rom:7fd0d0	mov.w #0xe64,W0
+rom:7fd0d2	mov.w W1,[W0]
+rom:7fd0d4	mov.w #0xe64,W0
+rom:7fd0d6	mov.w [W0],W1
+rom:7fd0d8	mov.w #0xbfff,W0
+rom:7fd0da	and.w W1,W0,W1
+rom:7fd0dc	mov.w #0xe64,W0
+rom:7fd0de	mov.w W1,[W0]
+rom:7fd0e0	mov.w #0xe64,W0
+rom:7fd0e2	mov.w [W0],W1
+rom:7fd0e4	mov.w #0xbfff,W0
+rom:7fd0e6	and.w W1,W0,W1
+rom:7fd0e8	mov.w #0xe64,W0
+rom:7fd0ea	mov.w W1,[W0]
+rom:7fd0ec	mov.w #0xe64,W0
+rom:7fd0ee	mov.w [W0],W1
+rom:7fd0f0	mov.w #0xbfff,W0
+rom:7fd0f2	and.w W1,W0,W1
+rom:7fd0f4	mov.w #0xe64,W0
+rom:7fd0f6	mov.w W1,[W0]
+rom:7fd0f8	mov.w #0xe64,W0
+rom:7fd0fa	mov.w [W0],W1
+rom:7fd0fc	mov.w #0xbfff,W0
+rom:7fd0fe	and.w W1,W0,W1
+rom:7fd100	mov.w #0xe64,W0
+rom:7fd102	mov.w W1,[W0]
+rom:7fd104	mov.w #0xe64,W0
+rom:7fd106	mov.w [W0],W1
+rom:7fd108	mov.w #0x4003,W0
+rom:7fd10a	ior.w W1,W0,W1
+rom:7fd10c	mov.w #0xe64,W0
+rom:7fd10e	mov.w W1,[W0]
+rom:7fd110	mov.w #0x50,W1
+rom:7fd112	mov.w #0xe32,W0
+rom:7fd114	mov.w W1,[W0]
+rom:7fd116	mov.w #0xe64,W0
+rom:7fd118	mov.w [W0],W1
+rom:7fd11a	mov.w #0xfffd,W0
+rom:7fd11c	and.w W1,W0,W1
+rom:7fd11e	mov.w #0xe64,W0
+rom:7fd120	mov.w W1,[W0]
+rom:7fd122	mov.w #0xe64,W0
+rom:7fd124	mov.w [W0],W1
+rom:7fd126	mov.w #0x4003,W0
+rom:7fd128	ior.w W1,W0,W1
+rom:7fd12a	mov.w #0xe64,W0
+rom:7fd12c	mov.w W1,[W0]
+rom:7fd12e	clr.w W1
+rom:7fd130	mov.w #0xe32,W0
+rom:7fd132	mov.w W1,[W0]
+rom:7fd134	mov.w #0xe64,W0
+rom:7fd136	mov.w [W0],W1
+rom:7fd138	mov.w #0xbfff,W0
+rom:7fd13a	and.w W1,W0,W1
+rom:7fd13c	mov.w #0xe64,W0
+rom:7fd13e	mov.w W1,[W0]
+rom:7fd140	mov.w #0xe64,W0
+rom:7fd142	mov.w [W0],W1
+rom:7fd144	mov.w #0xbfff,W0
+rom:7fd146	and.w W1,W0,W1
+rom:7fd148	mov.w #0xe64,W0
+rom:7fd14a	mov.w W1,[W0]
+rom:7fd14c	mov.w #0xe64,W0
+rom:7fd14e	mov.w [W0],W1
+rom:7fd150	mov.w #0xbfff,W0
+rom:7fd152	and.w W1,W0,W1
+rom:7fd154	mov.w #0xe64,W0
+rom:7fd156	mov.w W1,[W0]
+rom:7fd158	mov.w #0xe64,W0
+rom:7fd15a	mov.w [W0],W1
+rom:7fd15c	mov.w #0xbfff,W0
+rom:7fd15e	and.w W1,W0,W1
+rom:7fd160	mov.w #0xe64,W0
+rom:7fd162	mov.w W1,[W0]
+rom:7fd164	mov.w #0xe64,W0
+rom:7fd166	mov.w [W0],W1
+rom:7fd168	mov.w #0xbfff,W0
+rom:7fd16a	and.w W1,W0,W1
+rom:7fd16c	mov.w #0xe64,W0
+rom:7fd16e	mov.w W1,[W0]
+rom:7fd170	mov.w #0xe64,W0
+rom:7fd172	mov.w [W0],W1
+rom:7fd174	mov.w #0xbfff,W0
+rom:7fd176	and.w W1,W0,W1
+rom:7fd178	mov.w #0xe64,W0
+rom:7fd17a	mov.w W1,[W0]
+rom:7fd17c	mov.w #0xe64,W0
+rom:7fd17e	mov.w [W0],W1
+rom:7fd180	mov.w #0x4003,W0
+rom:7fd182	ior.w W1,W0,W1
+rom:7fd184	mov.w #0xe64,W0
+rom:7fd186	mov.w W1,[W0]
+rom:7fd188	mov.w #0x58,W1
+rom:7fd18a	mov.w #0xe32,W0
+rom:7fd18c	mov.w W1,[W0]
+rom:7fd18e	mov.w #0xe64,W0
+rom:7fd190	mov.w [W0],W1
+rom:7fd192	mov.w #0xfffd,W0
+rom:7fd194	and.w W1,W0,W1
+rom:7fd196	mov.w #0xe64,W0
+rom:7fd198	mov.w W1,[W0]
+rom:7fd19a	mov.w #0xe64,W0
+rom:7fd19c	mov.w [W0],W1
+rom:7fd19e	mov.w #0x4003,W0
+rom:7fd1a0	ior.w W1,W0,W1
+rom:7fd1a2	mov.w #0xe64,W0
+rom:7fd1a4	mov.w W1,[W0]
+rom:7fd1a6	mov.w #0x5010,W1
+rom:7fd1a8	mov.w #0xe32,W0
+rom:7fd1aa	mov.w W1,[W0]
+rom:7fd1ac	mov.w #0xe64,W0
+rom:7fd1ae	mov.w [W0],W1
+rom:7fd1b0	mov.w #0xbfff,W0
+rom:7fd1b2	and.w W1,W0,W1
+rom:7fd1b4	mov.w #0xe64,W0
+rom:7fd1b6	mov.w W1,[W0]
+rom:7fd1b8	mov.w #0xe64,W0
+rom:7fd1ba	mov.w [W0],W1
+rom:7fd1bc	mov.w #0xbfff,W0
+rom:7fd1be	and.w W1,W0,W1
+rom:7fd1c0	mov.w #0xe64,W0
+rom:7fd1c2	mov.w W1,[W0]
+rom:7fd1c4	mov.w #0xe64,W0
+rom:7fd1c6	mov.w [W0],W1
+rom:7fd1c8	mov.w #0xbfff,W0
+rom:7fd1ca	and.w W1,W0,W1
+rom:7fd1cc	mov.w #0xe64,W0
+rom:7fd1ce	mov.w W1,[W0]
+rom:7fd1d0	mov.w #0xe64,W0
+rom:7fd1d2	mov.w [W0],W1
+rom:7fd1d4	mov.w #0xbfff,W0
+rom:7fd1d6	and.w W1,W0,W1
+rom:7fd1d8	mov.w #0xe64,W0
+rom:7fd1da	mov.w W1,[W0]
+rom:7fd1dc	mov.w #0xe64,W0
+rom:7fd1de	mov.w [W0],W1
+rom:7fd1e0	mov.w #0xbfff,W0
+rom:7fd1e2	and.w W1,W0,W1
+rom:7fd1e4	mov.w #0xe64,W0
+rom:7fd1e6	mov.w W1,[W0]
+rom:7fd1e8	mov.w #0xe64,W0
+rom:7fd1ea	mov.w [W0],W1
+rom:7fd1ec	mov.w #0xbfff,W0
+rom:7fd1ee	and.w W1,W0,W1
+rom:7fd1f0	mov.w #0xe64,W0
+rom:7fd1f2	mov.w W1,[W0]
+rom:7fd1f4	mov.w #0xe64,W0
+rom:7fd1f6	mov.w [W0],W1
+rom:7fd1f8	mov.w #0x4003,W0
+rom:7fd1fa	ior.w W1,W0,W1
+rom:7fd1fc	mov.w #0xe64,W0
+rom:7fd1fe	mov.w W1,[W0]
+rom:7fd200	mov.w #0x59,W1
+rom:7fd202	mov.w #0xe32,W0
+rom:7fd204	mov.w W1,[W0]
+rom:7fd206	mov.w #0xe64,W0
+rom:7fd208	mov.w [W0],W1
+rom:7fd20a	mov.w #0xfffd,W0
+rom:7fd20c	and.w W1,W0,W1
+rom:7fd20e	mov.w #0xe64,W0
+rom:7fd210	mov.w W1,[W0]
+rom:7fd212	mov.w #0xe64,W0
+rom:7fd214	mov.w [W0],W1
+rom:7fd216	mov.w #0x4003,W0
+rom:7fd218	ior.w W1,W0,W1
+rom:7fd21a	mov.w #0xe64,W0
+rom:7fd21c	mov.w W1,[W0]
+rom:7fd21e	mov.w #0xff00,W1
+rom:7fd220	mov.w #0xe32,W0
+rom:7fd222	mov.w W1,[W0]
+rom:7fd224	mov.w #0xe64,W0
+rom:7fd226	mov.w [W0],W1
+rom:7fd228	mov.w #0xbfff,W0
+rom:7fd22a	and.w W1,W0,W1
+rom:7fd22c	mov.w #0xe64,W0
+rom:7fd22e	mov.w W1,[W0]
+rom:7fd230	mov.w #0xe64,W0
+rom:7fd232	mov.w [W0],W1
+rom:7fd234	mov.w #0xbfff,W0
+rom:7fd236	and.w W1,W0,W1
+rom:7fd238	mov.w #0xe64,W0
+rom:7fd23a	mov.w W1,[W0]
+rom:7fd23c	mov.w #0xe64,W0
+rom:7fd23e	mov.w [W0],W1
+rom:7fd240	mov.w #0xbfff,W0
+rom:7fd242	and.w W1,W0,W1
+rom:7fd244	mov.w #0xe64,W0
+rom:7fd246	mov.w W1,[W0]
+rom:7fd248	mov.w #0xe64,W0
+rom:7fd24a	mov.w [W0],W1
+rom:7fd24c	mov.w #0xbfff,W0
+rom:7fd24e	and.w W1,W0,W1
+rom:7fd250	mov.w #0xe64,W0
+rom:7fd252	mov.w W1,[W0]
+rom:7fd254	mov.w #0xe64,W0
+rom:7fd256	mov.w [W0],W1
+rom:7fd258	mov.w #0xbfff,W0
+rom:7fd25a	and.w W1,W0,W1
+rom:7fd25c	mov.w #0xe64,W0
+rom:7fd25e	mov.w W1,[W0]
+rom:7fd260	mov.w #0xe64,W0
+rom:7fd262	mov.w [W0],W1
+rom:7fd264	mov.w #0xbfff,W0
+rom:7fd266	and.w W1,W0,W1
+rom:7fd268	mov.w #0xe64,W0
+rom:7fd26a	mov.w W1,[W0]
+rom:7fd26c	mov.w #0xe64,W0
+rom:7fd26e	mov.w [W0],W1
+rom:7fd270	mov.w #0x4003,W0
+rom:7fd272	ior.w W1,W0,W1
+rom:7fd274	mov.w #0xe64,W0
+rom:7fd276	mov.w W1,[W0]
+rom:7fd278	mov.w #0x60,W1
+rom:7fd27a	mov.w #0xe32,W0
+rom:7fd27c	mov.w W1,[W0]
+rom:7fd27e	mov.w #0xe64,W0
+rom:7fd280	mov.w [W0],W1
+rom:7fd282	mov.w #0xfffd,W0
+rom:7fd284	and.w W1,W0,W1
+rom:7fd286	mov.w #0xe64,W0
+rom:7fd288	mov.w W1,[W0]
+rom:7fd28a	mov.w #0xe64,W0
+rom:7fd28c	mov.w [W0],W1
+rom:7fd28e	mov.w #0x4003,W0
+rom:7fd290	ior.w W1,W0,W1
+rom:7fd292	mov.w #0xe64,W0
+rom:7fd294	mov.w W1,[W0]
+rom:7fd296	clr.w W1
+rom:7fd298	mov.w #0xe32,W0
+rom:7fd29a	mov.w W1,[W0]
+rom:7fd29c	mov.w #0xe64,W0
+rom:7fd29e	mov.w [W0],W1
+rom:7fd2a0	mov.w #0xbfff,W0
+rom:7fd2a2	and.w W1,W0,W1
+rom:7fd2a4	mov.w #0xe64,W0
+rom:7fd2a6	mov.w W1,[W0]
+rom:7fd2a8	mov.w #0xe64,W0
+rom:7fd2aa	mov.w [W0],W1
+rom:7fd2ac	mov.w #0xbfff,W0
+rom:7fd2ae	and.w W1,W0,W1
+rom:7fd2b0	mov.w #0xe64,W0
+rom:7fd2b2	mov.w W1,[W0]
+rom:7fd2b4	mov.w #0xe64,W0
+rom:7fd2b6	mov.w [W0],W1
+rom:7fd2b8	mov.w #0xbfff,W0
+rom:7fd2ba	and.w W1,W0,W1
+rom:7fd2bc	mov.w #0xe64,W0
+rom:7fd2be	mov.w W1,[W0]
+rom:7fd2c0	mov.w #0xe64,W0
+rom:7fd2c2	mov.w [W0],W1
+rom:7fd2c4	mov.w #0xbfff,W0
+rom:7fd2c6	and.w W1,W0,W1
+rom:7fd2c8	mov.w #0xe64,W0
+rom:7fd2ca	mov.w W1,[W0]
+rom:7fd2cc	mov.w #0xe64,W0
+rom:7fd2ce	mov.w [W0],W1
+rom:7fd2d0	mov.w #0xbfff,W0
+rom:7fd2d2	and.w W1,W0,W1
+rom:7fd2d4	mov.w #0xe64,W0
+rom:7fd2d6	mov.w W1,[W0]
+rom:7fd2d8	mov.w #0xe64,W0
+rom:7fd2da	mov.w [W0],W1
+rom:7fd2dc	mov.w #0xbfff,W0
+rom:7fd2de	and.w W1,W0,W1
+rom:7fd2e0	mov.w #0xe64,W0
+rom:7fd2e2	mov.w W1,[W0]
+rom:7fd2e4	mov.w #0xe64,W0
+rom:7fd2e6	mov.w [W0],W1
+rom:7fd2e8	mov.w #0x4003,W0
+rom:7fd2ea	ior.w W1,W0,W1
+rom:7fd2ec	mov.w #0xe64,W0
+rom:7fd2ee	mov.w W1,[W0]
+rom:7fd2f0	ulnk
+rom:7fd2f2	return
+rom:7fd2f4	lnk #0x6
+rom:7fd2f6	mov.w W0,[W14+0x4]
+rom:7fd2f8	mov.w #0xe54,W0
+rom:7fd2fa	mov.w [W0],W0
+rom:7fd2fc	mov.w W0,W1
+rom:7fd2fe	bset.w W1,#0x1
+rom:7fd300	mov.w #0xe54,W0
+rom:7fd302	mov.w W1,[W0]
+rom:7fd304	mov.w [W14+0x4],W0
+rom:7fd306	cp0.w W0
+rom:7fd308	bra nz,0x7fd318
+rom:7fd30a	mov.w #0xe54,W0
+rom:7fd30c	mov.w [W0],W1
+rom:7fd30e	mov.w #0xfffe,W0
+rom:7fd310	and.w W1,W0,W1
+rom:7fd312	mov.w #0xe54,W0
+rom:7fd314	mov.w W1,[W0]
+rom:7fd316	bra 0x7fd324
+rom:7fd318	mov.w #0xe54,W0
+rom:7fd31a	mov.w [W0],W0
+rom:7fd31c	mov.w W0,W1
+rom:7fd31e	bset.w W1,#0x0
+rom:7fd320	mov.w #0xe54,W0
+rom:7fd322	mov.w W1,[W0]
+rom:7fd324	clr.w W1
+rom:7fd326	mov.w #0xe32,W0
+rom:7fd328	mov.w W1,[W0]
+rom:7fd32a	mov.w #0xe64,W0
+rom:7fd32c	mov.w [W0],W1
+rom:7fd32e	mov.w #0xfffd,W0
+rom:7fd330	and.w W1,W0,W1
+rom:7fd332	mov.w #0xe64,W0
+rom:7fd334	mov.w W1,[W0]
+rom:7fd336	mov.w #0xe64,W0
+rom:7fd338	mov.w [W0],W1
+rom:7fd33a	mov.w #0x4003,W0
+rom:7fd33c	ior.w W1,W0,W1
+rom:7fd33e	mov.w #0xe64,W0
+rom:7fd340	mov.w W1,[W0]
+rom:7fd342	mul.uu W0,#0x0,W0
+rom:7fd344	mov.d W0,[W14]
+rom:7fd346	bra 0x7fd3aa
+rom:7fd348	mov.w #0xf0f0,W1
+rom:7fd34a	mov.w #0xe32,W0
+rom:7fd34c	mov.w W1,[W0]
+rom:7fd34e	mov.w #0xe64,W0
+rom:7fd350	mov.w [W0],W1
+rom:7fd352	mov.w #0xbfff,W0
+rom:7fd354	and.w W1,W0,W1
+rom:7fd356	mov.w #0xe64,W0
+rom:7fd358	mov.w W1,[W0]
+rom:7fd35a	mov.w #0xe64,W0
+rom:7fd35c	mov.w [W0],W1
+rom:7fd35e	mov.w #0xbfff,W0
+rom:7fd360	and.w W1,W0,W1
+rom:7fd362	mov.w #0xe64,W0
+rom:7fd364	mov.w W1,[W0]
+rom:7fd366	mov.w #0xe64,W0
+rom:7fd368	mov.w [W0],W1
+rom:7fd36a	mov.w #0xbfff,W0
+rom:7fd36c	and.w W1,W0,W1
+rom:7fd36e	mov.w #0xe64,W0
+rom:7fd370	mov.w W1,[W0]
+rom:7fd372	mov.w #0xe64,W0
+rom:7fd374	mov.w [W0],W1
+rom:7fd376	mov.w #0xbfff,W0
+rom:7fd378	and.w W1,W0,W1
+rom:7fd37a	mov.w #0xe64,W0
+rom:7fd37c	mov.w W1,[W0]
+rom:7fd37e	mov.w #0xe64,W0
+rom:7fd380	mov.w [W0],W1
+rom:7fd382	mov.w #0xbfff,W0
+rom:7fd384	and.w W1,W0,W1
+rom:7fd386	mov.w #0xe64,W0
+rom:7fd388	mov.w W1,[W0]
+rom:7fd38a	mov.w #0xe64,W0
+rom:7fd38c	mov.w [W0],W1
+rom:7fd38e	mov.w #0xbfff,W0
+rom:7fd390	and.w W1,W0,W1
+rom:7fd392	mov.w #0xe64,W0
+rom:7fd394	mov.w W1,[W0]
+rom:7fd396	mov.w #0xe64,W0
+rom:7fd398	mov.w [W0],W1
+rom:7fd39a	mov.w #0x4003,W0
+rom:7fd39c	ior.w W1,W0,W1
+rom:7fd39e	mov.w #0xe64,W0
+rom:7fd3a0	mov.w W1,[W0]
+rom:7fd3a2	mov.w #0x1,W0
+rom:7fd3a4	mov.w #0x0,W1
+rom:7fd3a6	add.w W0,[W14],[W14]
+rom:7fd3a8	addc.w W1,[++W14],[W14--]
+rom:7fd3aa	mov.w #0xffff,W0
+rom:7fd3ac	mov.w #0x0,W1
+rom:7fd3ae	subr.w W0,[W14++],[W15]
+rom:7fd3b0	subbr.w W1,[W14--],[W15]
+rom:7fd3b2	bra le,0x7fd348
+rom:7fd3b4	ulnk
+rom:7fd3b6	return
+rom:7fd3b8	lnk #0x22
+rom:7fd3ba	mov.w W0,[W14+0x1a]
+rom:7fd3bc	mov.w W1,[W14+0x1c]
+rom:7fd3be	mov.w W2,[W14+0x1e]
+rom:7fd3c0	mov.w 0xc0e0,W0
+rom:7fd3c2	mov.w W0,[W14+0x18]
+rom:7fd3c4	mov.w 0xc0e2,W1
+rom:7fd3c6	mov.w W1,[W14+0x16]
+rom:7fd3c8	mov.w 0xc0e4,W0
+rom:7fd3ca	mov.w W0,[W14+0x14]
+rom:7fd3cc	mov.w #0xe54,W0
+rom:7fd3ce	mov.w [W0],W0
+rom:7fd3d0	mov.w W0,W1
+rom:7fd3d2	bset.w W1,#0x1
+rom:7fd3d4	mov.w #0xe54,W0
+rom:7fd3d6	mov.w W1,[W0]
+rom:7fd3d8	mov.w #0xe54,W0
+rom:7fd3da	mov.w [W0],W1
+rom:7fd3dc	mov.w #0xfffe,W0
+rom:7fd3de	and.w W1,W0,W1
+rom:7fd3e0	mov.w #0xe54,W0
+rom:7fd3e2	mov.w W1,[W0]
+rom:7fd3e4	clr.w W0
+rom:7fd3e6	mov.w W0,[W14+0x8]
+rom:7fd3e8	bra 0x7fd5dc
+rom:7fd3ea	mov.w [W14+0x1a],W0
+rom:7fd3ec	mov.w #0x2,W2
+rom:7fd3ee	repeat 0x11 div.sw W0,W2
+rom:7fd3f2	mov.w W0,W2
+rom:7fd3f4	mov.w [W14+0x8],W1
+rom:7fd3f6	mov.w [W14+0x1c],W0
+rom:7fd3f8	add.w W1,W0,W1
+rom:7fd3fa	mov.w #0xf0,W0
+rom:7fd3fc	mulw.uu W1,W0,W0
+rom:7fd3fe	add.w W2,W0,W0
+rom:7fd400	mov.w W0,[W14+0x6]
+rom:7fd402	mov.w #0xe32,W0
+rom:7fd404	mov.w [W14+0x6],W1
+rom:7fd406	mov.w W1,[W0]
+rom:7fd408	mov.w [W14+0x6],W0
+rom:7fd40a	inc.w W0,W0
+rom:7fd40c	mov.w W0,[W14+0x6]
+rom:7fd40e	mov.w #0xe64,W0
+rom:7fd410	mov.w [W0],W1
+rom:7fd412	mov.w #0xfffd,W0
+rom:7fd414	and.w W1,W0,W1
+rom:7fd416	mov.w #0xe64,W0
+rom:7fd418	mov.w W1,[W0]
+rom:7fd41a	mov.w #0xe64,W0
+rom:7fd41c	mov.w [W0],W1
+rom:7fd41e	mov.w #0x4003,W0
+rom:7fd420	ior.w W1,W0,W1
+rom:7fd422	mov.w #0xe64,W0
+rom:7fd424	mov.w W1,[W0]
+rom:7fd426	mov.w [W14+0x1a],W0
+rom:7fd428	mov.w #0x2,W2
+rom:7fd42a	repeat 0x11 div.sw W0,W2
+rom:7fd42e	add.w W0,W0,W0
+rom:7fd430	mov.w W0,W1
+rom:7fd432	mov.w [W14+0x1a],W0
+rom:7fd434	sub.w W1,W0,[W15]
+rom:7fd436	bra nz,0x7fd43e
+rom:7fd438	clr.w W0
+rom:7fd43a	mov.w W0,[W14+0x2]
+rom:7fd43c	bra 0x7fd446
+rom:7fd43e	mov.w #0xf0,W0
+rom:7fd440	mov.w W0,[W14+0x4]
+rom:7fd442	mov.w #0x1,W0
+rom:7fd444	mov.w W0,[W14+0x2]
+rom:7fd446	clr.w W0
+rom:7fd448	mov.w W0,[W14+0x12]
+rom:7fd44a	mov.w [W14+0x8],W0
+rom:7fd44c	add.w W0,#0x3,W0
+rom:7fd44e	mov.w W0,[W14+0xc]
+rom:7fd450	bra 0x7fd5ae
+rom:7fd452	mov.w [W14+0x10],W1
+rom:7fd454	mov.w #0xffd0,W0
+rom:7fd456	add.w W1,W0,W0
+rom:7fd458	mov.w W0,[W14+0x10]
+rom:7fd45a	mov.w [W14+0x10],W0
+rom:7fd45c	cp0.w W0
+rom:7fd45e	bra lt,0x7fd47e
+rom:7fd460	mov.w [W14+0x10],W1
+rom:7fd462	mov.w #0x2a,W0
+rom:7fd464	sub.w W1,W0,[W15]
+rom:7fd466	bra gt,0x7fd47e
+rom:7fd468	mov.w [W14+0x10],W1
+rom:7fd46a	mov.w [W14+0x16],W0
+rom:7fd46c	mulw.uu W1,W0,W2
+rom:7fd46e	mov.w [W14+0xc],W0
+rom:7fd470	add.w W2,W0,W0
+rom:7fd472	add.w W0,W0,W1
+rom:7fd474	mov.w #0xc0e0,W0
+rom:7fd476	add.w W1,W0,W0
+rom:7fd478	mov.w [W0],W1
+rom:7fd47a	mov.w W1,[W14+0xe]
+rom:7fd47c	bra 0x7fd482
+rom:7fd47e	clr.w W0
+rom:7fd480	mov.w W0,[W14+0xe]
+rom:7fd482	clr.w W0
+rom:7fd484	mov.w W0,[W14+0xa]
+rom:7fd486	bra 0x7fd51c
+rom:7fd488	mov.w [W14+0xe],W1
+rom:7fd48a	mov.w [W14+0xa],W0
+rom:7fd48c	asr.w W1,W0,W0
+rom:7fd48e	and.w W0,#0x1,W0
+rom:7fd490	cp0.b W0
+rom:7fd492	bra z,0x7fd49a
+rom:7fd494	mov.w #0xf7,W0
+rom:7fd496	mov.w W0,[W14]
+rom:7fd498	bra 0x7fd49e
+rom:7fd49a	mov.w #0xf0,W0
+rom:7fd49c	mov.w W0,[W14]
+rom:7fd49e	mov.w [W14+0x2],W0
+rom:7fd4a0	sub.w W0,#0x1,[W15]
+rom:7fd4a2	bra nz,0x7fd50e
+rom:7fd4a4	mov.w [W14],W0
+rom:7fd4a6	sl W0,#0x8,W1
+rom:7fd4a8	mov.w [W14+0x4],W0
+rom:7fd4aa	ior.w W0,W1,W0
+rom:7fd4ac	mov.w W0,[W14+0x4]
+rom:7fd4ae	mov.w [W14+0x4],W1
+rom:7fd4b0	mov.w #0xe32,W0
+rom:7fd4b2	mov.w W1,[W0]
+rom:7fd4b4	mov.w #0xe64,W0
+rom:7fd4b6	mov.w [W0],W1
+rom:7fd4b8	mov.w #0xbfff,W0
+rom:7fd4ba	and.w W1,W0,W1
+rom:7fd4bc	mov.w #0xe64,W0
+rom:7fd4be	mov.w W1,[W0]
+rom:7fd4c0	mov.w #0xe64,W0
+rom:7fd4c2	mov.w [W0],W1
+rom:7fd4c4	mov.w #0xbfff,W0
+rom:7fd4c6	and.w W1,W0,W1
+rom:7fd4c8	mov.w #0xe64,W0
+rom:7fd4ca	mov.w W1,[W0]
+rom:7fd4cc	mov.w #0xe64,W0
+rom:7fd4ce	mov.w [W0],W1
+rom:7fd4d0	mov.w #0xbfff,W0
+rom:7fd4d2	and.w W1,W0,W1
+rom:7fd4d4	mov.w #0xe64,W0
+rom:7fd4d6	mov.w W1,[W0]
+rom:7fd4d8	mov.w #0xe64,W0
+rom:7fd4da	mov.w [W0],W1
+rom:7fd4dc	mov.w #0xbfff,W0
+rom:7fd4de	and.w W1,W0,W1
+rom:7fd4e0	mov.w #0xe64,W0
+rom:7fd4e2	mov.w W1,[W0]
+rom:7fd4e4	mov.w #0xe64,W0
+rom:7fd4e6	mov.w [W0],W1
+rom:7fd4e8	mov.w #0xbfff,W0
+rom:7fd4ea	and.w W1,W0,W1
+rom:7fd4ec	mov.w #0xe64,W0
+rom:7fd4ee	mov.w W1,[W0]
+rom:7fd4f0	mov.w #0xe64,W0
+rom:7fd4f2	mov.w [W0],W1
+rom:7fd4f4	mov.w #0xbfff,W0
+rom:7fd4f6	and.w W1,W0,W1
+rom:7fd4f8	mov.w #0xe64,W0
+rom:7fd4fa	mov.w W1,[W0]
+rom:7fd4fc	mov.w #0xe64,W0
+rom:7fd4fe	mov.w [W0],W1
+rom:7fd500	mov.w #0x4003,W0
+rom:7fd502	ior.w W1,W0,W1
+rom:7fd504	mov.w #0xe64,W0
+rom:7fd506	mov.w W1,[W0]
+rom:7fd508	clr.w W0
+rom:7fd50a	mov.w W0,[W14+0x2]
+rom:7fd50c	bra 0x7fd516
+rom:7fd50e	mov.w [W14],W0
+rom:7fd510	mov.w W0,[W14+0x4]
+rom:7fd512	mov.w #0x1,W0
+rom:7fd514	mov.w W0,[W14+0x2]
+rom:7fd516	mov.w [W14+0xa],W0
+rom:7fd518	inc.w W0,W0
+rom:7fd51a	mov.w W0,[W14+0xa]
+rom:7fd51c	mov.w [W14+0xa],W1
+rom:7fd51e	mov.w [W14+0x18],W0
+rom:7fd520	sub.w W1,W0,[W15]
+rom:7fd522	bra lt,0x7fd488
+rom:7fd524	clr.w W0
+rom:7fd526	mov.w W0,[W14+0xa]
+rom:7fd528	bra 0x7fd5a6
+rom:7fd52a	mov.w [W14+0x2],W0
+rom:7fd52c	sub.w W0,#0x1,[W15]
+rom:7fd52e	bra nz,0x7fd598
+rom:7fd530	mov.w [W14+0x4],W1
+rom:7fd532	mov.w #0xf000,W0
+rom:7fd534	ior.w W1,W0,W0
+rom:7fd536	mov.w W0,[W14+0x4]
+rom:7fd538	mov.w [W14+0x4],W1
+rom:7fd53a	mov.w #0xe32,W0
+rom:7fd53c	mov.w W1,[W0]
+rom:7fd53e	mov.w #0xe64,W0
+rom:7fd540	mov.w [W0],W1
+rom:7fd542	mov.w #0xbfff,W0
+rom:7fd544	and.w W1,W0,W1
+rom:7fd546	mov.w #0xe64,W0
+rom:7fd548	mov.w W1,[W0]
+rom:7fd54a	mov.w #0xe64,W0
+rom:7fd54c	mov.w [W0],W1
+rom:7fd54e	mov.w #0xbfff,W0
+rom:7fd550	and.w W1,W0,W1
+rom:7fd552	mov.w #0xe64,W0
+rom:7fd554	mov.w W1,[W0]
+rom:7fd556	mov.w #0xe64,W0
+rom:7fd558	mov.w [W0],W1
+rom:7fd55a	mov.w #0xbfff,W0
+rom:7fd55c	and.w W1,W0,W1
+rom:7fd55e	mov.w #0xe64,W0
+rom:7fd560	mov.w W1,[W0]
+rom:7fd562	mov.w #0xe64,W0
+rom:7fd564	mov.w [W0],W1
+rom:7fd566	mov.w #0xbfff,W0
+rom:7fd568	and.w W1,W0,W1
+rom:7fd56a	mov.w #0xe64,W0
+rom:7fd56c	mov.w W1,[W0]
+rom:7fd56e	mov.w #0xe64,W0
+rom:7fd570	mov.w [W0],W1
+rom:7fd572	mov.w #0xbfff,W0
+rom:7fd574	and.w W1,W0,W1
+rom:7fd576	mov.w #0xe64,W0
+rom:7fd578	mov.w W1,[W0]
+rom:7fd57a	mov.w #0xe64,W0
+rom:7fd57c	mov.w [W0],W1
+rom:7fd57e	mov.w #0xbfff,W0
+rom:7fd580	and.w W1,W0,W1
+rom:7fd582	mov.w #0xe64,W0
+rom:7fd584	mov.w W1,[W0]
+rom:7fd586	mov.w #0xe64,W0
+rom:7fd588	mov.w [W0],W1
+rom:7fd58a	mov.w #0x4003,W0
+rom:7fd58c	ior.w W1,W0,W1
+rom:7fd58e	mov.w #0xe64,W0
+rom:7fd590	mov.w W1,[W0]
+rom:7fd592	clr.w W0
+rom:7fd594	mov.w W0,[W14+0x2]
+rom:7fd596	bra 0x7fd5a0
+rom:7fd598	mov.w #0xf0,W0
+rom:7fd59a	mov.w W0,[W14+0x4]
+rom:7fd59c	mov.w #0x1,W0
+rom:7fd59e	mov.w W0,[W14+0x2]
+rom:7fd5a0	mov.w [W14+0xa],W0
+rom:7fd5a2	inc.w W0,W0
+rom:7fd5a4	mov.w W0,[W14+0xa]
+rom:7fd5a6	mov.w [W14+0xa],W1
+rom:7fd5a8	mov.w [W14+0x14],W0
+rom:7fd5aa	sub.w W1,W0,[W15]
+rom:7fd5ac	bra lt,0x7fd52a
+rom:7fd5ae	mov.w [W14+0x12],W0
+rom:7fd5b0	mov.w W0,W1
+rom:7fd5b2	mov.w [W14+0x1e],W0
+rom:7fd5b4	add.w W1,W0,W0
+rom:7fd5b6	mov.b [W0],W0
+rom:7fd5b8	se W0,W0
+rom:7fd5ba	mov.w W0,[W14+0x10]
+rom:7fd5bc	clr.b W1
+rom:7fd5be	mov.b W1,[W14+0x20]
+rom:7fd5c0	mov.w [W14+0x10],W0
+rom:7fd5c2	cp0.w W0
+rom:7fd5c4	bra z,0x7fd5ca
+rom:7fd5c6	mov.b 0x1,W0
+rom:7fd5c8	mov.b W0,[W14+0x20]
+rom:7fd5ca	mov.w [W14+0x12],W0
+rom:7fd5cc	inc.w W0,W0
+rom:7fd5ce	mov.w W0,[W14+0x12]
+rom:7fd5d0	mov.b [W14+0x20],W1
+rom:7fd5d2	cp0.b W1
+rom:7fd5d4	bra nz,0x7fd452
+rom:7fd5d6	mov.w [W14+0x8],W0
+rom:7fd5d8	inc.w W0,W0
+rom:7fd5da	mov.w W0,[W14+0x8]
+rom:7fd5dc	mov.w [W14+0x8],W1
+rom:7fd5de	mov.w [W14+0x16],W0
+rom:7fd5e0	sub.w W1,W0,[W15]
+rom:7fd5e2	bra lt,0x7fd3ea
+rom:7fd5e4	ulnk
+rom:7fd5e6	return
+rom:7fd5e8	lnk #0x18
+rom:7fd5ea	mov.w W0,[W14+0x10]
+rom:7fd5ec	mov.w W1,[W14+0x12]
+rom:7fd5ee	mov.w W2,[W14+0x14]
+rom:7fd5f0	mov.w W3,[W14+0x16]
+rom:7fd5f2	mov.w #0xe54,W0
+rom:7fd5f4	mov.w [W0],W0
+rom:7fd5f6	mov.w W0,W1
+rom:7fd5f8	bset.w W1,#0x1
+rom:7fd5fa	mov.w #0xe54,W0
+rom:7fd5fc	mov.w W1,[W0]
+rom:7fd5fe	mov.w #0xe54,W0
+rom:7fd600	mov.w [W0],W1
+rom:7fd602	mov.w #0xfffe,W0
+rom:7fd604	and.w W1,W0,W1
+rom:7fd606	mov.w #0xe54,W0
+rom:7fd608	mov.w W1,[W0]
+rom:7fd60a	mov.w [W14+0x14],W0
+rom:7fd60c	btg.w W0,#0x0
+rom:7fd60e	and.w W0,#0x1,W0
+rom:7fd610	mov.w W0,[W14+0x6]
+rom:7fd612	mov.w [W14+0x14],W1
+rom:7fd614	mov.w [W14+0x10],W0
+rom:7fd616	add.w W1,W0,W0
+rom:7fd618	btg.w W0,#0x0
+rom:7fd61a	and.w W0,#0x1,W0
+rom:7fd61c	mov.w W0,[W14+0x4]
+rom:7fd61e	mov.w [W14+0x6],W0
+rom:7fd620	cp0.w W0
+rom:7fd622	bra nz,0x7fd6ce
+rom:7fd624	mov.w [W14+0x14],W0
+rom:7fd626	mov.w #0x2,W2
+rom:7fd628	repeat 0x11 div.sw W0,W2
+rom:7fd62c	mov.w W0,W2
+rom:7fd62e	mov.w [W14+0x16],W1
+rom:7fd630	mov.w #0xf0,W0
+rom:7fd632	mulw.uu W1,W0,W0
+rom:7fd634	add.w W2,W0,W0
+rom:7fd636	mov.w W0,[W14+0xe]
+rom:7fd638	mov.w #0xf7f0,W0
+rom:7fd63a	mov.w W0,[W14]
+rom:7fd63c	clr.w W0
+rom:7fd63e	mov.w W0,[W14+0x8]
+rom:7fd640	bra 0x7fd6c6
+rom:7fd642	mov.w [W14+0xe],W1
+rom:7fd644	mov.w #0xe32,W0
+rom:7fd646	mov.w W1,[W0]
+rom:7fd648	mov.w #0xe64,W0
+rom:7fd64a	mov.w [W0],W1
+rom:7fd64c	mov.w #0xfffd,W0
+rom:7fd64e	and.w W1,W0,W1
+rom:7fd650	mov.w #0xe64,W0
+rom:7fd652	mov.w W1,[W0]
+rom:7fd654	mov.w #0xe64,W0
+rom:7fd656	mov.w [W0],W1
+rom:7fd658	mov.w #0x4003,W0
+rom:7fd65a	ior.w W1,W0,W1
+rom:7fd65c	mov.w #0xe64,W0
+rom:7fd65e	mov.w W1,[W0]
+rom:7fd660	mov.w [W14],W1
+rom:7fd662	mov.w #0xe32,W0
+rom:7fd664	mov.w W1,[W0]
+rom:7fd666	mov.w #0xe64,W0
+rom:7fd668	mov.w [W0],W1
+rom:7fd66a	mov.w #0xbfff,W0
+rom:7fd66c	and.w W1,W0,W1
+rom:7fd66e	mov.w #0xe64,W0
+rom:7fd670	mov.w W1,[W0]
+rom:7fd672	mov.w #0xe64,W0
+rom:7fd674	mov.w [W0],W1
+rom:7fd676	mov.w #0xbfff,W0
+rom:7fd678	and.w W1,W0,W1
+rom:7fd67a	mov.w #0xe64,W0
+rom:7fd67c	mov.w W1,[W0]
+rom:7fd67e	mov.w #0xe64,W0
+rom:7fd680	mov.w [W0],W1
+rom:7fd682	mov.w #0xbfff,W0
+rom:7fd684	and.w W1,W0,W1
+rom:7fd686	mov.w #0xe64,W0
+rom:7fd688	mov.w W1,[W0]
+rom:7fd68a	mov.w #0xe64,W0
+rom:7fd68c	mov.w [W0],W1
+rom:7fd68e	mov.w #0xbfff,W0
+rom:7fd690	and.w W1,W0,W1
+rom:7fd692	mov.w #0xe64,W0
+rom:7fd694	mov.w W1,[W0]
+rom:7fd696	mov.w #0xe64,W0
+rom:7fd698	mov.w [W0],W1
+rom:7fd69a	mov.w #0xbfff,W0
+rom:7fd69c	and.w W1,W0,W1
+rom:7fd69e	mov.w #0xe64,W0
+rom:7fd6a0	mov.w W1,[W0]
+rom:7fd6a2	mov.w #0xe64,W0
+rom:7fd6a4	mov.w [W0],W1
+rom:7fd6a6	mov.w #0xbfff,W0
+rom:7fd6a8	and.w W1,W0,W1
+rom:7fd6aa	mov.w #0xe64,W0
+rom:7fd6ac	mov.w W1,[W0]
+rom:7fd6ae	mov.w #0xe64,W0
+rom:7fd6b0	mov.w [W0],W1
+rom:7fd6b2	mov.w #0x4003,W0
+rom:7fd6b4	ior.w W1,W0,W1
+rom:7fd6b6	mov.w #0xe64,W0
+rom:7fd6b8	mov.w W1,[W0]
+rom:7fd6ba	mov.w [W14+0xe],W0
+rom:7fd6bc	add.w #0xf0,W0
+rom:7fd6be	mov.w W0,[W14+0xe]
+rom:7fd6c0	mov.w [W14+0x8],W0
+rom:7fd6c2	inc.w W0,W0
+rom:7fd6c4	mov.w W0,[W14+0x8]
+rom:7fd6c6	mov.w [W14+0x8],W1
+rom:7fd6c8	mov.w [W14+0x12],W0
+rom:7fd6ca	sub.w W1,W0,[W15]
+rom:7fd6cc	bra lt,0x7fd642
+rom:7fd6ce	mov.w #0xf7f7,W0
+rom:7fd6d0	mov.w W0,[W14]
+rom:7fd6d2	mov.w [W14+0x14],W0
+rom:7fd6d4	inc.w W0,W0
+rom:7fd6d6	mov.w #0x2,W2
+rom:7fd6d8	repeat 0x11 div.sw W0,W2
+rom:7fd6dc	mov.w W0,W2
+rom:7fd6de	mov.w [W14+0x16],W1
+rom:7fd6e0	mov.w #0xf0,W0
+rom:7fd6e2	mulw.uu W1,W0,W0
+rom:7fd6e4	add.w W2,W0,W0
+rom:7fd6e6	mov.w W0,[W14+0xc]
+rom:7fd6e8	mov.w [W14+0x6],W1
+rom:7fd6ea	mov.w [W14+0x4],W0
+rom:7fd6ec	ior.w W1,W0,W0
+rom:7fd6ee	cp0.w W0
+rom:7fd6f0	bra z,0x7fd6fe
+rom:7fd6f2	mov.w [W14+0x10],W0
+rom:7fd6f4	mov.w #0x2,W2
+rom:7fd6f6	repeat 0x11 div.sw W0,W2
+rom:7fd6fa	mov.w W0,[W14+0x2]
+rom:7fd6fc	bra 0x7fd70a
+rom:7fd6fe	mov.w [W14+0x10],W0
+rom:7fd700	mov.w #0x2,W2
+rom:7fd702	repeat 0x11 div.sw W0,W2
+rom:7fd706	dec.w W0,W0
+rom:7fd708	mov.w W0,[W14+0x2]
+rom:7fd70a	clr.w W0
+rom:7fd70c	mov.w W0,[W14+0x8]
+rom:7fd70e	bra 0x7fd7ae
+rom:7fd710	mov.w [W14+0x8],W1
+rom:7fd712	mov.w #0xf0,W0
+rom:7fd714	mulw.uu W1,W0,W2
+rom:7fd716	mov.w [W14+0xc],W0
+rom:7fd718	add.w W2,W0,W0
+rom:7fd71a	mov.w W0,[W14+0xe]
+rom:7fd71c	mov.w [W14+0xe],W1
+rom:7fd71e	mov.w #0xe32,W0
+rom:7fd720	mov.w W1,[W0]
+rom:7fd722	mov.w #0xe64,W0
+rom:7fd724	mov.w [W0],W1
+rom:7fd726	mov.w #0xfffd,W0
+rom:7fd728	and.w W1,W0,W1
+rom:7fd72a	mov.w #0xe64,W0
+rom:7fd72c	mov.w W1,[W0]
+rom:7fd72e	mov.w #0xe64,W0
+rom:7fd730	mov.w [W0],W1
+rom:7fd732	mov.w #0x4003,W0
+rom:7fd734	ior.w W1,W0,W1
+rom:7fd736	mov.w #0xe64,W0
+rom:7fd738	mov.w W1,[W0]
+rom:7fd73a	clr.w W0
+rom:7fd73c	mov.w W0,[W14+0xa]
+rom:7fd73e	bra 0x7fd7a0
+rom:7fd740	mov.w [W14],W1
+rom:7fd742	mov.w #0xe32,W0
+rom:7fd744	mov.w W1,[W0]
+rom:7fd746	mov.w #0xe64,W0
+rom:7fd748	mov.w [W0],W1
+rom:7fd74a	mov.w #0xbfff,W0
+rom:7fd74c	and.w W1,W0,W1
+rom:7fd74e	mov.w #0xe64,W0
+rom:7fd750	mov.w W1,[W0]
+rom:7fd752	mov.w #0xe64,W0
+rom:7fd754	mov.w [W0],W1
+rom:7fd756	mov.w #0xbfff,W0
+rom:7fd758	and.w W1,W0,W1
+rom:7fd75a	mov.w #0xe64,W0
+rom:7fd75c	mov.w W1,[W0]
+rom:7fd75e	mov.w #0xe64,W0
+rom:7fd760	mov.w [W0],W1
+rom:7fd762	mov.w #0xbfff,W0
+rom:7fd764	and.w W1,W0,W1
+rom:7fd766	mov.w #0xe64,W0
+rom:7fd768	mov.w W1,[W0]
+rom:7fd76a	mov.w #0xe64,W0
+rom:7fd76c	mov.w [W0],W1
+rom:7fd76e	mov.w #0xbfff,W0
+rom:7fd770	and.w W1,W0,W1
+rom:7fd772	mov.w #0xe64,W0
+rom:7fd774	mov.w W1,[W0]
+rom:7fd776	mov.w #0xe64,W0
+rom:7fd778	mov.w [W0],W1
+rom:7fd77a	mov.w #0xbfff,W0
+rom:7fd77c	and.w W1,W0,W1
+rom:7fd77e	mov.w #0xe64,W0
+rom:7fd780	mov.w W1,[W0]
+rom:7fd782	mov.w #0xe64,W0
+rom:7fd784	mov.w [W0],W1
+rom:7fd786	mov.w #0xbfff,W0
+rom:7fd788	and.w W1,W0,W1
+rom:7fd78a	mov.w #0xe64,W0
+rom:7fd78c	mov.w W1,[W0]
+rom:7fd78e	mov.w #0xe64,W0
+rom:7fd790	mov.w [W0],W1
+rom:7fd792	mov.w #0x4003,W0
+rom:7fd794	ior.w W1,W0,W1
+rom:7fd796	mov.w #0xe64,W0
+rom:7fd798	mov.w W1,[W0]
+rom:7fd79a	mov.w [W14+0xa],W0
+rom:7fd79c	inc.w W0,W0
+rom:7fd79e	mov.w W0,[W14+0xa]
+rom:7fd7a0	mov.w [W14+0xa],W1
+rom:7fd7a2	mov.w [W14+0x2],W0
+rom:7fd7a4	sub.w W1,W0,[W15]
+rom:7fd7a6	bra lt,0x7fd740
+rom:7fd7a8	mov.w [W14+0x8],W0
+rom:7fd7aa	inc.w W0,W0
+rom:7fd7ac	mov.w W0,[W14+0x8]
+rom:7fd7ae	mov.w [W14+0x8],W1
+rom:7fd7b0	mov.w [W14+0x12],W0
+rom:7fd7b2	sub.w W1,W0,[W15]
+rom:7fd7b4	bra lt,0x7fd710
+rom:7fd7b6	mov.w [W14+0x4],W0
+rom:7fd7b8	cp0.w W0
+rom:7fd7ba	bra nz,0x7fd86a
+rom:7fd7bc	mov.w [W14+0x14],W1
+rom:7fd7be	mov.w [W14+0x10],W0
+rom:7fd7c0	add.w W1,W0,W0
+rom:7fd7c2	mov.w #0x2,W2
+rom:7fd7c4	repeat 0x11 div.sw W0,W2
+rom:7fd7c8	mov.w W0,W2
+rom:7fd7ca	mov.w [W14+0x16],W1
+rom:7fd7cc	mov.w #0xf0,W0
+rom:7fd7ce	mulw.uu W1,W0,W0
+rom:7fd7d0	add.w W2,W0,W0
+rom:7fd7d2	mov.w W0,[W14+0xe]
+rom:7fd7d4	mov.w #0xf0f7,W0
+rom:7fd7d6	mov.w W0,[W14]
+rom:7fd7d8	clr.w W0
+rom:7fd7da	mov.w W0,[W14+0x8]
+rom:7fd7dc	bra 0x7fd862
+rom:7fd7de	mov.w [W14+0xe],W1
+rom:7fd7e0	mov.w #0xe32,W0
+rom:7fd7e2	mov.w W1,[W0]
+rom:7fd7e4	mov.w #0xe64,W0
+rom:7fd7e6	mov.w [W0],W1
+rom:7fd7e8	mov.w #0xfffd,W0
+rom:7fd7ea	and.w W1,W0,W1
+rom:7fd7ec	mov.w #0xe64,W0
+rom:7fd7ee	mov.w W1,[W0]
+rom:7fd7f0	mov.w #0xe64,W0
+rom:7fd7f2	mov.w [W0],W1
+rom:7fd7f4	mov.w #0x4003,W0
+rom:7fd7f6	ior.w W1,W0,W1
+rom:7fd7f8	mov.w #0xe64,W0
+rom:7fd7fa	mov.w W1,[W0]
+rom:7fd7fc	mov.w [W14],W1
+rom:7fd7fe	mov.w #0xe32,W0
+rom:7fd800	mov.w W1,[W0]
+rom:7fd802	mov.w #0xe64,W0
+rom:7fd804	mov.w [W0],W1
+rom:7fd806	mov.w #0xbfff,W0
+rom:7fd808	and.w W1,W0,W1
+rom:7fd80a	mov.w #0xe64,W0
+rom:7fd80c	mov.w W1,[W0]
+rom:7fd80e	mov.w #0xe64,W0
+rom:7fd810	mov.w [W0],W1
+rom:7fd812	mov.w #0xbfff,W0
+rom:7fd814	and.w W1,W0,W1
+rom:7fd816	mov.w #0xe64,W0
+rom:7fd818	mov.w W1,[W0]
+rom:7fd81a	mov.w #0xe64,W0
+rom:7fd81c	mov.w [W0],W1
+rom:7fd81e	mov.w #0xbfff,W0
+rom:7fd820	and.w W1,W0,W1
+rom:7fd822	mov.w #0xe64,W0
+rom:7fd824	mov.w W1,[W0]
+rom:7fd826	mov.w #0xe64,W0
+rom:7fd828	mov.w [W0],W1
+rom:7fd82a	mov.w #0xbfff,W0
+rom:7fd82c	and.w W1,W0,W1
+rom:7fd82e	mov.w #0xe64,W0
+rom:7fd830	mov.w W1,[W0]
+rom:7fd832	mov.w #0xe64,W0
+rom:7fd834	mov.w [W0],W1
+rom:7fd836	mov.w #0xbfff,W0
+rom:7fd838	and.w W1,W0,W1
+rom:7fd83a	mov.w #0xe64,W0
+rom:7fd83c	mov.w W1,[W0]
+rom:7fd83e	mov.w #0xe64,W0
+rom:7fd840	mov.w [W0],W1
+rom:7fd842	mov.w #0xbfff,W0
+rom:7fd844	and.w W1,W0,W1
+rom:7fd846	mov.w #0xe64,W0
+rom:7fd848	mov.w W1,[W0]
+rom:7fd84a	mov.w #0xe64,W0
+rom:7fd84c	mov.w [W0],W1
+rom:7fd84e	mov.w #0x4003,W0
+rom:7fd850	ior.w W1,W0,W1
+rom:7fd852	mov.w #0xe64,W0
+rom:7fd854	mov.w W1,[W0]
+rom:7fd856	mov.w [W14+0xe],W0
+rom:7fd858	add.w #0xf0,W0
+rom:7fd85a	mov.w W0,[W14+0xe]
+rom:7fd85c	mov.w [W14+0x8],W0
+rom:7fd85e	inc.w W0,W0
+rom:7fd860	mov.w W0,[W14+0x8]
+rom:7fd862	mov.w [W14+0x8],W1
+rom:7fd864	mov.w [W14+0x12],W0
+rom:7fd866	sub.w W1,W0,[W15]
+rom:7fd868	bra lt,0x7fd7de
+rom:7fd86a	ulnk
+rom:7fd86c	return
+rom:7fd86e	lnk #0xa
+rom:7fd870	mov.w W0,[W14]
+rom:7fd872	mov.w W1,[W14+0x2]
+rom:7fd874	mov.w W2,[W14+0x4]
+rom:7fd876	mov.w W3,[W14+0x6]
+rom:7fd878	mov.w W4,[W14+0x8]
+rom:7fd87a	mov.w [W14+0x8],W0
+rom:7fd87c	add.w W0,[W14],W0
+rom:7fd87e	mov.w [W14+0x6],W3
+rom:7fd880	mov.w [W14+0x4],W2
+rom:7fd882	mov.w [W14+0x8],W1
+rom:7fd884	rcall 0x7fd5e8
+rom:7fd886	mov.w [W14+0x6],W1
+rom:7fd888	mov.w [W14+0x2],W0
+rom:7fd88a	add.w W1,W0,W1
+rom:7fd88c	mov.w [W14+0x8],W0
+rom:7fd88e	add.w W0,[W14],W0
+rom:7fd890	mov.w W1,W3
+rom:7fd892	mov.w [W14+0x4],W2
+rom:7fd894	mov.w [W14+0x8],W1
+rom:7fd896	rcall 0x7fd5e8
+rom:7fd898	mov.w [W14+0x6],W1
+rom:7fd89a	mov.w [W14+0x8],W0
+rom:7fd89c	add.w W1,W0,W2
+rom:7fd89e	mov.w [W14+0x2],W1
+rom:7fd8a0	mov.w [W14+0x8],W0
+rom:7fd8a2	sub.w W1,W0,W1
+rom:7fd8a4	mov.w W2,W3
+rom:7fd8a6	mov.w [W14+0x4],W2
+rom:7fd8a8	mov.w [W14+0x8],W0
+rom:7fd8aa	rcall 0x7fd5e8
+rom:7fd8ac	mov.w [W14+0x6],W1
+rom:7fd8ae	mov.w [W14+0x8],W0
+rom:7fd8b0	add.w W1,W0,W3
+rom:7fd8b2	mov.w [W14+0x4],W0
+rom:7fd8b4	add.w W0,[W14],W2
+rom:7fd8b6	mov.w [W14+0x2],W1
+rom:7fd8b8	mov.w [W14+0x8],W0
+rom:7fd8ba	sub.w W1,W0,W1
+rom:7fd8bc	mov.w [W14+0x8],W0
+rom:7fd8be	rcall 0x7fd5e8
+rom:7fd8c0	ulnk
+rom:7fd8c2	return
+rom:7fd8c4	lnk #0x1e
+rom:7fd8c6	clr.w W0
+rom:7fd8c8	mov.w W0,[W14+0xe]
+rom:7fd8ca	mov.w #0x10,W0
+rom:7fd8cc	mov.w W0,[W14+0xc]
+rom:7fd8ce	mov.w #0xb4,W0
+rom:7fd8d0	mov.w W0,[W14+0xa]
+rom:7fd8d2	clr.w W0
+rom:7fd8d4	mov.w W0,[W14+0x8]
+rom:7fd8d6	mov.w #0x740,W0
+rom:7fd8d8	mov.w [W0],W0
+rom:7fd8da	mov.w W0,0x1282
+rom:7fd8dc	rcall 0x7fe090
+rom:7fd8de	rcall 0x7fe60c
+rom:7fd8e0	bset.w 0x0e42,#0x6
+rom:7fd8e2	mov.w #0x3,W2
+rom:7fd8e4	mov.w #0x78,W1
+rom:7fd8e6	mov.w #0x9a,W0
+rom:7fd8e8	mov.w #0x743,W3
+rom:7fd8ea	mov.b W1,[W3]
+rom:7fd8ec	mov.b W0,[W3]
+rom:7fd8ee	mov.b W2,[W3]
+rom:7fd8f0	mov.w #0x742,W0
+rom:7fd8f2	mov.w [W0],W0
+rom:7fd8f4	mov.w W0,W2
+rom:7fd8f6	bset.w W2,#0x0
+rom:7fd8f8	mov.w #0x46,W1
+rom:7fd8fa	mov.w #0x57,W0
+rom:7fd8fc	mov.w #0x742,W3
+rom:7fd8fe	mov.b W1,[W3]
+rom:7fd900	mov.b W0,[W3]
+rom:7fd902	mov.b W2,[W3]
+rom:7fd904	mov.w #0x743,W0
+rom:7fd906	mov.b [W0],W0
+rom:7fd908	mov.b 0x70,W2
+rom:7fd90a	and.b W0,W2,W1
+rom:7fd90c	mov.b 0x30,W0
+rom:7fd90e	sub.b W1,W0,[W15]
+rom:7fd910	bra nz,0x7fd904
+rom:7fd912	mov.w #0x742,W0
+rom:7fd914	mov.b [W0],W0
+rom:7fd916	and.b #0x20,W0
+rom:7fd918	cp0.b W0
+rom:7fd91a	bra z,0x7fd912
+rom:7fd91c	mov.w #0x744,W0
+rom:7fd91e	mov.b [W0],W0
+rom:7fd920	mov.b 0x3f,W3
+rom:7fd922	and.b W0,W3,W1
+rom:7fd924	mov.w #0x744,W0
+rom:7fd926	mov.b W1,[W0]
+rom:7fd928	bclr.w 0x0e42,#0x6
+rom:7fd92a	rcall 0x7fc6a6
+rom:7fd92c	clr.w W0
+rom:7fd92e	rcall 0x7fd2f4
+rom:7fd930	mov.w #0x5,W4
+rom:7fd932	mov.w #0x12,W3
+rom:7fd934	mov.w #0x8c,W2
+rom:7fd936	mov.w #0x1e,W1
+rom:7fd938	mov.w #0xc3,W0
+rom:7fd93a	rcall 0x7fd86e
+rom:7fd93c	mov.w #0xc5e3,W2
+rom:7fd93e	mov.w #0x1e,W1
+rom:7fd940	mov.w #0xaa,W0
+rom:7fd942	rcall 0x7fd3b8
+rom:7fd944	mov.w #0x122,W0
+rom:7fd946	mov.w [W0],W0
+rom:7fd948	mul.uu W0,#0x1,W2
+rom:7fd94a	mov.w #0x124,W0
+rom:7fd94c	mov.w [W0],W0
+rom:7fd94e	mov.w #0x0,W1
+rom:7fd950	sl W0,#0x0,W1
+rom:7fd952	mov.w #0x0,W0
+rom:7fd954	ior.w W2,W0,W0
+rom:7fd956	ior.w W3,W1,W1
+rom:7fd958	mov.d W0,[W14]
+rom:7fd95a	bra 0x7fd98a
+rom:7fd95c	mov.w #0x122,W0
+rom:7fd95e	mov.w [W0],W0
+rom:7fd960	mul.uu W0,#0x1,W2
+rom:7fd962	mov.w #0x124,W0
+rom:7fd964	mov.w [W0],W0
+rom:7fd966	mov.w #0x0,W1
+rom:7fd968	sl W0,#0x0,W1
+rom:7fd96a	mov.w #0x0,W0
+rom:7fd96c	ior.w W2,W0,W0
+rom:7fd96e	ior.w W3,W1,W1
+rom:7fd970	mov.w W0,[W14+0x4]
+rom:7fd972	mov.w W1,[W14+0x6]
+rom:7fd974	mov.w [W14+0x4],W0
+rom:7fd976	mov.w [W14+0x6],W1
+rom:7fd978	sub.w W0,[W14++],W2
+rom:7fd97a	subb.w W1,[W14--],W3
+rom:7fd97c	mov.d W2,W0
+rom:7fd97e	mov.d W0,W2
+rom:7fd980	mov.w #0x3680,W0
+rom:7fd982	mov.w #0x26be,W1
+rom:7fd984	sub.w W2,W0,[W15]
+rom:7fd986	subb.w W3,W1,[W15]
+rom:7fd988	bra gtu,0x7fdace
+rom:7fd98a	mov.w #0xe63,W0
+rom:7fd98c	mov.b [W0],W0
+rom:7fd98e	and.b W0,#0x2,W0
+rom:7fd990	cp0.b W0
+rom:7fd992	bra nz,0x7fd95c
+rom:7fd994	mov.w #0x741,W0
+rom:7fd996	mov.b [W0],W1
+rom:7fd998	mov.b 0x80,W0
+rom:7fd99a	and.b W1,W0,W0
+rom:7fd99c	cp0.b W0
+rom:7fd99e	bra z,0x7fd9ae
+rom:7fd9a0	mov.w #0xc5f3,W2
+rom:7fd9a2	mov.w #0x50,W1
+rom:7fd9a4	mov.w #0xaf,W0
+rom:7fd9a6	rcall 0x7fd3b8
+rom:7fd9a8	mov.w #0x1,W0
+rom:7fd9aa	mov.w W0,[W14+0x10]
+rom:7fd9ac	bra 0x7fda5c
+rom:7fd9ae	mov.w #0x741,W0
+rom:7fd9b0	mov.b [W0],W0
+rom:7fd9b2	and.b #0x40,W0
+rom:7fd9b4	cp0.b W0
+rom:7fd9b6	bra z,0x7fd9c6
+rom:7fd9b8	mov.w #0xc601,W2
+rom:7fd9ba	mov.w #0x50,W1
+rom:7fd9bc	mov.w #0xaa,W0
+rom:7fd9be	rcall 0x7fd3b8
+rom:7fd9c0	mov.w #0x1,W0
+rom:7fd9c2	mov.w W0,[W14+0x10]
+rom:7fd9c4	bra 0x7fda5c
+rom:7fd9c6	mov.w #0x741,W0
+rom:7fd9c8	mov.b [W0],W0
+rom:7fd9ca	and.b W0,#0x2,W0
+rom:7fd9cc	cp0.b W0
+rom:7fd9ce	bra z,0x7fd9de
+rom:7fd9d0	mov.w #0xc610,W2
+rom:7fd9d2	mov.w #0x50,W1
+rom:7fd9d4	mov.w #0x87,W0
+rom:7fd9d6	rcall 0x7fd3b8
+rom:7fd9d8	mov.w #0x1,W0
+rom:7fd9da	mov.w W0,[W14+0x10]
+rom:7fd9dc	bra 0x7fda5c
+rom:7fd9de	mov.w #0x740,W0
+rom:7fd9e0	mov.b [W0],W1
+rom:7fd9e2	mov.b 0x80,W0
+rom:7fd9e4	and.b W1,W0,W0
+rom:7fd9e6	cp0.b W0
+rom:7fd9e8	bra z,0x7fd9f0
+rom:7fd9ea	mov.w #0x2,W0
+rom:7fd9ec	mov.w W0,[W14+0x10]
+rom:7fd9ee	bra 0x7fda5c
+rom:7fd9f0	mov.w #0x740,W0
+rom:7fd9f2	mov.b [W0],W0
+rom:7fd9f4	and.b W0,#0x10,W0
+rom:7fd9f6	cp0.b W0
+rom:7fd9f8	bra z,0x7fda08
+rom:7fd9fa	mov.w #0xc624,W2
+rom:7fd9fc	mov.w #0x50,W1
+rom:7fd9fe	mov.w #0xa0,W0
+rom:7fda00	rcall 0x7fd3b8
+rom:7fda02	mov.w #0x1,W0
+rom:7fda04	mov.w W0,[W14+0x10]
+rom:7fda06	bra 0x7fda5c
+rom:7fda08	mov.w #0x740,W0
+rom:7fda0a	mov.b [W0],W0
+rom:7fda0c	and.b W0,#0x2,W0
+rom:7fda0e	cp0.b W0
+rom:7fda10	bra z,0x7fda2a
+rom:7fda12	mov.w #0x740,W0
+rom:7fda14	mov.b [W0],W0
+rom:7fda16	and.b W0,#0x1,W0
+rom:7fda18	cp0.b W0
+rom:7fda1a	bra nz,0x7fda2a
+rom:7fda1c	mov.w #0xc635,W2
+rom:7fda1e	mov.w #0x50,W1
+rom:7fda20	mov.w #0xa5,W0
+rom:7fda22	rcall 0x7fd3b8
+rom:7fda24	mov.w #0x1,W0
+rom:7fda26	mov.w W0,[W14+0x10]
+rom:7fda28	bra 0x7fda5c
+rom:7fda2a	mov.w #0x740,W0
+rom:7fda2c	mov.b [W0],W0
+rom:7fda2e	and.b #0x40,W0
+rom:7fda30	cp0.b W0
+rom:7fda32	bra z,0x7fda42
+rom:7fda34	mov.w #0xc645,W2
+rom:7fda36	mov.w #0x50,W1
+rom:7fda38	mov.w #0x9b,W0
+rom:7fda3a	rcall 0x7fd3b8
+rom:7fda3c	mov.w #0x3,W0
+rom:7fda3e	mov.w W0,[W14+0x10]
+rom:7fda40	bra 0x7fda5c
+rom:7fda42	mov.w #0x740,W0
+rom:7fda44	mov.b [W0],W0
+rom:7fda46	and.b W0,#0x1,W0
+rom:7fda48	cp0.b W0
+rom:7fda4a	bra z,0x7fda5a
+rom:7fda4c	mov.w #0xc657,W2
+rom:7fda4e	mov.w #0x50,W1
+rom:7fda50	mov.w #0xaf,W0
+rom:7fda52	rcall 0x7fd3b8
+rom:7fda54	mov.w #0x2,W0
+rom:7fda56	mov.w W0,[W14+0x10]
+rom:7fda58	bra 0x7fda5c
+rom:7fda5a	rcall 0x7fe6aa
+rom:7fda5c	mov.w #0x3,W0
+rom:7fda5e	mov.w #0x740,W1
+rom:7fda60	mov.w W0,[W1]
+rom:7fda62	mov.w [W14+0x10],W0
+rom:7fda64	sub.w W0,#0x1,[W15]
+rom:7fda66	bra nz,0x7fdaa2
+rom:7fda68	mov.w 0x1282,W0
+rom:7fda6a	mov.w W0,[W14+0x16]
+rom:7fda6c	mov.b [W14+0x17],W1
+rom:7fda6e	mov.w #0x1050,W0
+rom:7fda70	rcall 0x7fdf28
+rom:7fda72	mov.b [W14+0x16],W1
+rom:7fda74	mov.w #0x1052,W0
+rom:7fda76	rcall 0x7fdf28
+rom:7fda78	mov.w #0x1050,W2
+rom:7fda7a	mov.w #0x64,W1
+rom:7fda7c	mov.w #0xdc,W0
+rom:7fda7e	rcall 0x7fd3b8
+rom:7fda80	mov.w #0x906,W0
+rom:7fda82	mov.w [W0],W0
+rom:7fda84	mov.w W0,[W14+0x16]
+rom:7fda86	mov.b [W14+0x17],W1
+rom:7fda88	mov.w #0x1050,W0
+rom:7fda8a	rcall 0x7fdf28
+rom:7fda8c	mov.b [W14+0x16],W1
+rom:7fda8e	mov.w #0x1052,W0
+rom:7fda90	rcall 0x7fdf28
+rom:7fda92	mov.w #0x1050,W2
+rom:7fda94	mov.w #0x82,W1
+rom:7fda96	mov.w #0xdc,W0
+rom:7fda98	rcall 0x7fd3b8
+rom:7fda9a	mov.w #0x2,W0
+rom:7fda9c	rcall 0x7fddd0
+rom:7fda9e	mov.w #0x2,W0
+rom:7fdaa0	mov.w W0,[W14+0x10]
+rom:7fdaa2	mov.w [W14+0x10],W0
+rom:7fdaa4	sub.w W0,#0x2,[W15]
+rom:7fdaa6	bra nz,0x7fdace
+rom:7fdaa8	mov.w #0x200,W1
+rom:7fdaaa	clr.w W0
+rom:7fdaac	rcall 0x7fe69a
+rom:7fdaae	sub.w W0,#0x0,[W15]
+rom:7fdab0	subb.w W1,#0x0,[W15]
+rom:7fdab2	bra nz,0x7fdab6
+rom:7fdab4	rcall 0x7fe6a2
+rom:7fdab6	rcall 0x7fdeb2
+rom:7fdab8	sub.w W0,#0x0,[W15]
+rom:7fdaba	subb.w W1,#0x0,[W15]
+rom:7fdabc	bra nz,0x7fdac2
+rom:7fdabe	rcall 0x7fe6a2
+rom:7fdac0	bra 0x7fdace
+rom:7fdac2	mov.w #0xc665,W2
+rom:7fdac4	mov.w #0x64,W1
+rom:7fdac6	mov.w #0xa5,W0
+rom:7fdac8	rcall 0x7fd3b8
+rom:7fdaca	mov.w #0x1,W0
+rom:7fdacc	rcall 0x7fddd0
+rom:7fdace	mov.w #0xc675,W2
+rom:7fdad0	mov.w #0x78,W1
+rom:7fdad2	mov.w #0x96,W0
+rom:7fdad4	rcall 0x7fd3b8
+rom:7fdad6	mov.w #0xe63,W0
+rom:7fdad8	mov.b [W0],W0
+rom:7fdada	and.b W0,#0x2,W0
+rom:7fdadc	cp0.b W0
+rom:7fdade	bra nz,0x7fdad6
+rom:7fdae0	mov.w #0x68,W1
+rom:7fdae2	mov.w #0x238,W0
+rom:7fdae4	mov.w W1,[W0]
+rom:7fdae6	mov.w #0x8000,W1
+rom:7fdae8	mov.w #0x230,W0
+rom:7fdaea	mov.w W1,[W0]
+rom:7fdaec	mov.w #0x400,W1
+rom:7fdaee	mov.w #0x232,W0
+rom:7fdaf0	mov.w W1,[W0]
+rom:7fdaf2	mul.uu W0,#0x0,W0
+rom:7fdaf4	mov.w W0,0x1078
+rom:7fdaf6	mov.w W1,0x107a
+rom:7fdaf8	bra 0x7fdc2c
+rom:7fdafa	add.w W14,#0x18,W0
+rom:7fdafc	rcall 0x7fde0e
+rom:7fdafe	mov.w [W14+0x8],W0
+rom:7fdb00	cp0.w W0
+rom:7fdb02	bra nz,0x7fdb16
+rom:7fdb04	mov.b [W14+0x18],W1
+rom:7fdb06	mov.b 0x3d,W0
+rom:7fdb08	sub.b W1,W0,[W15]
+rom:7fdb0a	bra nz,0x7fdc2c
+rom:7fdb0c	mov.w #0xc5cb,W0
+rom:7fdb0e	rcall 0x7fde86
+rom:7fdb10	mov.w #0x1,W0
+rom:7fdb12	mov.w W0,[W14+0x8]
+rom:7fdb14	bra 0x7fdc2c
+rom:7fdb16	mov.b [W14+0x18],W0
+rom:7fdb18	se W0,W0
+rom:7fdb1a	mul.su W0,#0x1,W2
+rom:7fdb1c	mov.w #0xffc3,W0
+rom:7fdb1e	mov.w #0xffff,W1
+rom:7fdb20	add.w W0,W2,W2
+rom:7fdb22	addc.w W1,W3,W3
+rom:7fdb24	mov.w W2,[W14+0x1a]
+rom:7fdb26	mov.w W3,[W14+0x1c]
+rom:7fdb28	mov.w #0x39,W0
+rom:7fdb2a	mov.w #0x0,W1
+rom:7fdb2c	mov.w [W14+0x1a],W2
+rom:7fdb2e	mov.w [W14+0x1c],W3
+rom:7fdb30	sub.w W2,W0,[W15]
+rom:7fdb32	subb.w W3,W1,[W15]
+rom:7fdb34	bra gtu,0x7fdc2c
+rom:7fdb36	mov.w [W14+0x1a],W0
+rom:7fdb38	mov.w [W14+0x1c],W1
+rom:7fdb3a	bra W0
+rom:7fdb3c	bra 0x7fdbbe
+rom:7fdb3e	bra 0x7fdc2c
+rom:7fdb40	bra 0x7fdbd2
+rom:7fdb42	bra 0x7fdc2c
+rom:7fdb44	bra 0x7fdc2c
+rom:7fdb46	bra 0x7fdc2c
+rom:7fdb48	bra 0x7fdc2c
+rom:7fdb4a	bra 0x7fdbd8
+rom:7fdb4c	bra 0x7fdbee
+rom:7fdb4e	bra 0x7fdc2c
+rom:7fdb50	bra 0x7fdc2c
+rom:7fdb52	bra 0x7fdc2c
+rom:7fdb54	bra 0x7fdc2c
+rom:7fdb56	bra 0x7fdc2c
+rom:7fdb58	bra 0x7fdc2c
+rom:7fdb5a	bra 0x7fdc2c
+rom:7fdb5c	bra 0x7fdc2c
+rom:7fdb5e	bra 0x7fdc2c
+rom:7fdb60	bra 0x7fdc2c
+rom:7fdb62	bra 0x7fdc2c
+rom:7fdb64	bra 0x7fdc2c
+rom:7fdb66	bra 0x7fdc2c
+rom:7fdb68	bra 0x7fdc2c
+rom:7fdb6a	bra 0x7fdc2c
+rom:7fdb6c	bra 0x7fdc2c
+rom:7fdb6e	bra 0x7fdc2c
+rom:7fdb70	bra 0x7fdc2c
+rom:7fdb72	bra 0x7fdc2c
+rom:7fdb74	bra 0x7fdc2c
+rom:7fdb76	bra 0x7fdc2c
+rom:7fdb78	bra 0x7fdc2c
+rom:7fdb7a	bra 0x7fdc2c
+rom:7fdb7c	bra 0x7fdc2c
+rom:7fdb7e	bra 0x7fdc2c
+rom:7fdb80	bra 0x7fdc2c
+rom:7fdb82	bra 0x7fdc2c
+rom:7fdb84	bra 0x7fdc2c
+rom:7fdb86	bra 0x7fdc2c
+rom:7fdb88	bra 0x7fdbb0
+rom:7fdb8a	bra 0x7fdc2c
+rom:7fdb8c	bra 0x7fdc04
+rom:7fdb8e	bra 0x7fdc2c
+rom:7fdb90	bra 0x7fdc28
+rom:7fdb92	bra 0x7fdc2c
+rom:7fdb94	bra 0x7fdc2c
+rom:7fdb96	bra 0x7fdbce
+rom:7fdb98	bra 0x7fdc2c
+rom:7fdb9a	bra 0x7fdc2c
+rom:7fdb9c	bra 0x7fdc2c
+rom:7fdb9e	bra 0x7fdc2c
+rom:7fdba0	bra 0x7fdc2c
+rom:7fdba2	bra 0x7fdc2c
+rom:7fdba4	bra 0x7fdc2c
+rom:7fdba6	bra 0x7fdbca
+rom:7fdba8	bra 0x7fdc18
+rom:7fdbaa	bra 0x7fdc2c
+rom:7fdbac	bra 0x7fdc2c
+rom:7fdbae	bra 0x7fdbc4
+rom:7fdbb0	rcall 0x7fdeb2
+rom:7fdbb2	mov.w W0,[W14+0x12]
+rom:7fdbb4	mov.w W1,[W14+0x14]
+rom:7fdbb6	mov.w [W14+0x12],W0
+rom:7fdbb8	mov.w [W14+0x14],W1
+rom:7fdbba	rcall 0x7fdfa6
+rom:7fdbbc	bra 0x7fdc2c
+rom:7fdbbe	mov.w #0xc5cb,W0
+rom:7fdbc0	rcall 0x7fde86
+rom:7fdbc2	bra 0x7fdc2c
+rom:7fdbc4	mov.w #0xc59a,W0
+rom:7fdbc6	rcall 0x7fde86
+rom:7fdbc8	bra 0x7fdc2c
+rom:7fdbca	rcall 0x7fe6aa
+rom:7fdbcc	bra 0x7fdc2c
+rom:7fdbce	rcall 0x7fe6a2
+rom:7fdbd0	bra 0x7fdc2c
+rom:7fdbd2	mov.w #0xc5cf,W0
+rom:7fdbd4	rcall 0x7fde86
+rom:7fdbd6	bra 0x7fdc2c
+rom:7fdbd8	mov.w [W14+0x8],W0
+rom:7fdbda	cp0.w W0
+rom:7fdbdc	bra z,0x7fdbe8
+rom:7fdbde	mov.b 0x44,W0
+rom:7fdbe0	rcall 0x7fde6e
+rom:7fdbe2	mov.w #0x1,W0
+rom:7fdbe4	mov.w W0,[W14+0xe]
+rom:7fdbe6	bra 0x7fdc2c
+rom:7fdbe8	mov.b 0x4e,W0
+rom:7fdbea	rcall 0x7fde6e
+rom:7fdbec	bra 0x7fdc2c
+rom:7fdbee	mov.w [W14+0x8],W0
+rom:7fdbf0	cp0.w W0
+rom:7fdbf2	bra z,0x7fdbfe
+rom:7fdbf4	mov.w #0x2,W0
+rom:7fdbf6	mov.w W0,[W14+0x8]
+rom:7fdbf8	mov.b 0x41,W0
+rom:7fdbfa	rcall 0x7fde6e
+rom:7fdbfc	bra 0x7fdc2c
+rom:7fdbfe	mov.b 0x4e,W0
+rom:7fdc00	rcall 0x7fde6e
+rom:7fdc02	bra 0x7fdc2c
+rom:7fdc04	mov.w [W14+0x8],W0
+rom:7fdc06	sub.w W0,#0x1,[W15]
+rom:7fdc08	bra le,0x7fdc12
+rom:7fdc0a	rcall 0x7fdfc6
+rom:7fdc0c	mov.b 0x41,W0
+rom:7fdc0e	rcall 0x7fde6e
+rom:7fdc10	bra 0x7fdc2c
+rom:7fdc12	mov.b 0x4e,W0
+rom:7fdc14	rcall 0x7fde6e
+rom:7fdc16	bra 0x7fdc2c
+rom:7fdc18	mov.w #0x644,W0
+rom:7fdc1a	mov.w [W0],W0
+rom:7fdc1c	lsr.w W0,#0x8,W0
+rom:7fdc1e	rcall 0x7fdf80
+rom:7fdc20	mov.w #0x644,W0
+rom:7fdc22	mov.w [W0],W0
+rom:7fdc24	rcall 0x7fdf80
+rom:7fdc26	bra 0x7fdc2c
+rom:7fdc28	mov.w 0x1282,W0
+rom:7fdc2a	rcall 0x7fdf92
+rom:7fdc2c	mov.w [W14+0xe],W0
+rom:7fdc2e	cp0.w W0
+rom:7fdc30	bra z,0x7fdafa
+rom:7fdc32	rcall 0x7fdc40
+rom:7fdc34	cp0.w W0
+rom:7fdc36	bra z,0x7fdc3c
+rom:7fdc38	rcall 0x7fe6aa
+rom:7fdc3a	bra 0x7fdc3e
+rom:7fdc3c	rcall 0x7fe6a2
+rom:7fdc3e	bra 0x7fdc3e
+rom:7fdc40	lnk #0x14
+rom:7fdc42	mov.w #0x10,W0
+rom:7fdc44	mov.w W0,[W14+0xa]
+rom:7fdc46	mov.w #0xb4,W0
+rom:7fdc48	mov.w W0,[W14+0x8]
+rom:7fdc4a	mul.uu W0,#0x0,W0
+rom:7fdc4c	mov.d W0,[W14]
+rom:7fdc4e	mov.w #0xc688,W2
+rom:7fdc50	mov.w #0x8c,W1
+rom:7fdc52	mov.w #0x8c,W0
+rom:7fdc54	rcall 0x7fd3b8
+rom:7fdc56	clr.w W0
+rom:7fdc58	mov.w W0,[W14+0x4]
+rom:7fdc5a	bra 0x7fdc5c
+rom:7fdc5c	add.w W14,#0x10,W0
+rom:7fdc5e	add.w W0,#0x3,W0
+rom:7fdc60	rcall 0x7fde0e
+rom:7fdc62	add.w W14,#0x10,W0
+rom:7fdc64	inc2.w W0,W0
+rom:7fdc66	rcall 0x7fde0e
+rom:7fdc68	add.w W14,#0x10,W0
+rom:7fdc6a	inc.w W0,W0
+rom:7fdc6c	rcall 0x7fde0e
+rom:7fdc6e	add.w W14,#0x10,W0
+rom:7fdc70	rcall 0x7fde0e
+rom:7fdc72	mov.b [W14+0x10],W0
+rom:7fdc74	se W0,W0
+rom:7fdc76	mov.w W0,[W14+0x6]
+rom:7fdc78	mov.b [W14+0x11],W0
+rom:7fdc7a	se W0,W1
+rom:7fdc7c	mov.w [W14+0x6],W0
+rom:7fdc7e	add.w W0,W1,W0
+rom:7fdc80	mov.w W0,[W14+0x6]
+rom:7fdc82	mov.b [W14+0x12],W0
+rom:7fdc84	se W0,W1
+rom:7fdc86	mov.w [W14+0x6],W0
+rom:7fdc88	add.w W0,W1,W0
+rom:7fdc8a	mov.w W0,[W14+0x6]
+rom:7fdc8c	mov.b [W14+0x13],W0
+rom:7fdc8e	se W0,W1
+rom:7fdc90	mov.w [W14+0x6],W0
+rom:7fdc92	add.w W0,W1,W0
+rom:7fdc94	mov.w W0,[W14+0x6]
+rom:7fdc96	mov.w [W14+0x10],W0
+rom:7fdc98	mov.w [W14+0x12],W1
+rom:7fdc9a	lsr.w W1,W1
+rom:7fdc9c	rrc.w W0,W0
+rom:7fdc9e	mov.w W0,[W14+0x10]
+rom:7fdca0	mov.w W1,[W14+0x12]
+rom:7fdca2	clr.w W0
+rom:7fdca4	mov.w W0,[W14+0xc]
+rom:7fdca6	bra 0x7fdcc8
+rom:7fdca8	mov.w [W14+0xc],W0
+rom:7fdcaa	mov.w W0,W1
+rom:7fdcac	mov.w #0x107e,W0
+rom:7fdcae	add.w W1,W0,W0
+rom:7fdcb0	rcall 0x7fde0e
+rom:7fdcb2	mov.w [W14+0xc],W1
+rom:7fdcb4	mov.w #0x107e,W0
+rom:7fdcb6	add.w W1,W0,W0
+rom:7fdcb8	mov.b [W0],W0
+rom:7fdcba	se W0,W1
+rom:7fdcbc	mov.w [W14+0x6],W0
+rom:7fdcbe	add.w W0,W1,W0
+rom:7fdcc0	mov.w W0,[W14+0x6]
+rom:7fdcc2	mov.w [W14+0xc],W0
+rom:7fdcc4	inc.w W0,W0
+rom:7fdcc6	mov.w W0,[W14+0xc]
+rom:7fdcc8	mov.w [W14+0xc],W1
+rom:7fdcca	mov.w #0x1ff,W0
+rom:7fdccc	sub.w W1,W0,[W15]
+rom:7fdcce	bra le,0x7fdca8
+rom:7fdcd0	add.w W14,#0xe,W0
+rom:7fdcd2	rcall 0x7fde0e
+rom:7fdcd4	mov.b [W14+0xe],W0
+rom:7fdcd6	se W0,W1
+rom:7fdcd8	mov.w [W14+0x6],W0
+rom:7fdcda	add.w W0,W1,W0
+rom:7fdcdc	mov.w W0,[W14+0x6]
+rom:7fdcde	mov.w [W14+0x6],W1
+rom:7fdce0	mov.w #0xff,W0
+rom:7fdce2	and.w W1,W0,W0
+rom:7fdce4	mov.w W0,[W14+0x6]
+rom:7fdce6	mov.w [W14+0x6],W0
+rom:7fdce8	cp0.w W0
+rom:7fdcea	bra z,0x7fdcf2
+rom:7fdcec	mov.b 0x4e,W0
+rom:7fdcee	rcall 0x7fde6e
+rom:7fdcf0	bra 0x7fdc5c
+rom:7fdcf2	mov.w [W14+0x10],W2
+rom:7fdcf4	mov.w [W14+0x12],W3
+rom:7fdcf6	mov.w #0xfffa,W0
+rom:7fdcf8	mov.w #0x7fff,W1
+rom:7fdcfa	sub.w W2,W0,[W15]
+rom:7fdcfc	subb.w W3,W1,[W15]
+rom:7fdcfe	bra nz,0x7fdd0a
+rom:7fdd00	mov.w #0xc69d,W2
+rom:7fdd02	clr.w W1
+rom:7fdd04	clr.w W0
+rom:7fdd06	rcall 0x7fd3b8
+rom:7fdd08	bra 0x7fdd94
+rom:7fdd0a	mov.w [W14+0x10],W0
+rom:7fdd0c	mov.w [W14+0x12],W1
+rom:7fdd0e	sub.w W0,[W14++],[W15]
+rom:7fdd10	subb.w W1,[W14--],[W15]
+rom:7fdd12	bra leu,0x7fdd1a
+rom:7fdd14	mov.b 0x50,W0
+rom:7fdd16	rcall 0x7fde6e
+rom:7fdd18	bra 0x7fdc5c
+rom:7fdd1a	mov.w [W14+0x10],W0
+rom:7fdd1c	mov.w [W14+0x12],W1
+rom:7fdd1e	sub.w W0,[W14++],[W15]
+rom:7fdd20	subb.w W1,[W14--],[W15]
+rom:7fdd22	bra c,0x7fdd2a
+rom:7fdd24	mov.b 0x41,W0
+rom:7fdd26	rcall 0x7fde6e
+rom:7fdd28	bra 0x7fdc5c
+rom:7fdd2a	mov.w [W14+0x10],W2
+rom:7fdd2c	mov.w [W14+0x12],W3
+rom:7fdd2e	mov.w #0x57fe,W0
+rom:7fdd30	mov.w #0x5,W1
+rom:7fdd32	sub.w W2,W0,[W15]
+rom:7fdd34	subb.w W3,W1,[W15]
+rom:7fdd36	bra gtu,0x7fdc5c
+rom:7fdd38	mov.w [W14+0x10],W2
+rom:7fdd3a	mov.w [W14+0x12],W3
+rom:7fdd3c	mov.w #0x107e,W0
+rom:7fdd3e	rcall 0x7fdff8
+rom:7fdd40	mov.w #0xe42,W0
+rom:7fdd42	mov.b [W0],W0
+rom:7fdd44	ze W0,W0
+rom:7fdd46	lsr.w W0,#0x6,W0
+rom:7fdd48	and.b W0,#0x1,W0
+rom:7fdd4a	com.b W0,W0
+rom:7fdd4c	and.b W0,#0x1,W0
+rom:7fdd4e	and.b W0,#0x1,W0
+rom:7fdd50	sl W0,#0x6,W2
+rom:7fdd52	mov.w #0xe42,W0
+rom:7fdd54	mov.b [W0],W1
+rom:7fdd56	mov.b 0xbf,W0
+rom:7fdd58	and.b W1,W0,W0
+rom:7fdd5a	ior.b W0,W2,W0
+rom:7fdd5c	mov.w #0xe42,W1
+rom:7fdd5e	mov.b W0,[W1]
+rom:7fdd60	mov.w [W14+0x8],W3
+rom:7fdd62	mov.w [W14+0xa],W2
+rom:7fdd64	mov.w #0xa,W1
+rom:7fdd66	mov.w #0x2,W0
+rom:7fdd68	rcall 0x7fd5e8
+rom:7fdd6a	mov.w [W14+0xa],W0
+rom:7fdd6c	inc2.w W0,W0
+rom:7fdd6e	mov.w W0,[W14+0xa]
+rom:7fdd70	mov.w [W14+0xa],W1
+rom:7fdd72	mov.w #0x1c8,W0
+rom:7fdd74	sub.w W1,W0,[W15]
+rom:7fdd76	bra le,0x7fdd82
+rom:7fdd78	mov.w #0x10,W0
+rom:7fdd7a	mov.w W0,[W14+0xa]
+rom:7fdd7c	mov.w [W14+0x8],W0
+rom:7fdd7e	add.w W0,#0xc,W0
+rom:7fdd80	mov.w W0,[W14+0x8]
+rom:7fdd82	mov.w [W14+0x10],W0
+rom:7fdd84	mov.w [W14+0x12],W1
+rom:7fdd86	mov.w #0x100,W2
+rom:7fdd88	mov.w #0x0,W3
+rom:7fdd8a	add.w W0,W2,[W14++]
+rom:7fdd8c	addc.w W1,W3,[W14--]
+rom:7fdd8e	mov.b 0x41,W0
+rom:7fdd90	rcall 0x7fde6e
+rom:7fdd92	bra 0x7fdc5c
+rom:7fdd94	bclr.w 0x0e42,#0x6
+rom:7fdd96	mov.w #0x200,W1
+rom:7fdd98	clr.w W0
+rom:7fdd9a	rcall 0x7fe69a
+rom:7fdd9c	sub.w W0,#0x0,[W15]
+rom:7fdd9e	subb.w W1,#0x0,[W15]
+rom:7fdda0	bra z,0x7fddbc
+rom:7fdda2	rcall 0x7fdeb2
+rom:7fdda4	sub.w W0,#0x0,[W15]
+rom:7fdda6	subb.w W1,#0x0,[W15]
+rom:7fdda8	bra z,0x7fddb6
+rom:7fddaa	mov.b 0x46,W0
+rom:7fddac	rcall 0x7fde6e
+rom:7fddae	mov.w [W14+0x4],W0
+rom:7fddb0	inc.w W0,W0
+rom:7fddb2	mov.w W0,[W14+0x4]
+rom:7fddb4	bra 0x7fddc0
+rom:7fddb6	mov.b 0x42,W0
+rom:7fddb8	rcall 0x7fde6e
+rom:7fddba	bra 0x7fddc0
+rom:7fddbc	mov.b 0x42,W0
+rom:7fddbe	rcall 0x7fde6e
+rom:7fddc0	mov.w #0x233,W0
+rom:7fddc2	mov.b [W0],W0
+rom:7fddc4	and.b W0,#0x1,W0
+rom:7fddc6	cp0.b W0
+rom:7fddc8	bra z,0x7fddc0
+rom:7fddca	mov.w [W14+0x4],W0
+rom:7fddcc	ulnk
+rom:7fddce	return
+rom:7fddd0	lnk #0x6
+rom:7fddd2	mov.w W0,[W14+0x4]
+rom:7fddd4	mov.w [W14+0x4],W0
+rom:7fddd6	mul.su W0,#0x1,W4
+rom:7fddd8	mov.w W4,W1
+rom:7fddda	mov.w #0xd240,W0
+rom:7fdddc	mul.uu W1,W0,W2
+rom:7fddde	mov.w #0x3df,W0
+rom:7fdde0	mulw.uu W4,W0,W6
+rom:7fdde2	mov.w W3,W0
+rom:7fdde4	add.w W0,W6,W0
+rom:7fdde6	mov.w #0xd240,W1
+rom:7fdde8	mulw.uu W5,W1,W4
+rom:7fddea	add.w W0,W4,W0
+rom:7fddec	mov.w W0,W3
+rom:7fddee	mov.d W2,[W14]
+rom:7fddf0	mov.w [W14+0x2],W1
+rom:7fddf2	mov.w #0x10e,W0
+rom:7fddf4	mov.w W1,[W0]
+rom:7fddf6	mov.w [W14],W1
+rom:7fddf8	mov.w #0x10c,W0
+rom:7fddfa	mov.w W1,[W0]
+rom:7fddfc	bset.w 0x0110,#0xf
+rom:7fddfe	mov.w #0x801,W0
+rom:7fde00	mov.b [W0],W0
+rom:7fde02	and.b W0,#0x1,W0
+rom:7fde04	cp0.b W0
+rom:7fde06	bra z,0x7fddfe
+rom:7fde08	bclr.w 0x0110,#0xf
+rom:7fde0a	ulnk
+rom:7fde0c	return
+rom:7fde0e	lnk #0x6
+rom:7fde10	mov.w W0,[W14+0x4]
+rom:7fde12	clr.w W0
+rom:7fde14	mov.w W0,[W14+0x2]
+rom:7fde16	bra 0x7fde18
+rom:7fde18	mov.w [W14+0x2],W0
+rom:7fde1a	cp0.w W0
+rom:7fde1c	bra z,0x7fde2c
+rom:7fde1e	mov.w #0xe63,W0
+rom:7fde20	mov.b [W0],W0
+rom:7fde22	and.b W0,#0x2,W0
+rom:7fde24	cp0.b W0
+rom:7fde26	bra z,0x7fde36
+rom:7fde28	bclr.w 0x0e04,#0x0
+rom:7fde2a	bra 0x7fde36
+rom:7fde2c	mov.w [W14+0x2],W0
+rom:7fde2e	cp0.w W0
+rom:7fde30	bra nz,0x7fde36
+rom:7fde32	mov.w #0x1,W0
+rom:7fde34	mov.w W0,[W14+0x2]
+rom:7fde36	mov.w #0x232,W0
+rom:7fde38	mov.b [W0],W0
+rom:7fde3a	and.b W0,#0x4,W0
+rom:7fde3c	cp0.b W0
+rom:7fde3e	bra z,0x7fde48
+rom:7fde40	mov.w #0x236,W0
+rom:7fde42	mov.w [W0],W0
+rom:7fde44	mov.b W0,[W14]
+rom:7fde46	bra 0x7fde18
+rom:7fde48	mov.w #0x232,W0
+rom:7fde4a	mov.b [W0],W0
+rom:7fde4c	and.b W0,#0x2,W0
+rom:7fde4e	cp0.b W0
+rom:7fde50	bra z,0x7fde56
+rom:7fde52	bclr.w 0x0232,#0x1
+rom:7fde54	bra 0x7fde18
+rom:7fde56	mov.w #0x232,W0
+rom:7fde58	mov.b [W0],W0
+rom:7fde5a	and.b W0,#0x1,W0
+rom:7fde5c	cp0.b W0
+rom:7fde5e	bra z,0x7fde18
+rom:7fde60	mov.w #0x236,W0
+rom:7fde62	mov.w [W0],W0
+rom:7fde64	mov.b W0,W1
+rom:7fde66	mov.w [W14+0x4],W0
+rom:7fde68	mov.b W1,[W0]
+rom:7fde6a	ulnk
+rom:7fde6c	return
+rom:7fde6e	lnk #0x2
+rom:7fde70	mov.b W0,[W14]
+rom:7fde72	mov.w #0x233,W0
+rom:7fde74	mov.b [W0],W0
+rom:7fde76	and.b W0,#0x1,W0
+rom:7fde78	cp0.b W0
+rom:7fde7a	bra z,0x7fde72
+rom:7fde7c	se [W14],W1
+rom:7fde7e	mov.w #0x234,W0
+rom:7fde80	mov.w W1,[W0]
+rom:7fde82	ulnk
+rom:7fde84	return
+rom:7fde86	lnk #0x4
+rom:7fde88	mov.w W0,[W14+0x2]
+rom:7fde8a	mov.w [W14+0x2],W0
+rom:7fde8c	mov.w W0,[W14]
+rom:7fde8e	bra 0x7fdea6
+rom:7fde90	mov.w #0x233,W0
+rom:7fde92	mov.b [W0],W0
+rom:7fde94	and.b W0,#0x1,W0
+rom:7fde96	cp0.b W0
+rom:7fde98	bra z,0x7fde90
+rom:7fde9a	mov.w [W14],W0
+rom:7fde9c	mov.b [W0],W0
+rom:7fde9e	se W0,W1
+rom:7fdea0	mov.w #0x234,W0
+rom:7fdea2	mov.w W1,[W0]
+rom:7fdea4	inc.w [W14],[W14]
+rom:7fdea6	mov.w [W14],W0
+rom:7fdea8	mov.b [W0],W0
+rom:7fdeaa	cp0.b W0
+rom:7fdeac	bra nz,0x7fde90
+rom:7fdeae	ulnk
+rom:7fdeb0	return
+rom:7fdeb2	lnk #0xc
+rom:7fdeb4	mul.uu W0,#0x0,W0
+rom:7fdeb6	mov.d W0,[W14]
+rom:7fdeb8	mul.uu W0,#0x0,W0
+rom:7fdeba	mov.w W0,[W14+0x4]
+rom:7fdebc	mov.w W1,[W14+0x6]
+rom:7fdebe	bra 0x7fdede
+rom:7fdec0	mov.w [W14+0x4],W2
+rom:7fdec2	mov.w [W14+0x4],W0
+rom:7fdec4	mov.w [W14+0x6],W1
+rom:7fdec6	lsr.w W1,#0x0,W0
+rom:7fdec8	mov.w #0x0,W1
+rom:7fdeca	mov.w W2,W1
+rom:7fdecc	rcall 0x7fe69a
+rom:7fdece	add.w W0,[W14],[W14]
+rom:7fded0	addc.w W1,[++W14],[W14--]
+rom:7fded2	mov.w [W14+0x4],W0
+rom:7fded4	mov.w [W14+0x6],W1
+rom:7fded6	add.w W0,#0x2,W0
+rom:7fded8	addc.w W1,#0x0,W1
+rom:7fdeda	mov.w W0,[W14+0x4]
+rom:7fdedc	mov.w W1,[W14+0x6]
+rom:7fdede	mov.w [W14+0x4],W2
+rom:7fdee0	mov.w [W14+0x6],W3
+rom:7fdee2	mov.w #0x57fe,W0
+rom:7fdee4	mov.w #0x5,W1
+rom:7fdee6	sub.w W2,W0,[W15]
+rom:7fdee8	subb.w W3,W1,[W15]
+rom:7fdeea	bra leu,0x7fdec0
+rom:7fdeec	mov.w #0xffff,W0
+rom:7fdeee	mov.w #0xff,W1
+rom:7fdef0	mov.w [W14],W3
+rom:7fdef2	mov.w [W14+0x2],W4
+rom:7fdef4	mov.w W0,W2
+rom:7fdef6	mov.w W1,W0
+rom:7fdef8	and.w W3,W2,W2
+rom:7fdefa	and.w W4,W0,W0
+rom:7fdefc	mul.uu W0,#0x1,W4
+rom:7fdefe	mov.w W4,[W14+0x8]
+rom:7fdf00	mov.w W5,[W14+0xa]
+rom:7fdf02	mov.w [W14+0x8],W0
+rom:7fdf04	mov.w [W14+0xa],W1
+rom:7fdf06	sl W0,#0x0,W1
+rom:7fdf08	mov.w #0x0,W0
+rom:7fdf0a	mov.w W0,[W14+0x8]
+rom:7fdf0c	mov.w W1,[W14+0xa]
+rom:7fdf0e	mov.w [W14+0x8],W0
+rom:7fdf10	mov.w [W14+0xa],W1
+rom:7fdf12	mul.uu W2,#0x1,W4
+rom:7fdf14	mov.w W4,[W14+0x8]
+rom:7fdf16	mov.w W5,[W14+0xa]
+rom:7fdf18	mov.w [W14+0x8],W2
+rom:7fdf1a	mov.w [W14+0xa],W3
+rom:7fdf1c	ior.w W0,W2,W0
+rom:7fdf1e	ior.w W1,W3,W1
+rom:7fdf20	mov.d W0,[W14]
+rom:7fdf22	mov.d [W14],W0
+rom:7fdf24	ulnk
+rom:7fdf26	return
+rom:7fdf28	lnk #0x6
+rom:7fdf2a	mov.w W0,[W14+0x2]
+rom:7fdf2c	mov.b W1,[W14+0x4]
+rom:7fdf2e	mov.b 0xf0,W1
+rom:7fdf30	mov.b [W14+0x4],W0
+rom:7fdf32	and.b W0,W1,[W14]
+rom:7fdf34	ze [W14],W0
+rom:7fdf36	lsr.w W0,#0x4,W0
+rom:7fdf38	mov.b W0,[W14]
+rom:7fdf3a	mov.b 0x9,W0
+rom:7fdf3c	subr.b W0,[W14],[W15]
+rom:7fdf3e	bra leu,0x7fdf48
+rom:7fdf40	mov.b [W14],W0
+rom:7fdf42	add.b #0x37,W0
+rom:7fdf44	mov.b W0,[W14]
+rom:7fdf46	bra 0x7fdf4e
+rom:7fdf48	mov.b [W14],W0
+rom:7fdf4a	add.b #0x30,W0
+rom:7fdf4c	mov.b W0,[W14]
+rom:7fdf4e	mov.b [W14],W0
+rom:7fdf50	mov.w [W14+0x2],W1
+rom:7fdf52	mov.b W0,[W1]
+rom:7fdf54	mov.b [W14+0x4],W0
+rom:7fdf56	and.b W0,#0xf,[W14]
+rom:7fdf58	mov.b 0x9,W0
+rom:7fdf5a	subr.b W0,[W14],[W15]
+rom:7fdf5c	bra leu,0x7fdf66
+rom:7fdf5e	mov.b [W14],W0
+rom:7fdf60	add.b #0x37,W0
+rom:7fdf62	mov.b W0,[W14]
+rom:7fdf64	bra 0x7fdf6c
+rom:7fdf66	mov.b [W14],W0
+rom:7fdf68	add.b #0x30,W0
+rom:7fdf6a	mov.b W0,[W14]
+rom:7fdf6c	mov.w [W14+0x2],W0
+rom:7fdf6e	inc.w W0,W1
+rom:7fdf70	mov.b [W14],W0
+rom:7fdf72	mov.b W0,[W1]
+rom:7fdf74	mov.w [W14+0x2],W0
+rom:7fdf76	inc2.w W0,W1
+rom:7fdf78	clr.b W0
+rom:7fdf7a	mov.b W0,[W1]
+rom:7fdf7c	ulnk
+rom:7fdf7e	return
+rom:7fdf80	lnk #0x6
+rom:7fdf82	mov.b W0,[W14+0x4]
+rom:7fdf84	mov.b [W14+0x4],W1
+rom:7fdf86	mov.w W14,W0
+rom:7fdf88	rcall 0x7fdf28
+rom:7fdf8a	mov.w W14,W0
+rom:7fdf8c	rcall 0x7fde86
+rom:7fdf8e	ulnk
+rom:7fdf90	return
+rom:7fdf92	lnk #0x4
+rom:7fdf94	mov.w W0,[W14+0x2]
+rom:7fdf96	mov.w [W14+0x2],W0
+rom:7fdf98	mov.w W0,[W14]
+rom:7fdf9a	mov.b [W14+0x1],W0
+rom:7fdf9c	rcall 0x7fdf80
+rom:7fdf9e	mov.b [W14],W0
+rom:7fdfa0	rcall 0x7fdf80
+rom:7fdfa2	ulnk
+rom:7fdfa4	return
+rom:7fdfa6	lnk #0x8
+rom:7fdfa8	mov.w W0,[W14+0x4]
+rom:7fdfaa	mov.w W1,[W14+0x6]
+rom:7fdfac	mov.w [W14+0x4],W0
+rom:7fdfae	mov.w [W14+0x6],W1
+rom:7fdfb0	mov.d W0,[W14]
+rom:7fdfb2	mov.b [W14+0x3],W0
+rom:7fdfb4	rcall 0x7fdf80
+rom:7fdfb6	mov.b [W14+0x2],W0
+rom:7fdfb8	rcall 0x7fdf80
+rom:7fdfba	mov.b [W14+0x1],W0
+rom:7fdfbc	rcall 0x7fdf80
+rom:7fdfbe	mov.b [W14],W0
+rom:7fdfc0	rcall 0x7fdf80
+rom:7fdfc2	ulnk
+rom:7fdfc4	return
+rom:7fdfc6	lnk #0x0
+rom:7fdfc8	mov.w #0x400d,W0
+rom:7fdfca	mov.w #0x728,W1
+rom:7fdfcc	mov.w W0,[W1]
+rom:7fdfce	mov.w #0x55,W0
+rom:7fdfd0	mov.w W0,0x072e
+rom:7fdfd2	mov.w #0xaa,W0
+rom:7fdfd4	mov.w W0,0x072e
+rom:7fdfd6	bset.w 0x0728,#0xf
+rom:7fdfd8	nop
+rom:7fdfda	nop
+rom:7fdfdc	mov.w #0x729,W0
+rom:7fdfde	mov.b [W0],W1
+rom:7fdfe0	mov.b 0x80,W0
+rom:7fdfe2	and.b W1,W0,W0
+rom:7fdfe4	cp0.b W0
+rom:7fdfe6	bra nz,0x7fdfdc
+rom:7fdfe8	mov.w #0x729,W0
+rom:7fdfea	mov.b [W0],W0
+rom:7fdfec	ze W0,W0
+rom:7fdfee	lsr.w W0,#0x5,W0
+rom:7fdff0	and.b W0,#0x1,W0
+rom:7fdff2	ze W0,W0
+rom:7fdff4	ulnk
+rom:7fdff6	return
+rom:7fdff8	lnk #0x12
+rom:7fdffa	mov.w W0,[W14+0xc]
+rom:7fdffc	mov.w W2,[W14+0xe]
+rom:7fdffe	mov.w W3,[W14+0x10]
+rom:7fe000	mov.w [W14+0xe],W0
+rom:7fe002	mov.w [W14+0x10],W1
+rom:7fe004	mov.w W0,[W14+0x4]
+rom:7fe006	mov.w W1,[W14+0x6]
+rom:7fe008	mov.w #0xfa,W0
+rom:7fe00a	mov.w #0x54,W1
+rom:7fe00c	mov.w W0,[W1]
+rom:7fe00e	mov.w [W14+0xc],W1
+rom:7fe010	mov.w W1,[W14]
+rom:7fe012	clr.w W0
+rom:7fe014	mov.w W0,[W14+0x2]
+rom:7fe016	bra 0x7fe04c
+rom:7fe018	mov.w [W14],W0
+rom:7fe01a	mov.b [W0],W0
+rom:7fe01c	mov.b W0,[W14+0x8]
+rom:7fe01e	inc.w [W14],[W14]
+rom:7fe020	mov.w [W14],W0
+rom:7fe022	mov.b [W0],W0
+rom:7fe024	mov.b W0,[W14+0x9]
+rom:7fe026	inc.w [W14],[W14]
+rom:7fe028	mov.w [W14],W0
+rom:7fe02a	mov.b [W0],W0
+rom:7fe02c	mov.b W0,[W14+0xa]
+rom:7fe02e	inc.w [W14],[W14]
+rom:7fe030	mov.w [W14],W0
+rom:7fe032	mov.b [W0],W0
+rom:7fe034	mov.b W0,[W14+0xb]
+rom:7fe036	inc.w [W14],[W14]
+rom:7fe038	mov.w [W14+0x8],W1
+rom:7fe03a	mov.w [W14+0x2],W0
+rom:7fe03c	tblwtl.w W1,[W0]
+rom:7fe03e	mov.w [W14+0xa],W1
+rom:7fe040	mov.w [W14+0x2],W0
+rom:7fe042	inc.w W0,W0
+rom:7fe044	tblwth.w W1,[W0]
+rom:7fe046	mov.w [W14+0x2],W0
+rom:7fe048	inc2.w W0,W0
+rom:7fe04a	mov.w W0,[W14+0x2]
+rom:7fe04c	mov.w [W14+0x2],W1
+rom:7fe04e	mov.w #0xff,W0
+rom:7fe050	sub.w W1,W0,[W15]
+rom:7fe052	bra le,0x7fe018
+rom:7fe054	mov.w #0x4002,W1
+rom:7fe056	mov.w #0x728,W0
+rom:7fe058	mov.w W1,[W0]
+rom:7fe05a	mov.w [W14+0x6],W1
+rom:7fe05c	mov.w #0x72c,W0
+rom:7fe05e	mov.w W1,[W0]
+rom:7fe060	mov.w [W14+0x4],W1
+rom:7fe062	mov.w #0x72a,W0
+rom:7fe064	mov.w W1,[W0]
+rom:7fe066	mov.w #0x55,W0
+rom:7fe068	mov.w W0,0x072e
+rom:7fe06a	mov.w #0xaa,W0
+rom:7fe06c	mov.w W0,0x072e
+rom:7fe06e	bset.w 0x0728,#0xf
+rom:7fe070	nop
+rom:7fe072	nop
+rom:7fe074	mov.w #0x729,W0
+rom:7fe076	mov.b [W0],W1
+rom:7fe078	mov.b 0x80,W0
+rom:7fe07a	and.b W1,W0,W0
+rom:7fe07c	cp0.b W0
+rom:7fe07e	bra nz,0x7fe074
+rom:7fe080	mov.w #0x729,W0
+rom:7fe082	mov.b [W0],W0
+rom:7fe084	ze W0,W0
+rom:7fe086	lsr.w W0,#0x5,W0
+rom:7fe088	and.b W0,#0x1,W0
+rom:7fe08a	ze W0,W0
+rom:7fe08c	ulnk
+rom:7fe08e	return
+rom:7fe090	lnk #0x2
+rom:7fe092	clr.w W1
+rom:7fe094	mov.w #0x820,W0
+rom:7fe096	mov.w W1,[W0]
+rom:7fe098	clr.w W1
+rom:7fe09a	mov.w #0x822,W0
+rom:7fe09c	mov.w W1,[W0]
+rom:7fe09e	clr.w W1
+rom:7fe0a0	mov.w #0x824,W0
+rom:7fe0a2	mov.w W1,[W0]
+rom:7fe0a4	clr.w W1
+rom:7fe0a6	mov.w #0x826,W0
+rom:7fe0a8	mov.w W1,[W0]
+rom:7fe0aa	clr.w W1
+rom:7fe0ac	mov.w #0x828,W0
+rom:7fe0ae	mov.w W1,[W0]
+rom:7fe0b0	clr.w W1
+rom:7fe0b2	mov.w #0x82a,W0
+rom:7fe0b4	mov.w W1,[W0]
+rom:7fe0b6	clr.w W1
+rom:7fe0b8	mov.w #0x82c,W0
+rom:7fe0ba	mov.w W1,[W0]
+rom:7fe0bc	clr.w W1
+rom:7fe0be	mov.w #0x82e,W0
+rom:7fe0c0	mov.w W1,[W0]
+rom:7fe0c2	clr.w W1
+rom:7fe0c4	mov.w #0x830,W0
+rom:7fe0c6	mov.w W1,[W0]
+rom:7fe0c8	clr.w W1
+rom:7fe0ca	mov.w #0x800,W0
+rom:7fe0cc	mov.w W1,[W0]
+rom:7fe0ce	clr.w W1
+rom:7fe0d0	mov.w #0x802,W0
+rom:7fe0d2	mov.w W1,[W0]
+rom:7fe0d4	clr.w W1
+rom:7fe0d6	mov.w #0x804,W0
+rom:7fe0d8	mov.w W1,[W0]
+rom:7fe0da	clr.w W1
+rom:7fe0dc	mov.w #0x806,W0
+rom:7fe0de	mov.w W1,[W0]
+rom:7fe0e0	clr.w W1
+rom:7fe0e2	mov.w #0x808,W0
+rom:7fe0e4	mov.w W1,[W0]
+rom:7fe0e6	clr.w W1
+rom:7fe0e8	mov.w #0x80a,W0
+rom:7fe0ea	mov.w W1,[W0]
+rom:7fe0ec	clr.w W1
+rom:7fe0ee	mov.w #0x80c,W0
+rom:7fe0f0	mov.w W1,[W0]
+rom:7fe0f2	clr.w W1
+rom:7fe0f4	mov.w #0x80e,W0
+rom:7fe0f6	mov.w W1,[W0]
+rom:7fe0f8	clr.w W1
+rom:7fe0fa	mov.w #0x810,W0
+rom:7fe0fc	mov.w W1,[W0]
+rom:7fe0fe	mov.w #0x15,W1
+rom:7fe100	mov.w #0x748,W0
+rom:7fe102	mov.w W1,[W0]
+rom:7fe104	clr.w W1
+rom:7fe106	mov.w #0xe0e,W0
+rom:7fe108	mov.w W1,[W0]
+rom:7fe10a	clr.w W1
+rom:7fe10c	mov.w #0xe1e,W0
+rom:7fe10e	mov.w W1,[W0]
+rom:7fe110	clr.w W1
+rom:7fe112	mov.w #0xe2e,W0
+rom:7fe114	mov.w W1,[W0]
+rom:7fe116	clr.w W1
+rom:7fe118	mov.w #0xe3e,W0
+rom:7fe11a	mov.w W1,[W0]
+rom:7fe11c	clr.w W1
+rom:7fe11e	mov.w #0xe4e,W0
+rom:7fe120	mov.w W1,[W0]
+rom:7fe122	clr.w W1
+rom:7fe124	mov.w #0xe6e,W0
+rom:7fe126	mov.w W1,[W0]
+rom:7fe128	clr.w W1
+rom:7fe12a	mov.w #0x6a0,W0
+rom:7fe12c	mov.w W1,[W0]
+rom:7fe12e	clr.w W1
+rom:7fe130	mov.w #0x6a2,W0
+rom:7fe132	mov.w W1,[W0]
+rom:7fe134	mov.w #0x79,W1
+rom:7fe136	mov.w #0x6a4,W0
+rom:7fe138	mov.w W1,[W0]
+rom:7fe13a	clr.w W1
+rom:7fe13c	mov.w #0x6a6,W0
+rom:7fe13e	mov.w W1,[W0]
+rom:7fe140	clr.w W1
+rom:7fe142	mov.w #0x6a8,W0
+rom:7fe144	mov.w W1,[W0]
+rom:7fe146	clr.w W1
+rom:7fe148	mov.w #0x6aa,W0
+rom:7fe14a	mov.w W1,[W0]
+rom:7fe14c	clr.w W1
+rom:7fe14e	mov.w #0x6ac,W0
+rom:7fe150	mov.w W1,[W0]
+rom:7fe152	clr.w W1
+rom:7fe154	mov.w #0x6ae,W0
+rom:7fe156	mov.w W1,[W0]
+rom:7fe158	clr.w W1
+rom:7fe15a	mov.w #0x6b0,W0
+rom:7fe15c	mov.w W1,[W0]
+rom:7fe15e	clr.w W1
+rom:7fe160	mov.w #0x6b2,W0
+rom:7fe162	mov.w W1,[W0]
+rom:7fe164	clr.w W1
+rom:7fe166	mov.w #0x6b4,W0
+rom:7fe168	mov.w W1,[W0]
+rom:7fe16a	clr.w W1
+rom:7fe16c	mov.w #0x6b6,W0
+rom:7fe16e	mov.w W1,[W0]
+rom:7fe170	clr.w W1
+rom:7fe172	mov.w #0x6b8,W0
+rom:7fe174	mov.w W1,[W0]
+rom:7fe176	clr.w W1
+rom:7fe178	mov.w #0x6ba,W0
+rom:7fe17a	mov.w W1,[W0]
+rom:7fe17c	clr.w W1
+rom:7fe17e	mov.w #0x6bc,W0
+rom:7fe180	mov.w W1,[W0]
+rom:7fe182	clr.w W1
+rom:7fe184	mov.w #0x6be,W0
+rom:7fe186	mov.w W1,[W0]
+rom:7fe188	clr.w W1
+rom:7fe18a	mov.w #0x6c0,W0
+rom:7fe18c	mov.w W1,[W0]
+rom:7fe18e	clr.w W1
+rom:7fe190	mov.w #0x6c2,W0
+rom:7fe192	mov.w W1,[W0]
+rom:7fe194	mov.w #0x13,W1
+rom:7fe196	mov.w #0x6c4,W0
+rom:7fe198	mov.w W1,[W0]
+rom:7fe19a	mov.w #0x12,W1
+rom:7fe19c	mov.w #0x6c6,W0
+rom:7fe19e	mov.w W1,[W0]
+rom:7fe1a0	clr.w W1
+rom:7fe1a2	mov.w #0x6c8,W0
+rom:7fe1a4	mov.w W1,[W0]
+rom:7fe1a6	clr.w W1
+rom:7fe1a8	mov.w #0x6ca,W0
+rom:7fe1aa	mov.w W1,[W0]
+rom:7fe1ac	clr.w W1
+rom:7fe1ae	mov.w #0x6ce,W0
+rom:7fe1b0	mov.w W1,[W0]
+rom:7fe1b2	mov.w #0x557f,W1
+rom:7fe1b4	mov.w #0x6d0,W0
+rom:7fe1b6	mov.w W1,[W0]
+rom:7fe1b8	mov.w #0x57,W1
+rom:7fe1ba	mov.w #0x6d2,W0
+rom:7fe1bc	mov.w W1,[W0]
+rom:7fe1be	clr.w W1
+rom:7fe1c0	mov.w #0x6d4,W0
+rom:7fe1c2	mov.w W1,[W0]
+rom:7fe1c4	clr.w W1
+rom:7fe1c6	mov.w #0x6d6,W0
+rom:7fe1c8	mov.w W1,[W0]
+rom:7fe1ca	clr.w W1
+rom:7fe1cc	mov.w #0x6d8,W0
+rom:7fe1ce	mov.w W1,[W0]
+rom:7fe1d0	clr.w W1
+rom:7fe1d2	mov.w #0x6da,W0
+rom:7fe1d4	mov.w W1,[W0]
+rom:7fe1d6	clr.w W1
+rom:7fe1d8	mov.w #0x6dc,W0
+rom:7fe1da	mov.w W1,[W0]
+rom:7fe1dc	clr.w W1
+rom:7fe1de	mov.w #0x6de,W0
+rom:7fe1e0	mov.w W1,[W0]
+rom:7fe1e2	clr.w W1
+rom:7fe1e4	mov.w #0x6e0,W0
+rom:7fe1e6	mov.w W1,[W0]
+rom:7fe1e8	clr.w W1
+rom:7fe1ea	mov.w #0x6e2,W0
+rom:7fe1ec	mov.w W1,[W0]
+rom:7fe1ee	clr.w W1
+rom:7fe1f0	mov.w #0x6e4,W0
+rom:7fe1f2	mov.w W1,[W0]
+rom:7fe1f4	clr.w W1
+rom:7fe1f6	mov.w #0x6e6,W0
+rom:7fe1f8	mov.w W1,[W0]
+rom:7fe1fa	clr.w W1
+rom:7fe1fc	mov.w #0x6e8,W0
+rom:7fe1fe	mov.w W1,[W0]
+rom:7fe200	clr.w W1
+rom:7fe202	mov.w #0x6ea,W0
+rom:7fe204	mov.w W1,[W0]
+rom:7fe206	clr.w W1
+rom:7fe208	mov.w #0x6ec,W0
+rom:7fe20a	mov.w W1,[W0]
+rom:7fe20c	clr.w W1
+rom:7fe20e	mov.w #0x6ee,W0
+rom:7fe210	mov.w W1,[W0]
+rom:7fe212	clr.w W1
+rom:7fe214	mov.w #0x6f0,W0
+rom:7fe216	mov.w W1,[W0]
+rom:7fe218	clr.w W1
+rom:7fe21a	mov.w #0x6f2,W0
+rom:7fe21c	mov.w W1,[W0]
+rom:7fe21e	clr.w W1
+rom:7fe220	mov.w #0x6f4,W0
+rom:7fe222	mov.w W1,[W0]
+rom:7fe224	clr.w W1
+rom:7fe226	mov.w #0x6f6,W0
+rom:7fe228	mov.w W1,[W0]
+rom:7fe22a	clr.w W1
+rom:7fe22c	mov.w #0x680,W0
+rom:7fe22e	mov.w W1,[W0]
+rom:7fe230	clr.w W1
+rom:7fe232	mov.w #0x682,W0
+rom:7fe234	mov.w W1,[W0]
+rom:7fe236	clr.w W1
+rom:7fe238	mov.w #0x684,W0
+rom:7fe23a	mov.w W1,[W0]
+rom:7fe23c	clr.w W1
+rom:7fe23e	mov.w #0x686,W0
+rom:7fe240	mov.w W1,[W0]
+rom:7fe242	clr.w W1
+rom:7fe244	mov.w #0x688,W0
+rom:7fe246	mov.w W1,[W0]
+rom:7fe248	clr.w W1
+rom:7fe24a	mov.w #0x68a,W0
+rom:7fe24c	mov.w W1,[W0]
+rom:7fe24e	clr.w W1
+rom:7fe250	mov.w #0x68c,W0
+rom:7fe252	mov.w W1,[W0]
+rom:7fe254	clr.w W1
+rom:7fe256	mov.w #0x68e,W0
+rom:7fe258	mov.w W1,[W0]
+rom:7fe25a	mov.w #0x3,W1
+rom:7fe25c	mov.w #0x690,W0
+rom:7fe25e	mov.w W1,[W0]
+rom:7fe260	clr.w W1
+rom:7fe262	mov.w #0x692,W0
+rom:7fe264	mov.w W1,[W0]
+rom:7fe266	mov.w #0x1,W1
+rom:7fe268	mov.w #0x696,W0
+rom:7fe26a	mov.w W1,[W0]
+rom:7fe26c	clr.w W1
+rom:7fe26e	mov.w #0x698,W0
+rom:7fe270	mov.w W1,[W0]
+rom:7fe272	clr.w W1
+rom:7fe274	mov.w #0x69a,W0
+rom:7fe276	mov.w W1,[W0]
+rom:7fe278	clr.w W1
+rom:7fe27a	mov.w #0x69c,W0
+rom:7fe27c	mov.w W1,[W0]
+rom:7fe27e	clr.w W1
+rom:7fe280	mov.w #0x69e,W0
+rom:7fe282	mov.w W1,[W0]
+rom:7fe284	clr.w W1
+rom:7fe286	mov.w #0xe18,W0
+rom:7fe288	mov.w W1,[W0]
+rom:7fe28a	clr.w W1
+rom:7fe28c	mov.w #0xe28,W0
+rom:7fe28e	mov.w W1,[W0]
+rom:7fe290	mov.w #0x1,W1
+rom:7fe292	mov.w #0x44,W0
+rom:7fe294	mov.w W1,[W0]
+rom:7fe296	mov.w #0x32,W1
+rom:7fe298	mov.w #0x746,W0
+rom:7fe29a	mov.w W1,[W0]
+rom:7fe29c	mov.w #0x744,W0
+rom:7fe29e	mov.b [W0],W1
+rom:7fe2a0	mov.b 0xe0,W0
+rom:7fe2a2	and.b W1,W0,W0
+rom:7fe2a4	ior.b #0xa,W0
+rom:7fe2a6	mov.w #0x744,W1
+rom:7fe2a8	mov.b W0,[W1]
+rom:7fe2aa	mov.w #0x744,W0
+rom:7fe2ac	mov.b [W0],W0
+rom:7fe2ae	and.b #0x3f,W0
+rom:7fe2b0	mov.b 0x40,W1
+rom:7fe2b2	ior.b W0,W1,W0
+rom:7fe2b4	mov.w #0x744,W1
+rom:7fe2b6	mov.b W0,[W1]
+rom:7fe2b8	mov.w #0x3000,W1
+rom:7fe2ba	mov.w #0xe66,W0
+rom:7fe2bc	mov.w W1,[W0]
+rom:7fe2be	mov.w #0x7003,W1
+rom:7fe2c0	mov.w #0xe62,W0
+rom:7fe2c2	mov.w W1,[W0]
+rom:7fe2c4	mov.w #0x200,W1
+rom:7fe2c6	mov.w #0xe60,W0
+rom:7fe2c8	mov.w W1,[W0]
+rom:7fe2ca	mov.w #0x3000,W1
+rom:7fe2cc	mov.w #0xe56,W0
+rom:7fe2ce	mov.w W1,[W0]
+rom:7fe2d0	mov.w #0x3,W1
+rom:7fe2d2	mov.w #0xe52,W0
+rom:7fe2d4	mov.w W1,[W0]
+rom:7fe2d6	clr.w W1
+rom:7fe2d8	mov.w #0xe50,W0
+rom:7fe2da	mov.w W1,[W0]
+rom:7fe2dc	clr.w W1
+rom:7fe2de	mov.w #0xe12,W0
+rom:7fe2e0	mov.w W1,[W0]
+rom:7fe2e2	mov.w #0xf3f,W1
+rom:7fe2e4	mov.w #0xe10,W0
+rom:7fe2e6	mov.w W1,[W0]
+rom:7fe2e8	mov.w #0xf3f,W1
+rom:7fe2ea	mov.w #0xe1a,W0
+rom:7fe2ec	mov.w W1,[W0]
+rom:7fe2ee	mov.w #0xf3f,W1
+rom:7fe2f0	mov.w #0xe18,W0
+rom:7fe2f2	mov.w W1,[W0]
+rom:7fe2f4	clr.w W1
+rom:7fe2f6	mov.w #0xe32,W0
+rom:7fe2f8	mov.w W1,[W0]
+rom:7fe2fa	clr.w W1
+rom:7fe2fc	mov.w #0xe30,W0
+rom:7fe2fe	mov.w W1,[W0]
+rom:7fe300	clr.w W1
+rom:7fe302	mov.w #0xe36,W0
+rom:7fe304	mov.w W1,[W0]
+rom:7fe306	clr.w W1
+rom:7fe308	mov.w #0xe22,W0
+rom:7fe30a	mov.w W1,[W0]
+rom:7fe30c	mov.w #0x1c,W1
+rom:7fe30e	mov.w #0xe20,W0
+rom:7fe310	mov.w W1,[W0]
+rom:7fe312	mov.w #0x18,W1
+rom:7fe314	mov.w #0xe2a,W0
+rom:7fe316	mov.w W1,[W0]
+rom:7fe318	mov.w #0x1,W1
+rom:7fe31a	mov.w #0xe02,W0
+rom:7fe31c	mov.w W1,[W0]
+rom:7fe31e	mov.w #0xc,W1
+rom:7fe320	mov.w #0xe00,W0
+rom:7fe322	mov.w W1,[W0]
+rom:7fe324	clr.w W1
+rom:7fe326	mov.w #0xe06,W0
+rom:7fe328	mov.w W1,[W0]
+rom:7fe32a	clr.w W1
+rom:7fe32c	mov.w #0xe42,W0
+rom:7fe32e	mov.w W1,[W0]
+rom:7fe330	clr.w W1
+rom:7fe332	mov.w #0xe40,W0
+rom:7fe334	mov.w W1,[W0]
+rom:7fe336	clr.w W1
+rom:7fe338	mov.w #0x320,W0
+rom:7fe33a	mov.w W1,[W0]
+rom:7fe33c	clr.w W1
+rom:7fe33e	mov.w #0x360,W0
+rom:7fe340	mov.w W1,[W0]
+rom:7fe342	clr.w W1
+rom:7fe344	mov.w #0x280,W0
+rom:7fe346	mov.w W1,[W0]
+rom:7fe348	mov.w #0x290,W0
+rom:7fe34a	mov.w [W0],W0
+rom:7fe34c	mov.w W0,[W14]
+rom:7fe34e	mov.w #0x292,W0
+rom:7fe350	mov.w [W0],W0
+rom:7fe352	mov.w W0,[W14]
+rom:7fe354	mov.w #0x294,W0
+rom:7fe356	mov.w [W0],W0
+rom:7fe358	mov.w W0,[W14]
+rom:7fe35a	mov.w #0x296,W0
+rom:7fe35c	mov.w [W0],W0
+rom:7fe35e	mov.w W0,[W14]
+rom:7fe360	mov.w #0x8,W1
+rom:7fe362	mov.w #0x12c,W0
+rom:7fe364	mov.w W1,[W0]
+rom:7fe366	mov.w #0x8008,W1
+rom:7fe368	mov.w #0x12c,W0
+rom:7fe36a	mov.w W1,[W0]
+rom:7fe36c	clr.w W1
+rom:7fe36e	mov.w #0x122,W0
+rom:7fe370	mov.w W1,[W0]
+rom:7fe372	mov.w #0x122,W0
+rom:7fe374	mov.w [W0],W1
+rom:7fe376	mov.w #0x124,W0
+rom:7fe378	mov.w W1,[W0]
+rom:7fe37a	bset.w 0x0110,#0x3
+rom:7fe37c	bclr.w 0x0800,#0x8
+rom:7fe37e	bclr.w 0x0820,#0x8
+rom:7fe380	bclr.w 0x0110,#0xf
+rom:7fe382	ulnk
+rom:7fe384	return
+rom:7fe386	lnk #0x8
+rom:7fe388	mov.w W0,[W14+0x4]
+rom:7fe38a	mov.w W1,[W14+0x6]
+rom:7fe38c	mov.w #0x122,W0
+rom:7fe38e	mov.w [W0],W0
+rom:7fe390	mul.uu W0,#0x1,W2
+rom:7fe392	mov.w #0x124,W0
+rom:7fe394	mov.w [W0],W0
+rom:7fe396	mov.w #0x0,W1
+rom:7fe398	sl W0,#0x0,W1
+rom:7fe39a	mov.w #0x0,W0
+rom:7fe39c	ior.w W2,W0,[W14++]
+rom:7fe39e	ior.w W3,W1,[W14--]
+rom:7fe3a0	mov.w #0x122,W0
+rom:7fe3a2	mov.w [W0],W0
+rom:7fe3a4	mul.uu W0,#0x1,W2
+rom:7fe3a6	mov.w #0x124,W0
+rom:7fe3a8	mov.w [W0],W0
+rom:7fe3aa	mov.w #0x0,W1
+rom:7fe3ac	sl W0,#0x0,W1
+rom:7fe3ae	mov.w #0x0,W0
+rom:7fe3b0	ior.w W2,W0,W0
+rom:7fe3b2	ior.w W3,W1,W1
+rom:7fe3b4	sub.w W0,[W14++],W2
+rom:7fe3b6	subb.w W1,[W14--],W3
+rom:7fe3b8	mov.w [W14+0x4],W0
+rom:7fe3ba	mov.w [W14+0x6],W1
+rom:7fe3bc	sub.w W2,W0,[W15]
+rom:7fe3be	subb.w W3,W1,[W15]
+rom:7fe3c0	bra ge,0x7fe3e2
+rom:7fe3c2	mov.w #0x122,W0
+rom:7fe3c4	mov.w [W0],W0
+rom:7fe3c6	mul.uu W0,#0x1,W2
+rom:7fe3c8	mov.w #0x124,W0
+rom:7fe3ca	mov.w [W0],W0
+rom:7fe3cc	mov.w #0x0,W1
+rom:7fe3ce	sl W0,#0x0,W1
+rom:7fe3d0	mov.w #0x0,W0
+rom:7fe3d2	ior.w W2,W0,W0
+rom:7fe3d4	ior.w W3,W1,W1
+rom:7fe3d6	sub.w W0,[W14++],W2
+rom:7fe3d8	subb.w W1,[W14--],W3
+rom:7fe3da	mov.d W2,W0
+rom:7fe3dc	sub.w W0,#0x0,[W15]
+rom:7fe3de	subb.w W1,#0x0,[W15]
+rom:7fe3e0	bra gt,0x7fe3a0
+rom:7fe3e2	ulnk
+rom:7fe3e4	return
+rom:7fe3e6	lnk #0x2
+rom:7fe3e8	bset.w 0x0e52,#0xc
+rom:7fe3ea	clr.w W0
+rom:7fe3ec	mov.w W0,[W14]
+rom:7fe3ee	bra 0x7fe402
+rom:7fe3f0	bclr.w 0x0e54,#0xd
+rom:7fe3f2	mov.w #0x1a,W0
+rom:7fe3f4	mov.w #0x0,W1
+rom:7fe3f6	rcall 0x7fe386
+rom:7fe3f8	bset.w 0x0e54,#0xd
+rom:7fe3fa	mov.w #0x1a,W0
+rom:7fe3fc	mov.w #0x0,W1
+rom:7fe3fe	rcall 0x7fe386
+rom:7fe400	inc.w [W14],[W14]
+rom:7fe402	mov.w #0x9,W0
+rom:7fe404	subr.w W0,[W14],[W15]
+rom:7fe406	bra le,0x7fe3f0
+rom:7fe408	ulnk
+rom:7fe40a	return
+rom:7fe40c	lnk #0x6
+rom:7fe40e	mov.b W0,[W14+0x4]
+rom:7fe410	mov.w #0x7,W0
+rom:7fe412	mov.w W0,[W14+0x2]
+rom:7fe414	bra 0x7fe448
+rom:7fe416	bclr.w 0x0e54,#0xd
+rom:7fe418	nop
+rom:7fe41a	nop
+rom:7fe41c	nop
+rom:7fe41e	nop
+rom:7fe420	mov.b [W14+0x4],W0
+rom:7fe422	ze W0,W1
+rom:7fe424	mov.w [W14+0x2],W0
+rom:7fe426	asr.w W1,W0,W0
+rom:7fe428	and.w W0,#0x1,W0
+rom:7fe42a	cp0.b W0
+rom:7fe42c	bra z,0x7fe432
+rom:7fe42e	bset.w 0x0e52,#0xc
+rom:7fe430	bra 0x7fe434
+rom:7fe432	bclr.w 0x0e52,#0xc
+rom:7fe434	mov.w #0x1a,W0
+rom:7fe436	mov.w #0x0,W1
+rom:7fe438	rcall 0x7fe386
+rom:7fe43a	bset.w 0x0e54,#0xd
+rom:7fe43c	mov.w #0x1a,W0
+rom:7fe43e	mov.w #0x0,W1
+rom:7fe440	rcall 0x7fe386
+rom:7fe442	mov.w [W14+0x2],W0
+rom:7fe444	dec.w W0,W0
+rom:7fe446	mov.w W0,[W14+0x2]
+rom:7fe448	mov.w [W14+0x2],W0
+rom:7fe44a	cp0.w W0
+rom:7fe44c	bra ge,0x7fe416
+rom:7fe44e	bclr.w 0x0e54,#0xd
+rom:7fe450	nop
+rom:7fe452	nop
+rom:7fe454	nop
+rom:7fe456	nop
+rom:7fe458	bset.w 0x0e52,#0xc
+rom:7fe45a	mov.w #0x1a,W0
+rom:7fe45c	mov.w #0x0,W1
+rom:7fe45e	rcall 0x7fe386
+rom:7fe460	bset.w 0x0e54,#0xd
+rom:7fe462	mov.w #0xe53,W0
+rom:7fe464	mov.b [W0],W0
+rom:7fe466	and.b W0,#0x10,W1
+rom:7fe468	clr.w W0
+rom:7fe46a	mov.w W0,[W14]
+rom:7fe46c	cp0.b W1
+rom:7fe46e	bra nz,0x7fe474
+rom:7fe470	mov.w #0x1,W0
+rom:7fe472	mov.w W0,[W14]
+rom:7fe474	mov.w #0x1a,W0
+rom:7fe476	mov.w #0x0,W1
+rom:7fe478	rcall 0x7fe386
+rom:7fe47a	mov.w [W14],W0
+rom:7fe47c	ulnk
+rom:7fe47e	return
+rom:7fe480	lnk #0x4
+rom:7fe482	mov.w W0,[W14+0x2]
+rom:7fe484	mov.w [W14+0x2],W0
+rom:7fe486	cp0.w W0
+rom:7fe488	bra z,0x7fe494
+rom:7fe48a	mov.b 0x12f2,wreg
+rom:7fe48c	bset.b W0,#0x0
+rom:7fe48e	ze W0,W0
+rom:7fe490	mov.w W0,[W14]
+rom:7fe492	bra 0x7fe49a
+rom:7fe494	mov.b 0x12f2,wreg
+rom:7fe496	ze W0,W0
+rom:7fe498	mov.w W0,[W14]
+rom:7fe49a	bclr.w 0x0e54,#0xd
+rom:7fe49c	nop
+rom:7fe49e	nop
+rom:7fe4a0	nop
+rom:7fe4a2	nop
+rom:7fe4a4	bset.w 0x0e52,#0xc
+rom:7fe4a6	mov.w #0x1a,W0
+rom:7fe4a8	mov.w #0x0,W1
+rom:7fe4aa	rcall 0x7fe386
+rom:7fe4ac	bset.w 0x0e54,#0xd
+rom:7fe4ae	mov.w #0x1a,W0
+rom:7fe4b0	mov.w #0x0,W1
+rom:7fe4b2	rcall 0x7fe386
+rom:7fe4b4	bclr.w 0x0e52,#0xc
+rom:7fe4b6	mov.w #0x1a,W0
+rom:7fe4b8	mov.w #0x0,W1
+rom:7fe4ba	rcall 0x7fe386
+rom:7fe4bc	mov.w [W14],W0
+rom:7fe4be	rcall 0x7fe40c
+rom:7fe4c0	ulnk
+rom:7fe4c2	return
+rom:7fe4c4	lnk #0x6
+rom:7fe4c6	mov.w W0,[W14+0x4]
+rom:7fe4c8	clr.b W0
+rom:7fe4ca	mov.b W0,[W14]
+rom:7fe4cc	mov.w #0x7,W0
+rom:7fe4ce	mov.w W0,[W14+0x2]
+rom:7fe4d0	bra 0x7fe50a
+rom:7fe4d2	bclr.w 0x0e54,#0xd
+rom:7fe4d4	nop
+rom:7fe4d6	nop
+rom:7fe4d8	nop
+rom:7fe4da	nop
+rom:7fe4dc	bset.w 0x0e52,#0xc
+rom:7fe4de	mov.w #0x1a,W0
+rom:7fe4e0	mov.w #0x0,W1
+rom:7fe4e2	rcall 0x7fe386
+rom:7fe4e4	bset.w 0x0e54,#0xd
+rom:7fe4e6	mov.w #0xe53,W0
+rom:7fe4e8	mov.b [W0],W0
+rom:7fe4ea	and.b W0,#0x10,W0
+rom:7fe4ec	cp0.b W0
+rom:7fe4ee	bra z,0x7fe4fe
+rom:7fe4f0	mov.w #0x1,W1
+rom:7fe4f2	mov.w [W14+0x2],W0
+rom:7fe4f4	sl W1,W0,W0
+rom:7fe4f6	mov.b W0,W1
+rom:7fe4f8	mov.b [W14],W0
+rom:7fe4fa	ior.b W1,W0,W0
+rom:7fe4fc	mov.b W0,[W14]
+rom:7fe4fe	mov.w #0x1a,W0
+rom:7fe500	mov.w #0x0,W1
+rom:7fe502	rcall 0x7fe386
+rom:7fe504	mov.w [W14+0x2],W0
+rom:7fe506	dec.w W0,W0
+rom:7fe508	mov.w W0,[W14+0x2]
+rom:7fe50a	mov.w [W14+0x2],W0
+rom:7fe50c	cp0.w W0
+rom:7fe50e	bra ge,0x7fe4d2
+rom:7fe510	bclr.w 0x0e54,#0xd
+rom:7fe512	nop
+rom:7fe514	nop
+rom:7fe516	nop
+rom:7fe518	nop
+rom:7fe51a	mov.w [W14+0x4],W0
+rom:7fe51c	cp0.w W0
+rom:7fe51e	bra z,0x7fe524
+rom:7fe520	bclr.w 0x0e52,#0xc
+rom:7fe522	bra 0x7fe526
+rom:7fe524	bset.w 0x0e52,#0xc
+rom:7fe526	mov.w #0x1a,W0
+rom:7fe528	mov.w #0x0,W1
+rom:7fe52a	rcall 0x7fe386
+rom:7fe52c	bset.w 0x0e54,#0xd
+rom:7fe52e	mov.w #0x1a,W0
+rom:7fe530	mov.w #0x0,W1
+rom:7fe532	rcall 0x7fe386
+rom:7fe534	ze [W14],W0
+rom:7fe536	ulnk
+rom:7fe538	return
+rom:7fe53a	lnk #0x4
+rom:7fe53c	mov.b W0,[W14+0x2]
+rom:7fe53e	mov.b W1,[W14+0x3]
+rom:7fe540	clr.w W0
+rom:7fe542	mov.w W0,[W14]
+rom:7fe544	clr.w W0
+rom:7fe546	rcall 0x7fe480
+rom:7fe548	mov.w W0,[W14]
+rom:7fe54a	mov.b [W14+0x2],W0
+rom:7fe54c	rcall 0x7fe40c
+rom:7fe54e	ior.w W0,[W14],[W14]
+rom:7fe550	mov.b [W14+0x3],W0
+rom:7fe552	rcall 0x7fe40c
+rom:7fe554	ior.w W0,[W14],[W14]
+rom:7fe556	mov.w [W14],W0
+rom:7fe558	ulnk
+rom:7fe55a	return
+rom:7fe55c	lnk #0x6
+rom:7fe55e	mov.b W0,[W14+0x2]
+rom:7fe560	mov.w W1,[W14+0x4]
+rom:7fe562	clr.w W0
+rom:7fe564	rcall 0x7fe480
+rom:7fe566	mov.w W0,[W14]
+rom:7fe568	mov.b [W14+0x2],W0
+rom:7fe56a	rcall 0x7fe40c
+rom:7fe56c	ior.w W0,[W14],[W14]
+rom:7fe56e	mov.w #0x1,W0
+rom:7fe570	rcall 0x7fe480
+rom:7fe572	ior.w W0,[W14],[W14]
+rom:7fe574	clr.w W0
+rom:7fe576	rcall 0x7fe4c4
+rom:7fe578	mov.b W0,W1
+rom:7fe57a	mov.w [W14+0x4],W0
+rom:7fe57c	mov.b W1,[W0]
+rom:7fe57e	mov.w [W14],W0
+rom:7fe580	ulnk
+rom:7fe582	return
+rom:7fe584	lnk #0x4
+rom:7fe586	mov.w W0,[W14]
+rom:7fe588	cp0.w [W14]
+rom:7fe58a	bra z,0x7fe592
+rom:7fe58c	mov.b 0x80,W0
+rom:7fe58e	mov.b W0,[W14+0x2]
+rom:7fe590	bra 0x7fe596
+rom:7fe592	mov.b 0x20,W0
+rom:7fe594	mov.b W0,[W14+0x2]
+rom:7fe596	mov.b [W14+0x2],W1
+rom:7fe598	mov.b 0xb1,W0
+rom:7fe59a	rcall 0x7fe53a
+rom:7fe59c	ulnk
+rom:7fe59e	return
+rom:7fe5a0	lnk #0x8
+rom:7fe5a2	clr.w W0
+rom:7fe5a4	mov.w #0x644,W1
+rom:7fe5a6	mov.w W0,[W1]
+rom:7fe5a8	clr.w W0
+rom:7fe5aa	mov.w W0,[W14+0x2]
+rom:7fe5ac	bra 0x7fe5fc
+rom:7fe5ae	mov.w [W14+0x2],W1
+rom:7fe5b0	mov.w #0x1284,W0
+rom:7fe5b2	add.w W1,W0,W0
+rom:7fe5b4	mov.b [W0],W0
+rom:7fe5b6	mov.b wreg,0x12f2
+rom:7fe5b8	mov.b 0xc2,W1
+rom:7fe5ba	mov.b 0x3,W0
+rom:7fe5bc	rcall 0x7fe53a
+rom:7fe5be	mov.w W0,[W14]
+rom:7fe5c0	add.w W14,#0x4,W1
+rom:7fe5c2	mov.b 0x3,W0
+rom:7fe5c4	rcall 0x7fe55c
+rom:7fe5c6	ior.w W0,[W14],[W14]
+rom:7fe5c8	mov.b [W14+0x4],W1
+rom:7fe5ca	mov.b 0xc2,W0
+rom:7fe5cc	sub.b W1,W0,[W15]
+rom:7fe5ce	bra nz,0x7fe5f6
+rom:7fe5d0	mov.w [W14+0x2],W1
+rom:7fe5d2	mov.w #0x1284,W0
+rom:7fe5d4	add.w W1,W0,W0
+rom:7fe5d6	mov.b [W0],W0
+rom:7fe5d8	ze W0,W0
+rom:7fe5da	com.w W0,W0
+rom:7fe5dc	sl W0,#0x8,W2
+rom:7fe5de	mov.w [W14+0x2],W1
+rom:7fe5e0	mov.w #0x1284,W0
+rom:7fe5e2	add.w W1,W0,W0
+rom:7fe5e4	mov.b [W0],W0
+rom:7fe5e6	ze W0,W0
+rom:7fe5e8	ior.w W2,W0,W0
+rom:7fe5ea	mov.w W0,W1
+rom:7fe5ec	mov.w #0x644,W0
+rom:7fe5ee	mov.w W1,[W0]
+rom:7fe5f0	clr.w W0
+rom:7fe5f2	mov.w W0,[W14+0x6]
+rom:7fe5f4	bra 0x7fe606
+rom:7fe5f6	mov.w [W14+0x2],W0
+rom:7fe5f8	inc.w W0,W0
+rom:7fe5fa	mov.w W0,[W14+0x2]
+rom:7fe5fc	mov.w [W14+0x2],W0
+rom:7fe5fe	sub.w W0,#0x1,[W15]
+rom:7fe600	bra leu,0x7fe5ae
+rom:7fe602	mov.w #0x1,W0
+rom:7fe604	mov.w W0,[W14+0x6]
+rom:7fe606	mov.w [W14+0x6],W0
+rom:7fe608	ulnk
+rom:7fe60a	return
+rom:7fe60c	lnk #0x2
+rom:7fe60e	rcall 0x7fe5a0
+rom:7fe610	clr.w W0
+rom:7fe612	mov.w W0,[W14]
+rom:7fe614	bra 0x7fe630
+rom:7fe616	mov.w [W14],W0
+rom:7fe618	add.w W0,W0,W1
+rom:7fe61a	mov.w #0x1287,W0
+rom:7fe61c	add.w W1,W0,W0
+rom:7fe61e	mov.b [W0],W2
+rom:7fe620	mov.w [W14],W0
+rom:7fe622	add.w W0,W0,W1
+rom:7fe624	mov.w #0x1286,W0
+rom:7fe626	add.w W1,W0,W0
+rom:7fe628	mov.b [W0],W0
+rom:7fe62a	mov.b W2,W1
+rom:7fe62c	rcall 0x7fe53a
+rom:7fe62e	inc.w [W14],[W14]
+rom:7fe630	mov.w [W14],W1
+rom:7fe632	mov.w #0x35,W0
+rom:7fe634	sub.w W1,W0,[W15]
+rom:7fe636	bra leu,0x7fe616
+rom:7fe638	ulnk
+rom:7fe63a	return
+rom:7fe63c	nop
+rom:7fe63e	nop
+rom:7fe640	nop
+rom:7fe642	nop
+rom:7fe644	nop
+rom:7fe646	nop
+rom:7fe648	nop
+rom:7fe64a	nop
+rom:7fe64e	retlw.w #0x90,W2
+rom:7fe650	subr.w W0,W15,W0
+rom:7fe652	xor.w W14,[--W12],[W2--]
+rom:7fe654	subbr.b W4,[W2],[++W8]
+rom:7fe657	subbr.w W8,W1,W0
+rom:7fe65a	nop
+rom:7fe65c	mov.w #0x1,W15
+rom:7fe65e	nop
+rom:7fe660	mov.w #0x3002,W2
+rom:7fe662	nop
+rom:7fe664	mov.w #0x6102,W5
+rom:7fe666	nop
+rom:7fe668	mov.w #0x9002,W8
+rom:7fe66a	nop
+rom:7fe66c	mov.w #0xc012,W11
+rom:7fe66f	mov.w #0xe000,W3
+rom:7fe671	nop
+rom:7fe673	bra c,0x7fe675
+rom:7fe675	nop
+rom:7fe677	bra le,0x7fe679
+rom:7fe679	subr.w W0,[W5++],W0
+rom:7fe67b	bra 0x7fe67d
+rom:7fe67d	nop
+rom:7fe67f	bra nz,0x7fe681
+rom:7fe682	nop
+rom:7fe684	bra gtu,0x802300
+rom:7fe686	nop
+rom:7fe688	add.w W2,[--W0],W0
+rom:7fe68a	nop
+rom:7fe68d	nop
+rom:7fe68f	ior.w W0,wreg
+rom:7fe691	mac W6*W6,ACCA,[W8],,W4,[W10],,W4
+rom:7fe694	nop
+rom:7fe696	nop
+rom:7fe698	nop
+rom:7fe69a	mov.w W0,0x0054
+rom:7fe69c	tblrdl.w [W1],W0
+rom:7fe69e	tblrdh.w [W1],W1
+rom:7fe6a0	return
+rom:7fe6a2	bclr.w 0x08c2,#0xf
+rom:7fe6a4	goto 0x000210
+rom:7fe6a8	return
+rom:7fe6aa	bclr.w 0x08c2,#0xf
+rom:7fe6ac	reset
+rom:7fe6ae	return
+rom:7fe6b1	nopr
+rom:7fe6b3	nopr
+rom:7fe6b5	nopr
+rom:7fe6b7	nopr
+rom:7fe6b9	nopr
+rom:7fe6bb	nopr
+rom:7fe6bd	nopr
+rom:7fe6bf	nopr
+rom:7fe6c1	nopr
+rom:7fe6c3	nopr
+rom:7fe6c5	nopr
+rom:7fe6c7	nopr
+rom:7fe6c9	nopr
+rom:7fe6cb	nopr
+rom:7fe6cd	nopr
+rom:7fe6cf	nopr
+rom:7fe6d1	nopr
+rom:7fe6d3	nopr
+rom:7fe6d5	nopr
+rom:7fe6d7	nopr
+rom:7fe6d9	nopr
+rom:7fe6db	nopr
+rom:7fe6dd	nopr
+rom:7fe6df	nopr
+rom:7fe6e1	nopr
+rom:7fe6e3	nopr
+rom:7fe6e5	nopr
+rom:7fe6e7	nopr
+rom:7fe6e9	nopr
+rom:7fe6eb	nopr
+rom:7fe6ed	nopr
+rom:7fe6ef	nopr
+rom:7fe6f1	nopr
+rom:7fe6f3	nopr
+rom:7fe6f5	nopr
+rom:7fe6f7	nopr
+rom:7fe6f9	nopr
+rom:7fe6fb	nopr
+rom:7fe6fd	nopr
+rom:7fe6ff	nopr
+rom:7fe701	nopr
+rom:7fe703	nopr
+rom:7fe705	nopr
+rom:7fe707	nopr
+rom:7fe709	nopr
+rom:7fe70b	nopr
+rom:7fe70d	nopr
+rom:7fe70f	nopr
+rom:7fe711	nopr
+rom:7fe713	nopr
+rom:7fe715	nopr
+rom:7fe717	nopr
+rom:7fe719	nopr
+rom:7fe71b	nopr
+rom:7fe71d	nopr
+rom:7fe71f	nopr
+rom:7fe721	nopr
+rom:7fe723	nopr
+rom:7fe725	nopr
+rom:7fe727	nopr
+rom:7fe729	nopr
+rom:7fe72b	nopr
+rom:7fe72d	nopr
+rom:7fe72f	nopr
+rom:7fe731	nopr
+rom:7fe733	nopr
+rom:7fe735	nopr
+rom:7fe737	nopr
+rom:7fe739	nopr
+rom:7fe73b	nopr
+rom:7fe73d	nopr
+rom:7fe73f	nopr
+rom:7fe741	nopr
+rom:7fe743	nopr
+rom:7fe745	nopr
+rom:7fe747	nopr
+rom:7fe749	nopr
+rom:7fe74b	nopr
+rom:7fe74d	nopr
+rom:7fe74f	nopr
+rom:7fe751	nopr
+rom:7fe753	nopr
+rom:7fe755	nopr
+rom:7fe757	nopr
+rom:7fe759	nopr
+rom:7fe75b	nopr
+rom:7fe75d	nopr
+rom:7fe75f	nopr
+rom:7fe761	nopr
+rom:7fe763	nopr
+rom:7fe765	nopr
+rom:7fe767	nopr
+rom:7fe769	nopr
+rom:7fe76b	nopr
+rom:7fe76d	nopr
+rom:7fe76f	nopr
+rom:7fe771	nopr
+rom:7fe773	nopr
+rom:7fe775	nopr
+rom:7fe777	nopr
+rom:7fe779	nopr
+rom:7fe77b	nopr
+rom:7fe77d	nopr
+rom:7fe77f	nopr
+rom:7fe781	nopr
+rom:7fe783	nopr
+rom:7fe785	nopr
+rom:7fe787	nopr
+rom:7fe789	nopr
+rom:7fe78b	nopr
+rom:7fe78d	nopr
+rom:7fe78f	nopr
+rom:7fe791	nopr
+rom:7fe793	nopr
+rom:7fe795	nopr
+rom:7fe797	nopr
+rom:7fe799	nopr
+rom:7fe79b	nopr
+rom:7fe79d	nopr
+rom:7fe79f	nopr
+rom:7fe7a1	nopr
+rom:7fe7a3	nopr
+rom:7fe7a5	nopr
+rom:7fe7a7	nopr
+rom:7fe7a9	nopr
+rom:7fe7ab	nopr
+rom:7fe7ad	nopr
+rom:7fe7af	nopr
+rom:7fe7b1	nopr
+rom:7fe7b3	nopr
+rom:7fe7b5	nopr
+rom:7fe7b7	nopr
+rom:7fe7b9	nopr
+rom:7fe7bb	nopr
+rom:7fe7bd	nopr
+rom:7fe7bf	nopr
+rom:7fe7c1	nopr
+rom:7fe7c3	nopr
+rom:7fe7c5	nopr
+rom:7fe7c7	nopr
+rom:7fe7c9	nopr
+rom:7fe7cb	nopr
+rom:7fe7cd	nopr
+rom:7fe7cf	nopr
+rom:7fe7d1	nopr
+rom:7fe7d3	nopr
+rom:7fe7d5	nopr
+rom:7fe7d7	nopr
+rom:7fe7d9	nopr
+rom:7fe7db	nopr
+rom:7fe7dd	nopr
+rom:7fe7df	nopr
+rom:7fe7e1	nopr
+rom:7fe7e3	nopr
+rom:7fe7e5	nopr
+rom:7fe7e7	nopr
+rom:7fe7e9	nopr
+rom:7fe7eb	nopr
+rom:7fe7ed	nopr
+rom:7fe7ef	nopr
+rom:7fe7f1	nopr
+rom:7fe7f3	nopr
+rom:7fe7f5	nopr
+rom:7fe7f7	nopr
+rom:7fe7f9	nopr
+rom:7fe7fb	nopr
+rom:7fe7fd	nopr
+rom:7fe7ff	nopr
+rom:7fe801	nopr
+rom:7fe803	nopr
+rom:7fe805	nopr
+rom:7fe807	nopr
+rom:7fe809	nopr
+rom:7fe80b	nopr
+rom:7fe80d	nopr
+rom:7fe80f	nopr
+rom:7fe811	nopr
+rom:7fe813	nopr
+rom:7fe815	nopr
+rom:7fe817	nopr
+rom:7fe819	nopr
+rom:7fe81b	nopr
+rom:7fe81d	nopr
+rom:7fe81f	nopr
+rom:7fe821	nopr
+rom:7fe823	nopr
+rom:7fe825	nopr
+rom:7fe827	nopr
+rom:7fe829	nopr
+rom:7fe82b	nopr
+rom:7fe82d	nopr
+rom:7fe82f	nopr
+rom:7fe831	nopr
+rom:7fe833	nopr
+rom:7fe835	nopr
+rom:7fe837	nopr
+rom:7fe839	nopr
+rom:7fe83b	nopr
+rom:7fe83d	nopr
+rom:7fe83f	nopr
+rom:7fe841	nopr
+rom:7fe843	nopr
+rom:7fe845	nopr
+rom:7fe847	nopr
+rom:7fe849	nopr
+rom:7fe84b	nopr
+rom:7fe84d	nopr
+rom:7fe84f	nopr
+rom:7fe851	nopr
+rom:7fe853	nopr
+rom:7fe855	nopr
+rom:7fe857	nopr
+rom:7fe859	nopr
+rom:7fe85b	nopr
+rom:7fe85d	nopr
+rom:7fe85f	nopr
+rom:7fe861	nopr
+rom:7fe863	nopr
+rom:7fe865	nopr
+rom:7fe867	nopr
+rom:7fe869	nopr
+rom:7fe86b	nopr
+rom:7fe86d	nopr
+rom:7fe86f	nopr
+rom:7fe871	nopr
+rom:7fe873	nopr
+rom:7fe875	nopr
+rom:7fe877	nopr
+rom:7fe879	nopr
+rom:7fe87b	nopr
+rom:7fe87d	nopr
+rom:7fe87f	nopr
+rom:7fe881	nopr
+rom:7fe883	nopr
+rom:7fe885	nopr
+rom:7fe887	nopr
+rom:7fe889	nopr
+rom:7fe88b	nopr
+rom:7fe88d	nopr
+rom:7fe88f	nopr
+rom:7fe891	nopr
+rom:7fe893	nopr
+rom:7fe895	nopr
+rom:7fe897	nopr
+rom:7fe899	nopr
+rom:7fe89b	nopr
+rom:7fe89d	nopr
+rom:7fe89f	nopr
+rom:7fe8a1	nopr
+rom:7fe8a3	nopr
+rom:7fe8a5	nopr
+rom:7fe8a7	nopr
+rom:7fe8a9	nopr
+rom:7fe8ab	nopr
+rom:7fe8ad	nopr
+rom:7fe8af	nopr
+rom:7fe8b1	nopr
+rom:7fe8b3	nopr
+rom:7fe8b5	nopr
+rom:7fe8b7	nopr
+rom:7fe8b9	nopr
+rom:7fe8bb	nopr
+rom:7fe8bd	nopr
+rom:7fe8bf	nopr
+rom:7fe8c1	nopr
+rom:7fe8c3	nopr
+rom:7fe8c5	nopr
+rom:7fe8c7	nopr
+rom:7fe8c9	nopr
+rom:7fe8cb	nopr
+rom:7fe8cd	nopr
+rom:7fe8cf	nopr
+rom:7fe8d1	nopr
+rom:7fe8d3	nopr
+rom:7fe8d5	nopr
+rom:7fe8d7	nopr
+rom:7fe8d9	nopr
+rom:7fe8db	nopr
+rom:7fe8dd	nopr
+rom:7fe8df	nopr
+rom:7fe8e1	nopr
+rom:7fe8e3	nopr
+rom:7fe8e5	nopr
+rom:7fe8e7	nopr
+rom:7fe8e9	nopr
+rom:7fe8eb	nopr
+rom:7fe8ed	nopr
+rom:7fe8ef	nopr
+rom:7fe8f1	nopr
+rom:7fe8f3	nopr
+rom:7fe8f5	nopr
+rom:7fe8f7	nopr
+rom:7fe8f9	nopr
+rom:7fe8fb	nopr
+rom:7fe8fd	nopr
+rom:7fe8ff	nopr
+rom:7fe901	nopr
+rom:7fe903	nopr
+rom:7fe905	nopr
+rom:7fe907	nopr
+rom:7fe909	nopr
+rom:7fe90b	nopr
+rom:7fe90d	nopr
+rom:7fe90f	nopr
+rom:7fe911	nopr
+rom:7fe913	nopr
+rom:7fe915	nopr
+rom:7fe917	nopr
+rom:7fe919	nopr
+rom:7fe91b	nopr
+rom:7fe91d	nopr
+rom:7fe91f	nopr
+rom:7fe921	nopr
+rom:7fe923	nopr
+rom:7fe925	nopr
+rom:7fe927	nopr
+rom:7fe929	nopr
+rom:7fe92b	nopr
+rom:7fe92d	nopr
+rom:7fe92f	nopr
+rom:7fe931	nopr
+rom:7fe933	nopr
+rom:7fe935	nopr
+rom:7fe937	nopr
+rom:7fe939	nopr
+rom:7fe93b	nopr
+rom:7fe93d	nopr
+rom:7fe93f	nopr
+rom:7fe941	nopr
+rom:7fe943	nopr
+rom:7fe945	nopr
+rom:7fe947	nopr
+rom:7fe949	nopr
+rom:7fe94b	nopr
+rom:7fe94d	nopr
+rom:7fe94f	nopr
+rom:7fe951	nopr
+rom:7fe953	nopr
+rom:7fe955	nopr
+rom:7fe957	nopr
+rom:7fe959	nopr
+rom:7fe95b	nopr
+rom:7fe95d	nopr
+rom:7fe95f	nopr
+rom:7fe961	nopr
+rom:7fe963	nopr
+rom:7fe965	nopr
+rom:7fe967	nopr
+rom:7fe969	nopr
+rom:7fe96b	nopr
+rom:7fe96d	nopr
+rom:7fe96f	nopr
+rom:7fe971	nopr
+rom:7fe973	nopr
+rom:7fe975	nopr
+rom:7fe977	nopr
+rom:7fe979	nopr
+rom:7fe97b	nopr
+rom:7fe97d	nopr
+rom:7fe97f	nopr
+rom:7fe981	nopr
+rom:7fe983	nopr
+rom:7fe985	nopr
+rom:7fe987	nopr
+rom:7fe989	nopr
+rom:7fe98b	nopr
+rom:7fe98d	nopr
+rom:7fe98f	nopr
+rom:7fe991	nopr
+rom:7fe993	nopr
+rom:7fe995	nopr
+rom:7fe997	nopr
+rom:7fe999	nopr
+rom:7fe99b	nopr
+rom:7fe99d	nopr
+rom:7fe99f	nopr
+rom:7fe9a1	nopr
+rom:7fe9a3	nopr
+rom:7fe9a5	nopr
+rom:7fe9a7	nopr
+rom:7fe9a9	nopr
+rom:7fe9ab	nopr
+rom:7fe9ad	nopr
+rom:7fe9af	nopr
+rom:7fe9b1	nopr
+rom:7fe9b3	nopr
+rom:7fe9b5	nopr
+rom:7fe9b7	nopr
+rom:7fe9b9	nopr
+rom:7fe9bb	nopr
+rom:7fe9bd	nopr
+rom:7fe9bf	nopr
+rom:7fe9c1	nopr
+rom:7fe9c3	nopr
+rom:7fe9c5	nopr
+rom:7fe9c7	nopr
+rom:7fe9c9	nopr
+rom:7fe9cb	nopr
+rom:7fe9cd	nopr
+rom:7fe9cf	nopr
+rom:7fe9d1	nopr
+rom:7fe9d3	nopr
+rom:7fe9d5	nopr
+rom:7fe9d7	nopr
+rom:7fe9d9	nopr
+rom:7fe9db	nopr
+rom:7fe9dd	nopr
+rom:7fe9df	nopr
+rom:7fe9e1	nopr
+rom:7fe9e3	nopr
+rom:7fe9e5	nopr
+rom:7fe9e7	nopr
+rom:7fe9e9	nopr
+rom:7fe9eb	nopr
+rom:7fe9ed	nopr
+rom:7fe9ef	nopr
+rom:7fe9f1	nopr
+rom:7fe9f3	nopr
+rom:7fe9f5	nopr
+rom:7fe9f7	nopr
+rom:7fe9f9	nopr
+rom:7fe9fb	nopr
+rom:7fe9fd	nopr
+rom:7fe9ff	nopr
+rom:7fea01	nopr
+rom:7fea03	nopr
+rom:7fea05	nopr
+rom:7fea07	nopr
+rom:7fea09	nopr
+rom:7fea0b	nopr
+rom:7fea0d	nopr
+rom:7fea0f	nopr
+rom:7fea11	nopr
+rom:7fea13	nopr
+rom:7fea15	nopr
+rom:7fea17	nopr
+rom:7fea19	nopr
+rom:7fea1b	nopr
+rom:7fea1d	nopr
+rom:7fea1f	nopr
+rom:7fea21	nopr
+rom:7fea23	nopr
+rom:7fea25	nopr
+rom:7fea27	nopr
+rom:7fea29	nopr
+rom:7fea2b	nopr
+rom:7fea2d	nopr
+rom:7fea2f	nopr
+rom:7fea31	nopr
+rom:7fea33	nopr
+rom:7fea35	nopr
+rom:7fea37	nopr
+rom:7fea39	nopr
+rom:7fea3b	nopr
+rom:7fea3d	nopr
+rom:7fea3f	nopr
+rom:7fea41	nopr
+rom:7fea43	nopr
+rom:7fea45	nopr
+rom:7fea47	nopr
+rom:7fea49	nopr
+rom:7fea4b	nopr
+rom:7fea4d	nopr
+rom:7fea4f	nopr
+rom:7fea51	nopr
+rom:7fea53	nopr
+rom:7fea55	nopr
+rom:7fea57	nopr
+rom:7fea59	nopr
+rom:7fea5b	nopr
+rom:7fea5d	nopr
+rom:7fea5f	nopr
+rom:7fea61	nopr
+rom:7fea63	nopr
+rom:7fea65	nopr
+rom:7fea67	nopr
+rom:7fea69	nopr
+rom:7fea6b	nopr
+rom:7fea6d	nopr
+rom:7fea6f	nopr
+rom:7fea71	nopr
+rom:7fea73	nopr
+rom:7fea75	nopr
+rom:7fea77	nopr
+rom:7fea79	nopr
+rom:7fea7b	nopr
+rom:7fea7d	nopr
+rom:7fea7f	nopr
+rom:7fea81	nopr
+rom:7fea83	nopr
+rom:7fea85	nopr
+rom:7fea87	nopr
+rom:7fea89	nopr
+rom:7fea8b	nopr
+rom:7fea8d	nopr
+rom:7fea8f	nopr
+rom:7fea91	nopr
+rom:7fea93	nopr
+rom:7fea95	nopr
+rom:7fea97	nopr
+rom:7fea99	nopr
+rom:7fea9b	nopr
+rom:7fea9d	nopr
+rom:7fea9f	nopr
+rom:7feaa1	nopr
+rom:7feaa3	nopr
+rom:7feaa5	nopr
+rom:7feaa7	nopr
+rom:7feaa9	nopr
+rom:7feaab	nopr
+rom:7feaad	nopr
+rom:7feaaf	nopr
+rom:7feab1	nopr
+rom:7feab3	nopr
+rom:7feab5	nopr
+rom:7feab7	nopr
+rom:7feab9	nopr
+rom:7feabb	nopr
+rom:7feabd	nopr
+rom:7feabf	nopr
+rom:7feac1	nopr
+rom:7feac3	nopr
+rom:7feac5	nopr
+rom:7feac7	nopr
+rom:7feac9	nopr
+rom:7feacb	nopr
+rom:7feacd	nopr
+rom:7feacf	nopr
+rom:7fead1	nopr
+rom:7fead3	nopr
+rom:7fead5	nopr
+rom:7fead7	nopr
+rom:7fead9	nopr
+rom:7feadb	nopr
+rom:7feadd	nopr
+rom:7feadf	nopr
+rom:7feae1	nopr
+rom:7feae3	nopr
+rom:7feae5	nopr
+rom:7feae7	nopr
+rom:7feae9	nopr
+rom:7feaeb	nopr
+rom:7feaed	nopr
+rom:7feaef	nopr
+rom:7feaf1	nopr
+rom:7feaf3	nopr
+rom:7feaf5	nopr
+rom:7feaf7	nopr
+rom:7feaf9	nopr
+rom:7feafb	nopr
+rom:7feafd	nopr
+rom:7feaff	nopr
+rom:7feb01	nopr
+rom:7feb03	nopr
+rom:7feb05	nopr
+rom:7feb07	nopr
+rom:7feb09	nopr
+rom:7feb0b	nopr
+rom:7feb0d	nopr
+rom:7feb0f	nopr
+rom:7feb11	nopr
+rom:7feb13	nopr
+rom:7feb15	nopr
+rom:7feb17	nopr
+rom:7feb19	nopr
+rom:7feb1b	nopr
+rom:7feb1d	nopr
+rom:7feb1f	nopr
+rom:7feb21	nopr
+rom:7feb23	nopr
+rom:7feb25	nopr
+rom:7feb27	nopr
+rom:7feb29	nopr
+rom:7feb2b	nopr
+rom:7feb2d	nopr
+rom:7feb2f	nopr
+rom:7feb31	nopr
+rom:7feb33	nopr
+rom:7feb35	nopr
+rom:7feb37	nopr
+rom:7feb39	nopr
+rom:7feb3b	nopr
+rom:7feb3d	nopr
+rom:7feb3f	nopr
+rom:7feb41	nopr
+rom:7feb43	nopr
+rom:7feb45	nopr
+rom:7feb47	nopr
+rom:7feb49	nopr
+rom:7feb4b	nopr
+rom:7feb4d	nopr
+rom:7feb4f	nopr
+rom:7feb51	nopr
+rom:7feb53	nopr
+rom:7feb55	nopr
+rom:7feb57	nopr
+rom:7feb59	nopr
+rom:7feb5b	nopr
+rom:7feb5d	nopr
+rom:7feb5f	nopr
+rom:7feb61	nopr
+rom:7feb63	nopr
+rom:7feb65	nopr
+rom:7feb67	nopr
+rom:7feb69	nopr
+rom:7feb6b	nopr
+rom:7feb6d	nopr
+rom:7feb6f	nopr
+rom:7feb71	nopr
+rom:7feb73	nopr
+rom:7feb75	nopr
+rom:7feb77	nopr
+rom:7feb79	nopr
+rom:7feb7b	nopr
+rom:7feb7d	nopr
+rom:7feb7f	nopr
+rom:7feb81	nopr
+rom:7feb83	nopr
+rom:7feb85	nopr
+rom:7feb87	nopr
+rom:7feb89	nopr
+rom:7feb8b	nopr
+rom:7feb8d	nopr
+rom:7feb8f	nopr
+rom:7feb91	nopr
+rom:7feb93	nopr
+rom:7feb95	nopr
+rom:7feb97	nopr
+rom:7feb99	nopr
+rom:7feb9b	nopr
+rom:7feb9d	nopr
+rom:7feb9f	nopr
+rom:7feba1	nopr
+rom:7feba3	nopr
+rom:7feba5	nopr
+rom:7feba7	nopr
+rom:7feba9	nopr
+rom:7febab	nopr
+rom:7febad	nopr
+rom:7febaf	nopr
+rom:7febb1	nopr
+rom:7febb3	nopr
+rom:7febb5	nopr
+rom:7febb7	nopr
+rom:7febb9	nopr
+rom:7febbb	nopr
+rom:7febbd	nopr
+rom:7febbf	nopr
+rom:7febc1	nopr
+rom:7febc3	nopr
+rom:7febc5	nopr
+rom:7febc7	nopr
+rom:7febc9	nopr
+rom:7febcb	nopr
+rom:7febcd	nopr
+rom:7febcf	nopr
+rom:7febd1	nopr
+rom:7febd3	nopr
+rom:7febd5	nopr
+rom:7febd7	nopr
+rom:7febd9	nopr
+rom:7febdb	nopr
+rom:7febdd	nopr
+rom:7febdf	nopr
+rom:7febe1	nopr
+rom:7febe3	nopr
+rom:7febe5	nopr
+rom:7febe7	nopr
+rom:7febe9	nopr
+rom:7febeb	nopr
+rom:7febed	nopr
+rom:7febef	nopr
+rom:7febf1	nopr
+rom:7febf3	nopr
+rom:7febf5	nopr
+rom:7febf7	nopr
+rom:7febf9	nopr
+rom:7febfb	nopr
+rom:7febfd	nopr
+rom:7febff	nopr
+rom:7fec01	nopr
+rom:7fec03	nopr
+rom:7fec05	nopr
+rom:7fec07	nopr
+rom:7fec09	nopr
+rom:7fec0b	nopr
+rom:7fec0d	nopr
+rom:7fec0f	nopr
+rom:7fec11	nopr
+rom:7fec13	nopr
+rom:7fec15	nopr
+rom:7fec17	nopr
+rom:7fec19	nopr
+rom:7fec1b	nopr
+rom:7fec1d	nopr
+rom:7fec1f	nopr
+rom:7fec21	nopr
+rom:7fec23	nopr
+rom:7fec25	nopr
+rom:7fec27	nopr
+rom:7fec29	nopr
+rom:7fec2b	nopr
+rom:7fec2d	nopr
+rom:7fec2f	nopr
+rom:7fec31	nopr
+rom:7fec33	nopr
+rom:7fec35	nopr
+rom:7fec37	nopr
+rom:7fec39	nopr
+rom:7fec3b	nopr
+rom:7fec3d	nopr
+rom:7fec3f	nopr
+rom:7fec41	nopr
+rom:7fec43	nopr
+rom:7fec45	nopr
+rom:7fec47	nopr
+rom:7fec49	nopr
+rom:7fec4b	nopr
+rom:7fec4d	nopr
+rom:7fec4f	nopr
+rom:7fec51	nopr
+rom:7fec53	nopr
+rom:7fec55	nopr
+rom:7fec57	nopr
+rom:7fec59	nopr
+rom:7fec5b	nopr
+rom:7fec5d	nopr
+rom:7fec5f	nopr
+rom:7fec61	nopr
+rom:7fec63	nopr
+rom:7fec65	nopr
+rom:7fec67	nopr
+rom:7fec69	nopr
+rom:7fec6b	nopr
+rom:7fec6d	nopr
+rom:7fec6f	nopr
+rom:7fec71	nopr
+rom:7fec73	nopr
+rom:7fec75	nopr
+rom:7fec77	nopr
+rom:7fec79	nopr
+rom:7fec7b	nopr
+rom:7fec7d	nopr
+rom:7fec7f	nopr
+rom:7fec81	nopr
+rom:7fec83	nopr
+rom:7fec85	nopr
+rom:7fec87	nopr
+rom:7fec89	nopr
+rom:7fec8b	nopr
+rom:7fec8d	nopr
+rom:7fec8f	nopr
+rom:7fec91	nopr
+rom:7fec93	nopr
+rom:7fec95	nopr
+rom:7fec97	nopr
+rom:7fec99	nopr
+rom:7fec9b	nopr
+rom:7fec9d	nopr
+rom:7fec9f	nopr
+rom:7feca1	nopr
+rom:7feca3	nopr
+rom:7feca5	nopr
+rom:7feca7	nopr
+rom:7feca9	nopr
+rom:7fecab	nopr
+rom:7fecad	nopr
+rom:7fecaf	nopr
+rom:7fecb1	nopr
+rom:7fecb3	nopr
+rom:7fecb5	nopr
+rom:7fecb7	nopr
+rom:7fecb9	nopr
+rom:7fecbb	nopr
+rom:7fecbd	nopr
+rom:7fecbf	nopr
+rom:7fecc1	nopr
+rom:7fecc3	nopr
+rom:7fecc5	nopr
+rom:7fecc7	nopr
+rom:7fecc9	nopr
+rom:7feccb	nopr
+rom:7feccd	nopr
+rom:7feccf	nopr
+rom:7fecd1	nopr
+rom:7fecd3	nopr
+rom:7fecd5	nopr
+rom:7fecd7	nopr
+rom:7fecd9	nopr
+rom:7fecdb	nopr
+rom:7fecdd	nopr
+rom:7fecdf	nopr
+rom:7fece1	nopr
+rom:7fece3	nopr
+rom:7fece5	nopr
+rom:7fece7	nopr
+rom:7fece9	nopr
+rom:7feceb	nopr
+rom:7feced	nopr
+rom:7fecef	nopr
+rom:7fecf1	nopr
+rom:7fecf3	nopr
+rom:7fecf5	nopr
+rom:7fecf7	nopr
+rom:7fecf9	nopr
+rom:7fecfb	nopr
+rom:7fecfd	nopr
+rom:7fecff	nopr
+rom:7fed01	nopr
+rom:7fed03	nopr
+rom:7fed05	nopr
+rom:7fed07	nopr
+rom:7fed09	nopr
+rom:7fed0b	nopr
+rom:7fed0d	nopr
+rom:7fed0f	nopr
+rom:7fed11	nopr
+rom:7fed13	nopr
+rom:7fed15	nopr
+rom:7fed17	nopr
+rom:7fed19	nopr
+rom:7fed1b	nopr
+rom:7fed1d	nopr
+rom:7fed1f	nopr
+rom:7fed21	nopr
+rom:7fed23	nopr
+rom:7fed25	nopr
+rom:7fed27	nopr
+rom:7fed29	nopr
+rom:7fed2b	nopr
+rom:7fed2d	nopr
+rom:7fed2f	nopr
+rom:7fed31	nopr
+rom:7fed33	nopr
+rom:7fed35	nopr
+rom:7fed37	nopr
+rom:7fed39	nopr
+rom:7fed3b	nopr
+rom:7fed3d	nopr
+rom:7fed3f	nopr
+rom:7fed41	nopr
+rom:7fed43	nopr
+rom:7fed45	nopr
+rom:7fed47	nopr
+rom:7fed49	nopr
+rom:7fed4b	nopr
+rom:7fed4d	nopr
+rom:7fed4f	nopr
+rom:7fed51	nopr
+rom:7fed53	nopr
+rom:7fed55	nopr
+rom:7fed57	nopr
+rom:7fed59	nopr
+rom:7fed5b	nopr
+rom:7fed5d	nopr
+rom:7fed5f	nopr
+rom:7fed61	nopr
+rom:7fed63	nopr
+rom:7fed65	nopr
+rom:7fed67	nopr
+rom:7fed69	nopr
+rom:7fed6b	nopr
+rom:7fed6d	nopr
+rom:7fed6f	nopr
+rom:7fed71	nopr
+rom:7fed73	nopr
+rom:7fed75	nopr
+rom:7fed77	nopr
+rom:7fed79	nopr
+rom:7fed7b	nopr
+rom:7fed7d	nopr
+rom:7fed7f	nopr
+rom:7fed81	nopr
+rom:7fed83	nopr
+rom:7fed85	nopr
+rom:7fed87	nopr
+rom:7fed89	nopr
+rom:7fed8b	nopr
+rom:7fed8d	nopr
+rom:7fed8f	nopr
+rom:7fed91	nopr
+rom:7fed93	nopr
+rom:7fed95	nopr
+rom:7fed97	nopr
+rom:7fed99	nopr
+rom:7fed9b	nopr
+rom:7fed9d	nopr
+rom:7fed9f	nopr
+rom:7feda1	nopr
+rom:7feda3	nopr
+rom:7feda5	nopr
+rom:7feda7	nopr
+rom:7feda9	nopr
+rom:7fedab	nopr
+rom:7fedad	nopr
+rom:7fedaf	nopr
+rom:7fedb1	nopr
+rom:7fedb3	nopr
+rom:7fedb5	nopr
+rom:7fedb7	nopr
+rom:7fedb9	nopr
+rom:7fedbb	nopr
+rom:7fedbd	nopr
+rom:7fedbf	nopr
+rom:7fedc1	nopr
+rom:7fedc3	nopr
+rom:7fedc5	nopr
+rom:7fedc7	nopr
+rom:7fedc9	nopr
+rom:7fedcb	nopr
+rom:7fedcd	nopr
+rom:7fedcf	nopr
+rom:7fedd1	nopr
+rom:7fedd3	nopr
+rom:7fedd5	nopr
+rom:7fedd7	nopr
+rom:7fedd9	nopr
+rom:7feddb	nopr
+rom:7feddd	nopr
+rom:7feddf	nopr
+rom:7fede1	nopr
+rom:7fede3	nopr
+rom:7fede5	nopr
+rom:7fede7	nopr
+rom:7fede9	nopr
+rom:7fedeb	nopr
+rom:7feded	nopr
+rom:7fedef	nopr
+rom:7fedf1	nopr
+rom:7fedf3	nopr
+rom:7fedf5	nopr
+rom:7fedf7	nopr
+rom:7fedf9	nopr
+rom:7fedfb	nopr
+rom:7fedfd	nopr
+rom:7fedff	nopr
+rom:7fee01	nopr
+rom:7fee03	nopr
+rom:7fee05	nopr
+rom:7fee07	nopr
+rom:7fee09	nopr
+rom:7fee0b	nopr
+rom:7fee0d	nopr
+rom:7fee0f	nopr
+rom:7fee11	nopr
+rom:7fee13	nopr
+rom:7fee15	nopr
+rom:7fee17	nopr
+rom:7fee19	nopr
+rom:7fee1b	nopr
+rom:7fee1d	nopr
+rom:7fee1f	nopr
+rom:7fee21	nopr
+rom:7fee23	nopr
+rom:7fee25	nopr
+rom:7fee27	nopr
+rom:7fee29	nopr
+rom:7fee2b	nopr
+rom:7fee2d	nopr
+rom:7fee2f	nopr
+rom:7fee31	nopr
+rom:7fee33	nopr
+rom:7fee35	nopr
+rom:7fee37	nopr
+rom:7fee39	nopr
+rom:7fee3b	nopr
+rom:7fee3d	nopr
+rom:7fee3f	nopr
+rom:7fee41	nopr
+rom:7fee43	nopr
+rom:7fee45	nopr
+rom:7fee47	nopr
+rom:7fee49	nopr
+rom:7fee4b	nopr
+rom:7fee4d	nopr
+rom:7fee4f	nopr
+rom:7fee51	nopr
+rom:7fee53	nopr
+rom:7fee55	nopr
+rom:7fee57	nopr
+rom:7fee59	nopr
+rom:7fee5b	nopr
+rom:7fee5d	nopr
+rom:7fee5f	nopr
+rom:7fee61	nopr
+rom:7fee63	nopr
+rom:7fee65	nopr
+rom:7fee67	nopr
+rom:7fee69	nopr
+rom:7fee6b	nopr
+rom:7fee6d	nopr
+rom:7fee6f	nopr
+rom:7fee71	nopr
+rom:7fee73	nopr
+rom:7fee75	nopr
+rom:7fee77	nopr
+rom:7fee79	nopr
+rom:7fee7b	nopr
+rom:7fee7d	nopr
+rom:7fee7f	nopr
+rom:7fee81	nopr
+rom:7fee83	nopr
+rom:7fee85	nopr
+rom:7fee87	nopr
+rom:7fee89	nopr
+rom:7fee8b	nopr
+rom:7fee8d	nopr
+rom:7fee8f	nopr
+rom:7fee91	nopr
+rom:7fee93	nopr
+rom:7fee95	nopr
+rom:7fee97	nopr
+rom:7fee99	nopr
+rom:7fee9b	nopr
+rom:7fee9d	nopr
+rom:7fee9f	nopr
+rom:7feea1	nopr
+rom:7feea3	nopr
+rom:7feea5	nopr
+rom:7feea7	nopr
+rom:7feea9	nopr
+rom:7feeab	nopr
+rom:7feead	nopr
+rom:7feeaf	nopr
+rom:7feeb1	nopr
+rom:7feeb3	nopr
+rom:7feeb5	nopr
+rom:7feeb7	nopr
+rom:7feeb9	nopr
+rom:7feebb	nopr
+rom:7feebd	nopr
+rom:7feebf	nopr
+rom:7feec1	nopr
+rom:7feec3	nopr
+rom:7feec5	nopr
+rom:7feec7	nopr
+rom:7feec9	nopr
+rom:7feecb	nopr
+rom:7feecd	nopr
+rom:7feecf	nopr
+rom:7feed1	nopr
+rom:7feed3	nopr
+rom:7feed5	nopr
+rom:7feed7	nopr
+rom:7feed9	nopr
+rom:7feedb	nopr
+rom:7feedd	nopr
+rom:7feedf	nopr
+rom:7feee1	nopr
+rom:7feee3	nopr
+rom:7feee5	nopr
+rom:7feee7	nopr
+rom:7feee9	nopr
+rom:7feeeb	nopr
+rom:7feeed	nopr
+rom:7feeef	nopr
+rom:7feef1	nopr
+rom:7feef3	nopr
+rom:7feef5	nopr
+rom:7feef7	nopr
+rom:7feef9	nopr
+rom:7feefb	nopr
+rom:7feefd	nopr
+rom:7feeff	nopr
+rom:7fef01	nopr
+rom:7fef03	nopr
+rom:7fef05	nopr
+rom:7fef07	nopr
+rom:7fef09	nopr
+rom:7fef0b	nopr
+rom:7fef0d	nopr
+rom:7fef0f	nopr
+rom:7fef11	nopr
+rom:7fef13	nopr
+rom:7fef15	nopr
+rom:7fef17	nopr
+rom:7fef19	nopr
+rom:7fef1b	nopr
+rom:7fef1d	nopr
+rom:7fef1f	nopr
+rom:7fef21	nopr
+rom:7fef23	nopr
+rom:7fef25	nopr
+rom:7fef27	nopr
+rom:7fef29	nopr
+rom:7fef2b	nopr
+rom:7fef2d	nopr
+rom:7fef2f	nopr
+rom:7fef31	nopr
+rom:7fef33	nopr
+rom:7fef35	nopr
+rom:7fef37	nopr
+rom:7fef39	nopr
+rom:7fef3b	nopr
+rom:7fef3d	nopr
+rom:7fef3f	nopr
+rom:7fef41	nopr
+rom:7fef43	nopr
+rom:7fef45	nopr
+rom:7fef47	nopr
+rom:7fef49	nopr
+rom:7fef4b	nopr
+rom:7fef4d	nopr
+rom:7fef4f	nopr
+rom:7fef51	nopr
+rom:7fef53	nopr
+rom:7fef55	nopr
+rom:7fef57	nopr
+rom:7fef59	nopr
+rom:7fef5b	nopr
+rom:7fef5d	nopr
+rom:7fef5f	nopr
+rom:7fef61	nopr
+rom:7fef63	nopr
+rom:7fef65	nopr
+rom:7fef67	nopr
+rom:7fef69	nopr
+rom:7fef6b	nopr
+rom:7fef6d	nopr
+rom:7fef6f	nopr
+rom:7fef71	nopr
+rom:7fef73	nopr
+rom:7fef75	nopr
+rom:7fef77	nopr
+rom:7fef79	nopr
+rom:7fef7b	nopr
+rom:7fef7d	nopr
+rom:7fef7f	nopr
+rom:7fef81	nopr
+rom:7fef83	nopr
+rom:7fef85	nopr
+rom:7fef87	nopr
+rom:7fef89	nopr
+rom:7fef8b	nopr
+rom:7fef8d	nopr
+rom:7fef8f	nopr
+rom:7fef91	nopr
+rom:7fef93	nopr
+rom:7fef95	nopr
+rom:7fef97	nopr
+rom:7fef99	nopr
+rom:7fef9b	nopr
+rom:7fef9d	nopr
+rom:7fef9f	nopr
+rom:7fefa1	nopr
+rom:7fefa3	nopr
+rom:7fefa5	nopr
+rom:7fefa7	nopr
+rom:7fefa9	nopr
+rom:7fefab	nopr
+rom:7fefad	nopr
+rom:7fefaf	nopr
+rom:7fefb1	nopr
+rom:7fefb3	nopr
+rom:7fefb5	nopr
+rom:7fefb7	nopr
+rom:7fefb9	nopr
+rom:7fefbb	nopr
+rom:7fefbd	nopr
+rom:7fefbf	nopr
+rom:7fefc1	nopr
+rom:7fefc3	nopr
+rom:7fefc5	nopr
+rom:7fefc7	nopr
+rom:7fefc9	nopr
+rom:7fefcb	nopr
+rom:7fefcd	nopr
+rom:7fefcf	nopr
+rom:7fefd1	nopr
+rom:7fefd3	nopr
+rom:7fefd5	nopr
+rom:7fefd7	nopr
+rom:7fefd9	nopr
+rom:7fefdb	nopr
+rom:7fefdd	nopr
+rom:7fefdf	nopr
+rom:7fefe1	nopr
+rom:7fefe3	nopr
+rom:7fefe5	nopr
+rom:7fefe7	nopr
+rom:7fefe9	nopr
+rom:7fefeb	nopr
+rom:7fefed	nopr
+rom:7fefef	nopr
+rom:7feff1	nopr
+rom:7feff3	nopr
+rom:7feff5	nopr
+rom:7feff7	nopr
+rom:7feff9	nopr
+rom:7feffb	nopr
+rom:7feffd	nopr
+rom:7fefff	nopr
+rom:7ff001	nopr
+rom:7ff003	nopr
+rom:7ff005	nopr
+rom:7ff007	nopr
+rom:7ff009	nopr
+rom:7ff00b	nopr
+rom:7ff00d	nopr
+rom:7ff00f	nopr
+rom:7ff011	nopr
+rom:7ff013	nopr
+rom:7ff015	nopr
+rom:7ff017	nopr
+rom:7ff019	nopr
+rom:7ff01b	nopr
+rom:7ff01d	nopr
+rom:7ff01f	nopr
+rom:7ff021	nopr
+rom:7ff023	nopr
+rom:7ff025	nopr
+rom:7ff027	nopr
+rom:7ff029	nopr
+rom:7ff02b	nopr
+rom:7ff02d	nopr
+rom:7ff02f	nopr
+rom:7ff031	nopr
+rom:7ff033	nopr
+rom:7ff035	nopr
+rom:7ff037	nopr
+rom:7ff039	nopr
+rom:7ff03b	nopr
+rom:7ff03d	nopr
+rom:7ff03f	nopr
+rom:7ff041	nopr
+rom:7ff043	nopr
+rom:7ff045	nopr
+rom:7ff047	nopr
+rom:7ff049	nopr
+rom:7ff04b	nopr
+rom:7ff04d	nopr
+rom:7ff04f	nopr
+rom:7ff051	nopr
+rom:7ff053	nopr
+rom:7ff055	nopr
+rom:7ff057	nopr
+rom:7ff059	nopr
+rom:7ff05b	nopr
+rom:7ff05d	nopr
+rom:7ff05f	nopr
+rom:7ff061	nopr
+rom:7ff063	nopr
+rom:7ff065	nopr
+rom:7ff067	nopr
+rom:7ff069	nopr
+rom:7ff06b	nopr
+rom:7ff06d	nopr
+rom:7ff06f	nopr
+rom:7ff071	nopr
+rom:7ff073	nopr
+rom:7ff075	nopr
+rom:7ff077	nopr
+rom:7ff079	nopr
+rom:7ff07b	nopr
+rom:7ff07d	nopr
+rom:7ff07f	nopr
+rom:7ff081	nopr
+rom:7ff083	nopr
+rom:7ff085	nopr
+rom:7ff087	nopr
+rom:7ff089	nopr
+rom:7ff08b	nopr
+rom:7ff08d	nopr
+rom:7ff08f	nopr
+rom:7ff091	nopr
+rom:7ff093	nopr
+rom:7ff095	nopr
+rom:7ff097	nopr
+rom:7ff099	nopr
+rom:7ff09b	nopr
+rom:7ff09d	nopr
+rom:7ff09f	nopr
+rom:7ff0a1	nopr
+rom:7ff0a3	nopr
+rom:7ff0a5	nopr
+rom:7ff0a7	nopr
+rom:7ff0a9	nopr
+rom:7ff0ab	nopr
+rom:7ff0ad	nopr
+rom:7ff0af	nopr
+rom:7ff0b1	nopr
+rom:7ff0b3	nopr
+rom:7ff0b5	nopr
+rom:7ff0b7	nopr
+rom:7ff0b9	nopr
+rom:7ff0bb	nopr
+rom:7ff0bd	nopr
+rom:7ff0bf	nopr
+rom:7ff0c1	nopr
+rom:7ff0c3	nopr
+rom:7ff0c5	nopr
+rom:7ff0c7	nopr
+rom:7ff0c9	nopr
+rom:7ff0cb	nopr
+rom:7ff0cd	nopr
+rom:7ff0cf	nopr
+rom:7ff0d1	nopr
+rom:7ff0d3	nopr
+rom:7ff0d5	nopr
+rom:7ff0d7	nopr
+rom:7ff0d9	nopr
+rom:7ff0db	nopr
+rom:7ff0dd	nopr
+rom:7ff0df	nopr
+rom:7ff0e1	nopr
+rom:7ff0e3	nopr
+rom:7ff0e5	nopr
+rom:7ff0e7	nopr
+rom:7ff0e9	nopr
+rom:7ff0eb	nopr
+rom:7ff0ed	nopr
+rom:7ff0ef	nopr
+rom:7ff0f1	nopr
+rom:7ff0f3	nopr
+rom:7ff0f5	nopr
+rom:7ff0f7	nopr
+rom:7ff0f9	nopr
+rom:7ff0fb	nopr
+rom:7ff0fd	nopr
+rom:7ff0ff	nopr
+rom:7ff101	nopr
+rom:7ff103	nopr
+rom:7ff105	nopr
+rom:7ff107	nopr
+rom:7ff109	nopr
+rom:7ff10b	nopr
+rom:7ff10d	nopr
+rom:7ff10f	nopr
+rom:7ff111	nopr
+rom:7ff113	nopr
+rom:7ff115	nopr
+rom:7ff117	nopr
+rom:7ff119	nopr
+rom:7ff11b	nopr
+rom:7ff11d	nopr
+rom:7ff11f	nopr
+rom:7ff121	nopr
+rom:7ff123	nopr
+rom:7ff125	nopr
+rom:7ff127	nopr
+rom:7ff129	nopr
+rom:7ff12b	nopr
+rom:7ff12d	nopr
+rom:7ff12f	nopr
+rom:7ff131	nopr
+rom:7ff133	nopr
+rom:7ff135	nopr
+rom:7ff137	nopr
+rom:7ff139	nopr
+rom:7ff13b	nopr
+rom:7ff13d	nopr
+rom:7ff13f	nopr
+rom:7ff141	nopr
+rom:7ff143	nopr
+rom:7ff145	nopr
+rom:7ff147	nopr
+rom:7ff149	nopr
+rom:7ff14b	nopr
+rom:7ff14d	nopr
+rom:7ff14f	nopr
+rom:7ff151	nopr
+rom:7ff153	nopr
+rom:7ff155	nopr
+rom:7ff157	nopr
+rom:7ff159	nopr
+rom:7ff15b	nopr
+rom:7ff15d	nopr
+rom:7ff15f	nopr
+rom:7ff161	nopr
+rom:7ff163	nopr
+rom:7ff165	nopr
+rom:7ff167	nopr
+rom:7ff169	nopr
+rom:7ff16b	nopr
+rom:7ff16d	nopr
+rom:7ff16f	nopr
+rom:7ff171	nopr
+rom:7ff173	nopr
+rom:7ff175	nopr
+rom:7ff177	nopr
+rom:7ff179	nopr
+rom:7ff17b	nopr
+rom:7ff17d	nopr
+rom:7ff17f	nopr
+rom:7ff181	nopr
+rom:7ff183	nopr
+rom:7ff185	nopr
+rom:7ff187	nopr
+rom:7ff189	nopr
+rom:7ff18b	nopr
+rom:7ff18d	nopr
+rom:7ff18f	nopr
+rom:7ff191	nopr
+rom:7ff193	nopr
+rom:7ff195	nopr
+rom:7ff197	nopr
+rom:7ff199	nopr
+rom:7ff19b	nopr
+rom:7ff19d	nopr
+rom:7ff19f	nopr
+rom:7ff1a1	nopr
+rom:7ff1a3	nopr
+rom:7ff1a5	nopr
+rom:7ff1a7	nopr
+rom:7ff1a9	nopr
+rom:7ff1ab	nopr
+rom:7ff1ad	nopr
+rom:7ff1af	nopr
+rom:7ff1b1	nopr
+rom:7ff1b3	nopr
+rom:7ff1b5	nopr
+rom:7ff1b7	nopr
+rom:7ff1b9	nopr
+rom:7ff1bb	nopr
+rom:7ff1bd	nopr
+rom:7ff1bf	nopr
+rom:7ff1c1	nopr
+rom:7ff1c3	nopr
+rom:7ff1c5	nopr
+rom:7ff1c7	nopr
+rom:7ff1c9	nopr
+rom:7ff1cb	nopr
+rom:7ff1cd	nopr
+rom:7ff1cf	nopr
+rom:7ff1d1	nopr
+rom:7ff1d3	nopr
+rom:7ff1d5	nopr
+rom:7ff1d7	nopr
+rom:7ff1d9	nopr
+rom:7ff1db	nopr
+rom:7ff1dd	nopr
+rom:7ff1df	nopr
+rom:7ff1e1	nopr
+rom:7ff1e3	nopr
+rom:7ff1e5	nopr
+rom:7ff1e7	nopr
+rom:7ff1e9	nopr
+rom:7ff1eb	nopr
+rom:7ff1ed	nopr
+rom:7ff1ef	nopr
+rom:7ff1f1	nopr
+rom:7ff1f3	nopr
+rom:7ff1f5	nopr
+rom:7ff1f7	nopr
+rom:7ff1f9	nopr
+rom:7ff1fb	nopr
+rom:7ff1fd	nopr
+rom:7ff1ff	nopr
+rom:7ff201	nopr
+rom:7ff203	nopr
+rom:7ff205	nopr
+rom:7ff207	nopr
+rom:7ff209	nopr
+rom:7ff20b	nopr
+rom:7ff20d	nopr
+rom:7ff20f	nopr
+rom:7ff211	nopr
+rom:7ff213	nopr
+rom:7ff215	nopr
+rom:7ff217	nopr
+rom:7ff219	nopr
+rom:7ff21b	nopr
+rom:7ff21d	nopr
+rom:7ff21f	nopr
+rom:7ff221	nopr
+rom:7ff223	nopr
+rom:7ff225	nopr
+rom:7ff227	nopr
+rom:7ff229	nopr
+rom:7ff22b	nopr
+rom:7ff22d	nopr
+rom:7ff22f	nopr
+rom:7ff231	nopr
+rom:7ff233	nopr
+rom:7ff235	nopr
+rom:7ff237	nopr
+rom:7ff239	nopr
+rom:7ff23b	nopr
+rom:7ff23d	nopr
+rom:7ff23f	nopr
+rom:7ff241	nopr
+rom:7ff243	nopr
+rom:7ff245	nopr
+rom:7ff247	nopr
+rom:7ff249	nopr
+rom:7ff24b	nopr
+rom:7ff24d	nopr
+rom:7ff24f	nopr
+rom:7ff251	nopr
+rom:7ff253	nopr
+rom:7ff255	nopr
+rom:7ff257	nopr
+rom:7ff259	nopr
+rom:7ff25b	nopr
+rom:7ff25d	nopr
+rom:7ff25f	nopr
+rom:7ff261	nopr
+rom:7ff263	nopr
+rom:7ff265	nopr
+rom:7ff267	nopr
+rom:7ff269	nopr
+rom:7ff26b	nopr
+rom:7ff26d	nopr
+rom:7ff26f	nopr
+rom:7ff271	nopr
+rom:7ff273	nopr
+rom:7ff275	nopr
+rom:7ff277	nopr
+rom:7ff279	nopr
+rom:7ff27b	nopr
+rom:7ff27d	nopr
+rom:7ff27f	nopr
+rom:7ff281	nopr
+rom:7ff283	nopr
+rom:7ff285	nopr
+rom:7ff287	nopr
+rom:7ff289	nopr
+rom:7ff28b	nopr
+rom:7ff28d	nopr
+rom:7ff28f	nopr
+rom:7ff291	nopr
+rom:7ff293	nopr
+rom:7ff295	nopr
+rom:7ff297	nopr
+rom:7ff299	nopr
+rom:7ff29b	nopr
+rom:7ff29d	nopr
+rom:7ff29f	nopr
+rom:7ff2a1	nopr
+rom:7ff2a3	nopr
+rom:7ff2a5	nopr
+rom:7ff2a7	nopr
+rom:7ff2a9	nopr
+rom:7ff2ab	nopr
+rom:7ff2ad	nopr
+rom:7ff2af	nopr
+rom:7ff2b1	nopr
+rom:7ff2b3	nopr
+rom:7ff2b5	nopr
+rom:7ff2b7	nopr
+rom:7ff2b9	nopr
+rom:7ff2bb	nopr
+rom:7ff2bd	nopr
+rom:7ff2bf	nopr
+rom:7ff2c1	nopr
+rom:7ff2c3	nopr
+rom:7ff2c5	nopr
+rom:7ff2c7	nopr
+rom:7ff2c9	nopr
+rom:7ff2cb	nopr
+rom:7ff2cd	nopr
+rom:7ff2cf	nopr
+rom:7ff2d1	nopr
+rom:7ff2d3	nopr
+rom:7ff2d5	nopr
+rom:7ff2d7	nopr
+rom:7ff2d9	nopr
+rom:7ff2db	nopr
+rom:7ff2dd	nopr
+rom:7ff2df	nopr
+rom:7ff2e1	nopr
+rom:7ff2e3	nopr
+rom:7ff2e5	nopr
+rom:7ff2e7	nopr
+rom:7ff2e9	nopr
+rom:7ff2eb	nopr
+rom:7ff2ed	nopr
+rom:7ff2ef	nopr
+rom:7ff2f1	nopr
+rom:7ff2f3	nopr
+rom:7ff2f5	nopr
+rom:7ff2f7	nopr
+rom:7ff2f9	nopr
+rom:7ff2fb	nopr
+rom:7ff2fd	nopr
+rom:7ff2ff	nopr
+rom:7ff301	nopr
+rom:7ff303	nopr
+rom:7ff305	nopr
+rom:7ff307	nopr
+rom:7ff309	nopr
+rom:7ff30b	nopr
+rom:7ff30d	nopr
+rom:7ff30f	nopr
+rom:7ff311	nopr
+rom:7ff313	nopr
+rom:7ff315	nopr
+rom:7ff317	nopr
+rom:7ff319	nopr
+rom:7ff31b	nopr
+rom:7ff31d	nopr
+rom:7ff31f	nopr
+rom:7ff321	nopr
+rom:7ff323	nopr
+rom:7ff325	nopr
+rom:7ff327	nopr
+rom:7ff329	nopr
+rom:7ff32b	nopr
+rom:7ff32d	nopr
+rom:7ff32f	nopr
+rom:7ff331	nopr
+rom:7ff333	nopr
+rom:7ff335	nopr
+rom:7ff337	nopr
+rom:7ff339	nopr
+rom:7ff33b	nopr
+rom:7ff33d	nopr
+rom:7ff33f	nopr
+rom:7ff341	nopr
+rom:7ff343	nopr
+rom:7ff345	nopr
+rom:7ff347	nopr
+rom:7ff349	nopr
+rom:7ff34b	nopr
+rom:7ff34d	nopr
+rom:7ff34f	nopr
+rom:7ff351	nopr
+rom:7ff353	nopr
+rom:7ff355	nopr
+rom:7ff357	nopr
+rom:7ff359	nopr
+rom:7ff35b	nopr
+rom:7ff35d	nopr
+rom:7ff35f	nopr
+rom:7ff361	nopr
+rom:7ff363	nopr
+rom:7ff365	nopr
+rom:7ff367	nopr
+rom:7ff369	nopr
+rom:7ff36b	nopr
+rom:7ff36d	nopr
+rom:7ff36f	nopr
+rom:7ff371	nopr
+rom:7ff373	nopr
+rom:7ff375	nopr
+rom:7ff377	nopr
+rom:7ff379	nopr
+rom:7ff37b	nopr
+rom:7ff37d	nopr
+rom:7ff37f	nopr
+rom:7ff381	nopr
+rom:7ff383	nopr
+rom:7ff385	nopr
+rom:7ff387	nopr
+rom:7ff389	nopr
+rom:7ff38b	nopr
+rom:7ff38d	nopr
+rom:7ff38f	nopr
+rom:7ff391	nopr
+rom:7ff393	nopr
+rom:7ff395	nopr
+rom:7ff397	nopr
+rom:7ff399	nopr
+rom:7ff39b	nopr
+rom:7ff39d	nopr
+rom:7ff39f	nopr
+rom:7ff3a1	nopr
+rom:7ff3a3	nopr
+rom:7ff3a5	nopr
+rom:7ff3a7	nopr
+rom:7ff3a9	nopr
+rom:7ff3ab	nopr
+rom:7ff3ad	nopr
+rom:7ff3af	nopr
+rom:7ff3b1	nopr
+rom:7ff3b3	nopr
+rom:7ff3b5	nopr
+rom:7ff3b7	nopr
+rom:7ff3b9	nopr
+rom:7ff3bb	nopr
+rom:7ff3bd	nopr
+rom:7ff3bf	nopr
+rom:7ff3c1	nopr
+rom:7ff3c3	nopr
+rom:7ff3c5	nopr
+rom:7ff3c7	nopr
+rom:7ff3c9	nopr
+rom:7ff3cb	nopr
+rom:7ff3cd	nopr
+rom:7ff3cf	nopr
+rom:7ff3d1	nopr
+rom:7ff3d3	nopr
+rom:7ff3d5	nopr
+rom:7ff3d7	nopr
+rom:7ff3d9	nopr
+rom:7ff3db	nopr
+rom:7ff3dd	nopr
+rom:7ff3df	nopr
+rom:7ff3e1	nopr
+rom:7ff3e3	nopr
+rom:7ff3e5	nopr
+rom:7ff3e7	nopr
+rom:7ff3e9	nopr
+rom:7ff3eb	nopr
+rom:7ff3ed	nopr
+rom:7ff3ef	nopr
+rom:7ff3f1	nopr
+rom:7ff3f3	nopr
+rom:7ff3f5	nopr
+rom:7ff3f7	nopr
+rom:7ff3f9	nopr
+rom:7ff3fb	nopr
+rom:7ff3fd	nopr
+rom:7ff3ff	nopr
+rom:7ff401	nopr
+rom:7ff403	nopr
+rom:7ff405	nopr
+rom:7ff407	nopr
+rom:7ff409	nopr
+rom:7ff40b	nopr
+rom:7ff40d	nopr
+rom:7ff40f	nopr
+rom:7ff411	nopr
+rom:7ff413	nopr
+rom:7ff415	nopr
+rom:7ff417	nopr
+rom:7ff419	nopr
+rom:7ff41b	nopr
+rom:7ff41d	nopr
+rom:7ff41f	nopr
+rom:7ff421	nopr
+rom:7ff423	nopr
+rom:7ff425	nopr
+rom:7ff427	nopr
+rom:7ff429	nopr
+rom:7ff42b	nopr
+rom:7ff42d	nopr
+rom:7ff42f	nopr
+rom:7ff431	nopr
+rom:7ff433	nopr
+rom:7ff435	nopr
+rom:7ff437	nopr
+rom:7ff439	nopr
+rom:7ff43b	nopr
+rom:7ff43d	nopr
+rom:7ff43f	nopr
+rom:7ff441	nopr
+rom:7ff443	nopr
+rom:7ff445	nopr
+rom:7ff447	nopr
+rom:7ff449	nopr
+rom:7ff44b	nopr
+rom:7ff44d	nopr
+rom:7ff44f	nopr
+rom:7ff451	nopr
+rom:7ff453	nopr
+rom:7ff455	nopr
+rom:7ff457	nopr
+rom:7ff459	nopr
+rom:7ff45b	nopr
+rom:7ff45d	nopr
+rom:7ff45f	nopr
+rom:7ff461	nopr
+rom:7ff463	nopr
+rom:7ff465	nopr
+rom:7ff467	nopr
+rom:7ff469	nopr
+rom:7ff46b	nopr
+rom:7ff46d	nopr
+rom:7ff46f	nopr
+rom:7ff471	nopr
+rom:7ff473	nopr
+rom:7ff475	nopr
+rom:7ff477	nopr
+rom:7ff479	nopr
+rom:7ff47b	nopr
+rom:7ff47d	nopr
+rom:7ff47f	nopr
+rom:7ff481	nopr
+rom:7ff483	nopr
+rom:7ff485	nopr
+rom:7ff487	nopr
+rom:7ff489	nopr
+rom:7ff48b	nopr
+rom:7ff48d	nopr
+rom:7ff48f	nopr
+rom:7ff491	nopr
+rom:7ff493	nopr
+rom:7ff495	nopr
+rom:7ff497	nopr
+rom:7ff499	nopr
+rom:7ff49b	nopr
+rom:7ff49d	nopr
+rom:7ff49f	nopr
+rom:7ff4a1	nopr
+rom:7ff4a3	nopr
+rom:7ff4a5	nopr
+rom:7ff4a7	nopr
+rom:7ff4a9	nopr
+rom:7ff4ab	nopr
+rom:7ff4ad	nopr
+rom:7ff4af	nopr
+rom:7ff4b1	nopr
+rom:7ff4b3	nopr
+rom:7ff4b5	nopr
+rom:7ff4b7	nopr
+rom:7ff4b9	nopr
+rom:7ff4bb	nopr
+rom:7ff4bd	nopr
+rom:7ff4bf	nopr
+rom:7ff4c1	nopr
+rom:7ff4c3	nopr
+rom:7ff4c5	nopr
+rom:7ff4c7	nopr
+rom:7ff4c9	nopr
+rom:7ff4cb	nopr
+rom:7ff4cd	nopr
+rom:7ff4cf	nopr
+rom:7ff4d1	nopr
+rom:7ff4d3	nopr
+rom:7ff4d5	nopr
+rom:7ff4d7	nopr
+rom:7ff4d9	nopr
+rom:7ff4db	nopr
+rom:7ff4dd	nopr
+rom:7ff4df	nopr
+rom:7ff4e1	nopr
+rom:7ff4e3	nopr
+rom:7ff4e5	nopr
+rom:7ff4e7	nopr
+rom:7ff4e9	nopr
+rom:7ff4eb	nopr
+rom:7ff4ed	nopr
+rom:7ff4ef	nopr
+rom:7ff4f1	nopr
+rom:7ff4f3	nopr
+rom:7ff4f5	nopr
+rom:7ff4f7	nopr
+rom:7ff4f9	nopr
+rom:7ff4fb	nopr
+rom:7ff4fd	nopr
+rom:7ff4ff	nopr
+rom:7ff501	nopr
+rom:7ff503	nopr
+rom:7ff505	nopr
+rom:7ff507	nopr
+rom:7ff509	nopr
+rom:7ff50b	nopr
+rom:7ff50d	nopr
+rom:7ff50f	nopr
+rom:7ff511	nopr
+rom:7ff513	nopr
+rom:7ff515	nopr
+rom:7ff517	nopr
+rom:7ff519	nopr
+rom:7ff51b	nopr
+rom:7ff51d	nopr
+rom:7ff51f	nopr
+rom:7ff521	nopr
+rom:7ff523	nopr
+rom:7ff525	nopr
+rom:7ff527	nopr
+rom:7ff529	nopr
+rom:7ff52b	nopr
+rom:7ff52d	nopr
+rom:7ff52f	nopr
+rom:7ff531	nopr
+rom:7ff533	nopr
+rom:7ff535	nopr
+rom:7ff537	nopr
+rom:7ff539	nopr
+rom:7ff53b	nopr
+rom:7ff53d	nopr
+rom:7ff53f	nopr
+rom:7ff541	nopr
+rom:7ff543	nopr
+rom:7ff545	nopr
+rom:7ff547	nopr
+rom:7ff549	nopr
+rom:7ff54b	nopr
+rom:7ff54d	nopr
+rom:7ff54f	nopr
+rom:7ff551	nopr
+rom:7ff553	nopr
+rom:7ff555	nopr
+rom:7ff557	nopr
+rom:7ff559	nopr
+rom:7ff55b	nopr
+rom:7ff55d	nopr
+rom:7ff55f	nopr
+rom:7ff561	nopr
+rom:7ff563	nopr
+rom:7ff565	nopr
+rom:7ff567	nopr
+rom:7ff569	nopr
+rom:7ff56b	nopr
+rom:7ff56d	nopr
+rom:7ff56f	nopr
+rom:7ff571	nopr
+rom:7ff573	nopr
+rom:7ff575	nopr
+rom:7ff577	nopr
+rom:7ff579	nopr
+rom:7ff57b	nopr
+rom:7ff57d	nopr
+rom:7ff57f	nopr
+rom:7ff581	nopr
+rom:7ff583	nopr
+rom:7ff585	nopr
+rom:7ff587	nopr
+rom:7ff589	nopr
+rom:7ff58b	nopr
+rom:7ff58d	nopr
+rom:7ff58f	nopr
+rom:7ff591	nopr
+rom:7ff593	nopr
+rom:7ff595	nopr
+rom:7ff597	nopr
+rom:7ff599	nopr
+rom:7ff59b	nopr
+rom:7ff59d	nopr
+rom:7ff59f	nopr
+rom:7ff5a1	nopr
+rom:7ff5a3	nopr
+rom:7ff5a5	nopr
+rom:7ff5a7	nopr
+rom:7ff5a9	nopr
+rom:7ff5ab	nopr
+rom:7ff5ad	nopr
+rom:7ff5af	nopr
+rom:7ff5b1	nopr
+rom:7ff5b3	nopr
+rom:7ff5b5	nopr
+rom:7ff5b7	nopr
+rom:7ff5b9	nopr
+rom:7ff5bb	nopr
+rom:7ff5bd	nopr
+rom:7ff5bf	nopr
+rom:7ff5c1	nopr
+rom:7ff5c3	nopr
+rom:7ff5c5	nopr
+rom:7ff5c7	nopr
+rom:7ff5c9	nopr
+rom:7ff5cb	nopr
+rom:7ff5cd	nopr
+rom:7ff5cf	nopr
+rom:7ff5d1	nopr
+rom:7ff5d3	nopr
+rom:7ff5d5	nopr
+rom:7ff5d7	nopr
+rom:7ff5d9	nopr
+rom:7ff5db	nopr
+rom:7ff5dd	nopr
+rom:7ff5df	nopr
+rom:7ff5e1	nopr
+rom:7ff5e3	nopr
+rom:7ff5e5	nopr
+rom:7ff5e7	nopr
+rom:7ff5e9	nopr
+rom:7ff5eb	nopr
+rom:7ff5ed	nopr
+rom:7ff5ef	nopr
+rom:7ff5f1	nopr
+rom:7ff5f3	nopr
+rom:7ff5f5	nopr
+rom:7ff5f7	nopr
+rom:7ff5f9	nopr
+rom:7ff5fb	nopr
+rom:7ff5fd	nopr
+rom:7ff5ff	nopr
+rom:7ff601	nopr
+rom:7ff603	nopr
+rom:7ff605	nopr
+rom:7ff607	nopr
+rom:7ff609	nopr
+rom:7ff60b	nopr
+rom:7ff60d	nopr
+rom:7ff60f	nopr
+rom:7ff611	nopr
+rom:7ff613	nopr
+rom:7ff615	nopr
+rom:7ff617	nopr
+rom:7ff619	nopr
+rom:7ff61b	nopr
+rom:7ff61d	nopr
+rom:7ff61f	nopr
+rom:7ff621	nopr
+rom:7ff623	nopr
+rom:7ff625	nopr
+rom:7ff627	nopr
+rom:7ff629	nopr
+rom:7ff62b	nopr
+rom:7ff62d	nopr
+rom:7ff62f	nopr
+rom:7ff631	nopr
+rom:7ff633	nopr
+rom:7ff635	nopr
+rom:7ff637	nopr
+rom:7ff639	nopr
+rom:7ff63b	nopr
+rom:7ff63d	nopr
+rom:7ff63f	nopr
+rom:7ff641	nopr
+rom:7ff643	nopr
+rom:7ff645	nopr
+rom:7ff647	nopr
+rom:7ff649	nopr
+rom:7ff64b	nopr
+rom:7ff64d	nopr
+rom:7ff64f	nopr
+rom:7ff651	nopr
+rom:7ff653	nopr
+rom:7ff655	nopr
+rom:7ff657	nopr
+rom:7ff659	nopr
+rom:7ff65b	nopr
+rom:7ff65d	nopr
+rom:7ff65f	nopr
+rom:7ff661	nopr
+rom:7ff663	nopr
+rom:7ff665	nopr
+rom:7ff667	nopr
+rom:7ff669	nopr
+rom:7ff66b	nopr
+rom:7ff66d	nopr
+rom:7ff66f	nopr
+rom:7ff671	nopr
+rom:7ff673	nopr
+rom:7ff675	nopr
+rom:7ff677	nopr
+rom:7ff679	nopr
+rom:7ff67b	nopr
+rom:7ff67d	nopr
+rom:7ff67f	nopr
+rom:7ff681	nopr
+rom:7ff683	nopr
+rom:7ff685	nopr
+rom:7ff687	nopr
+rom:7ff689	nopr
+rom:7ff68b	nopr
+rom:7ff68d	nopr
+rom:7ff68f	nopr
+rom:7ff691	nopr
+rom:7ff693	nopr
+rom:7ff695	nopr
+rom:7ff697	nopr
+rom:7ff699	nopr
+rom:7ff69b	nopr
+rom:7ff69d	nopr
+rom:7ff69f	nopr
+rom:7ff6a1	nopr
+rom:7ff6a3	nopr
+rom:7ff6a5	nopr
+rom:7ff6a7	nopr
+rom:7ff6a9	nopr
+rom:7ff6ab	nopr
+rom:7ff6ad	nopr
+rom:7ff6af	nopr
+rom:7ff6b1	nopr
+rom:7ff6b3	nopr
+rom:7ff6b5	nopr
+rom:7ff6b7	nopr
+rom:7ff6b9	nopr
+rom:7ff6bb	nopr
+rom:7ff6bd	nopr
+rom:7ff6bf	nopr
+rom:7ff6c1	nopr
+rom:7ff6c3	nopr
+rom:7ff6c5	nopr
+rom:7ff6c7	nopr
+rom:7ff6c9	nopr
+rom:7ff6cb	nopr
+rom:7ff6cd	nopr
+rom:7ff6cf	nopr
+rom:7ff6d1	nopr
+rom:7ff6d3	nopr
+rom:7ff6d5	nopr
+rom:7ff6d7	nopr
+rom:7ff6d9	nopr
+rom:7ff6db	nopr
+rom:7ff6dd	nopr
+rom:7ff6df	nopr
+rom:7ff6e1	nopr
+rom:7ff6e3	nopr
+rom:7ff6e5	nopr
+rom:7ff6e7	nopr
+rom:7ff6e9	nopr
+rom:7ff6eb	nopr
+rom:7ff6ed	nopr
+rom:7ff6ef	nopr
+rom:7ff6f1	nopr
+rom:7ff6f3	nopr
+rom:7ff6f5	nopr
+rom:7ff6f7	nopr
+rom:7ff6f9	nopr
+rom:7ff6fb	nopr
+rom:7ff6fd	nopr
+rom:7ff6ff	nopr
+rom:7ff701	nopr
+rom:7ff703	nopr
+rom:7ff705	nopr
+rom:7ff707	nopr
+rom:7ff709	nopr
+rom:7ff70b	nopr
+rom:7ff70d	nopr
+rom:7ff70f	nopr
+rom:7ff711	nopr
+rom:7ff713	nopr
+rom:7ff715	nopr
+rom:7ff717	nopr
+rom:7ff719	nopr
+rom:7ff71b	nopr
+rom:7ff71d	nopr
+rom:7ff71f	nopr
+rom:7ff721	nopr
+rom:7ff723	nopr
+rom:7ff725	nopr
+rom:7ff727	nopr
+rom:7ff729	nopr
+rom:7ff72b	nopr
+rom:7ff72d	nopr
+rom:7ff72f	nopr
+rom:7ff731	nopr
+rom:7ff733	nopr
+rom:7ff735	nopr
+rom:7ff737	nopr
+rom:7ff739	nopr
+rom:7ff73b	nopr
+rom:7ff73d	nopr
+rom:7ff73f	nopr
+rom:7ff741	nopr
+rom:7ff743	nopr
+rom:7ff745	nopr
+rom:7ff747	nopr
+rom:7ff749	nopr
+rom:7ff74b	nopr
+rom:7ff74d	nopr
+rom:7ff74f	nopr
+rom:7ff751	nopr
+rom:7ff753	nopr
+rom:7ff755	nopr
+rom:7ff757	nopr
+rom:7ff759	nopr
+rom:7ff75b	nopr
+rom:7ff75d	nopr
+rom:7ff75f	nopr
+rom:7ff761	nopr
+rom:7ff763	nopr
+rom:7ff765	nopr
+rom:7ff767	nopr
+rom:7ff769	nopr
+rom:7ff76b	nopr
+rom:7ff76d	nopr
+rom:7ff76f	nopr
+rom:7ff771	nopr
+rom:7ff773	nopr
+rom:7ff775	nopr
+rom:7ff777	nopr
+rom:7ff779	nopr
+rom:7ff77b	nopr
+rom:7ff77d	nopr
+rom:7ff77f	nopr
+rom:7ff781	nopr
+rom:7ff783	nopr
+rom:7ff785	nopr
+rom:7ff787	nopr
+rom:7ff789	nopr
+rom:7ff78b	nopr
+rom:7ff78d	nopr
+rom:7ff78f	nopr
+rom:7ff791	nopr
+rom:7ff793	nopr
+rom:7ff795	nopr
+rom:7ff797	nopr
+rom:7ff799	nopr
+rom:7ff79b	nopr
+rom:7ff79d	nopr
+rom:7ff79f	nopr
+rom:7ff7a1	nopr
+rom:7ff7a3	nopr
+rom:7ff7a5	nopr
+rom:7ff7a7	nopr
+rom:7ff7a9	nopr
+rom:7ff7ab	nopr
+rom:7ff7ad	nopr
+rom:7ff7af	nopr
+rom:7ff7b1	nopr
+rom:7ff7b3	nopr
+rom:7ff7b5	nopr
+rom:7ff7b7	nopr
+rom:7ff7b9	nopr
+rom:7ff7bb	nopr
+rom:7ff7bd	nopr
+rom:7ff7bf	nopr
+rom:7ff7c1	nopr
+rom:7ff7c3	nopr
+rom:7ff7c5	nopr
+rom:7ff7c7	nopr
+rom:7ff7c9	nopr
+rom:7ff7cb	nopr
+rom:7ff7cd	nopr
+rom:7ff7cf	nopr
+rom:7ff7d1	nopr
+rom:7ff7d3	nopr
+rom:7ff7d5	nopr
+rom:7ff7d7	nopr
+rom:7ff7d9	nopr
+rom:7ff7db	nopr
+rom:7ff7dd	nopr
+rom:7ff7df	nopr
+rom:7ff7e1	nopr
+rom:7ff7e3	nopr
+rom:7ff7e5	nopr
+rom:7ff7e7	nopr
+rom:7ff7e9	nopr
+rom:7ff7eb	nopr
+rom:7ff7ed	nopr
+rom:7ff7ef	nopr
+rom:7ff7f1	nopr
+rom:7ff7f3	nopr
+rom:7ff7f5	nopr
+rom:7ff7f7	nopr
+rom:7ff7f9	nopr
+rom:7ff7fb	nopr
+rom:7ff7fd	nopr
+rom:7ff7ff	nopr
+rom:7ff801	nopr
+rom:7ff803	nopr
+rom:7ff805	nopr
+rom:7ff807	nopr
+rom:7ff809	nopr
+rom:7ff80b	nopr
+rom:7ff80d	nopr
+rom:7ff80f	nopr
+rom:7ff811	nopr
+rom:7ff813	nopr
+rom:7ff815	nopr
+rom:7ff817	nopr
+rom:7ff819	nopr
+rom:7ff81b	nopr
+rom:7ff81d	nopr
+rom:7ff81f	nopr
+rom:7ff821	nopr
+rom:7ff823	nopr
+rom:7ff825	nopr
+rom:7ff827	nopr
+rom:7ff829	nopr
+rom:7ff82b	nopr
+rom:7ff82d	nopr
+rom:7ff82f	nopr
+rom:7ff831	nopr
+rom:7ff833	nopr
+rom:7ff835	nopr
+rom:7ff837	nopr
+rom:7ff839	nopr
+rom:7ff83b	nopr
+rom:7ff83d	nopr
+rom:7ff83f	nopr
+rom:7ff841	nopr
+rom:7ff843	nopr
+rom:7ff845	nopr
+rom:7ff847	nopr
+rom:7ff849	nopr
+rom:7ff84b	nopr
+rom:7ff84d	nopr
+rom:7ff84f	nopr
+rom:7ff851	nopr
+rom:7ff853	nopr
+rom:7ff855	nopr
+rom:7ff857	nopr
+rom:7ff859	nopr
+rom:7ff85b	nopr
+rom:7ff85d	nopr
+rom:7ff85f	nopr
+rom:7ff861	nopr
+rom:7ff863	nopr
+rom:7ff865	nopr
+rom:7ff867	nopr
+rom:7ff869	nopr
+rom:7ff86b	nopr
+rom:7ff86d	nopr
+rom:7ff86f	nopr
+rom:7ff871	nopr
+rom:7ff873	nopr
+rom:7ff875	nopr
+rom:7ff877	nopr
+rom:7ff879	nopr
+rom:7ff87b	nopr
+rom:7ff87d	nopr
+rom:7ff87f	nopr
+rom:7ff881	nopr
+rom:7ff883	nopr
+rom:7ff885	nopr
+rom:7ff887	nopr
+rom:7ff889	nopr
+rom:7ff88b	nopr
+rom:7ff88d	nopr
+rom:7ff88f	nopr
+rom:7ff891	nopr
+rom:7ff893	nopr
+rom:7ff895	nopr
+rom:7ff897	nopr
+rom:7ff899	nopr
+rom:7ff89b	nopr
+rom:7ff89d	nopr
+rom:7ff89f	nopr
+rom:7ff8a1	nopr
+rom:7ff8a3	nopr
+rom:7ff8a5	nopr
+rom:7ff8a7	nopr
+rom:7ff8a9	nopr
+rom:7ff8ab	nopr
+rom:7ff8ad	nopr
+rom:7ff8af	nopr
+rom:7ff8b1	nopr
+rom:7ff8b3	nopr
+rom:7ff8b5	nopr
+rom:7ff8b7	nopr
+rom:7ff8b9	nopr
+rom:7ff8bb	nopr
+rom:7ff8bd	nopr
+rom:7ff8bf	nopr
+rom:7ff8c1	nopr
+rom:7ff8c3	nopr
+rom:7ff8c5	nopr
+rom:7ff8c7	nopr
+rom:7ff8c9	nopr
+rom:7ff8cb	nopr
+rom:7ff8cd	nopr
+rom:7ff8cf	nopr
+rom:7ff8d1	nopr
+rom:7ff8d3	nopr
+rom:7ff8d5	nopr
+rom:7ff8d7	nopr
+rom:7ff8d9	nopr
+rom:7ff8db	nopr
+rom:7ff8dd	nopr
+rom:7ff8df	nopr
+rom:7ff8e1	nopr
+rom:7ff8e3	nopr
+rom:7ff8e5	nopr
+rom:7ff8e7	nopr
+rom:7ff8e9	nopr
+rom:7ff8eb	nopr
+rom:7ff8ed	nopr
+rom:7ff8ef	nopr
+rom:7ff8f1	nopr
+rom:7ff8f3	nopr
+rom:7ff8f5	nopr
+rom:7ff8f7	nopr
+rom:7ff8f9	nopr
+rom:7ff8fb	nopr
+rom:7ff8fd	nopr
+rom:7ff8ff	nopr
+rom:7ff901	nopr
+rom:7ff903	nopr
+rom:7ff905	nopr
+rom:7ff907	nopr
+rom:7ff909	nopr
+rom:7ff90b	nopr
+rom:7ff90d	nopr
+rom:7ff90f	nopr
+rom:7ff911	nopr
+rom:7ff913	nopr
+rom:7ff915	nopr
+rom:7ff917	nopr
+rom:7ff919	nopr
+rom:7ff91b	nopr
+rom:7ff91d	nopr
+rom:7ff91f	nopr
+rom:7ff921	nopr
+rom:7ff923	nopr
+rom:7ff925	nopr
+rom:7ff927	nopr
+rom:7ff929	nopr
+rom:7ff92b	nopr
+rom:7ff92d	nopr
+rom:7ff92f	nopr
+rom:7ff931	nopr
+rom:7ff933	nopr
+rom:7ff935	nopr
+rom:7ff937	nopr
+rom:7ff939	nopr
+rom:7ff93b	nopr
+rom:7ff93d	nopr
+rom:7ff93f	nopr
+rom:7ff941	nopr
+rom:7ff943	nopr
+rom:7ff945	nopr
+rom:7ff947	nopr
+rom:7ff949	nopr
+rom:7ff94b	nopr
+rom:7ff94d	nopr
+rom:7ff94f	nopr
+rom:7ff951	nopr
+rom:7ff953	nopr
+rom:7ff955	nopr
+rom:7ff957	nopr
+rom:7ff959	nopr
+rom:7ff95b	nopr
+rom:7ff95d	nopr
+rom:7ff95f	nopr
+rom:7ff961	nopr
+rom:7ff963	nopr
+rom:7ff965	nopr
+rom:7ff967	nopr
+rom:7ff969	nopr
+rom:7ff96b	nopr
+rom:7ff96d	nopr
+rom:7ff96f	nopr
+rom:7ff971	nopr
+rom:7ff973	nopr
+rom:7ff975	nopr
+rom:7ff977	nopr
+rom:7ff979	nopr
+rom:7ff97b	nopr
+rom:7ff97d	nopr
+rom:7ff97f	nopr
+rom:7ff981	nopr
+rom:7ff983	nopr
+rom:7ff985	nopr
+rom:7ff987	nopr
+rom:7ff989	nopr
+rom:7ff98b	nopr
+rom:7ff98d	nopr
+rom:7ff98f	nopr
+rom:7ff991	nopr
+rom:7ff993	nopr
+rom:7ff995	nopr
+rom:7ff997	nopr
+rom:7ff999	nopr
+rom:7ff99b	nopr
+rom:7ff99d	nopr
+rom:7ff99f	nopr
+rom:7ff9a1	nopr
+rom:7ff9a3	nopr
+rom:7ff9a5	nopr
+rom:7ff9a7	nopr
+rom:7ff9a9	nopr
+rom:7ff9ab	nopr
+rom:7ff9ad	nopr
+rom:7ff9af	nopr
+rom:7ff9b1	nopr
+rom:7ff9b3	nopr
+rom:7ff9b5	nopr
+rom:7ff9b7	nopr
+rom:7ff9b9	nopr
+rom:7ff9bb	nopr
+rom:7ff9bd	nopr
+rom:7ff9bf	nopr
+rom:7ff9c1	nopr
+rom:7ff9c3	nopr
+rom:7ff9c5	nopr
+rom:7ff9c7	nopr
+rom:7ff9c9	nopr
+rom:7ff9cb	nopr
+rom:7ff9cd	nopr
+rom:7ff9cf	nopr
+rom:7ff9d1	nopr
+rom:7ff9d3	nopr
+rom:7ff9d5	nopr
+rom:7ff9d7	nopr
+rom:7ff9d9	nopr
+rom:7ff9db	nopr
+rom:7ff9dd	nopr
+rom:7ff9df	nopr
+rom:7ff9e1	nopr
+rom:7ff9e3	nopr
+rom:7ff9e5	nopr
+rom:7ff9e7	nopr
+rom:7ff9e9	nopr
+rom:7ff9eb	nopr
+rom:7ff9ed	nopr
+rom:7ff9ef	nopr
+rom:7ff9f1	nopr
+rom:7ff9f3	nopr
+rom:7ff9f5	nopr
+rom:7ff9f7	nopr
+rom:7ff9f9	nopr
+rom:7ff9fb	nopr
+rom:7ff9fd	nopr
+rom:7ff9ff	nopr
+rom:7ffa01	nopr
+rom:7ffa03	nopr
+rom:7ffa05	nopr
+rom:7ffa07	nopr
+rom:7ffa09	nopr
+rom:7ffa0b	nopr
+rom:7ffa0d	nopr
+rom:7ffa0f	nopr
+rom:7ffa11	nopr
+rom:7ffa13	nopr
+rom:7ffa15	nopr
+rom:7ffa17	nopr
+rom:7ffa19	nopr
+rom:7ffa1b	nopr
+rom:7ffa1d	nopr
+rom:7ffa1f	nopr
+rom:7ffa21	nopr
+rom:7ffa23	nopr
+rom:7ffa25	nopr
+rom:7ffa27	nopr
+rom:7ffa29	nopr
+rom:7ffa2b	nopr
+rom:7ffa2d	nopr
+rom:7ffa2f	nopr
+rom:7ffa31	nopr
+rom:7ffa33	nopr
+rom:7ffa35	nopr
+rom:7ffa37	nopr
+rom:7ffa39	nopr
+rom:7ffa3b	nopr
+rom:7ffa3d	nopr
+rom:7ffa3f	nopr
+rom:7ffa41	nopr
+rom:7ffa43	nopr
+rom:7ffa45	nopr
+rom:7ffa47	nopr
+rom:7ffa49	nopr
+rom:7ffa4b	nopr
+rom:7ffa4d	nopr
+rom:7ffa4f	nopr
+rom:7ffa51	nopr
+rom:7ffa53	nopr
+rom:7ffa55	nopr
+rom:7ffa57	nopr
+rom:7ffa59	nopr
+rom:7ffa5b	nopr
+rom:7ffa5d	nopr
+rom:7ffa5f	nopr
+rom:7ffa61	nopr
+rom:7ffa63	nopr
+rom:7ffa65	nopr
+rom:7ffa67	nopr
+rom:7ffa69	nopr
+rom:7ffa6b	nopr
+rom:7ffa6d	nopr
+rom:7ffa6f	nopr
+rom:7ffa71	nopr
+rom:7ffa73	nopr
+rom:7ffa75	nopr
+rom:7ffa77	nopr
+rom:7ffa79	nopr
+rom:7ffa7b	nopr
+rom:7ffa7d	nopr
+rom:7ffa7f	nopr
+rom:7ffa81	nopr
+rom:7ffa83	nopr
+rom:7ffa85	nopr
+rom:7ffa87	nopr
+rom:7ffa89	nopr
+rom:7ffa8b	nopr
+rom:7ffa8d	nopr
+rom:7ffa8f	nopr
+rom:7ffa91	nopr
+rom:7ffa93	nopr
+rom:7ffa95	nopr
+rom:7ffa97	nopr
+rom:7ffa99	nopr
+rom:7ffa9b	nopr
+rom:7ffa9d	nopr
+rom:7ffa9f	nopr
+rom:7ffaa1	nopr
+rom:7ffaa3	nopr
+rom:7ffaa5	nopr
+rom:7ffaa7	nopr
+rom:7ffaa9	nopr
+rom:7ffaab	nopr
+rom:7ffaad	nopr
+rom:7ffaaf	nopr
+rom:7ffab1	nopr
+rom:7ffab3	nopr
+rom:7ffab5	nopr
+rom:7ffab7	nopr
+rom:7ffab9	nopr
+rom:7ffabb	nopr
+rom:7ffabd	nopr
+rom:7ffabf	nopr
+rom:7ffac1	nopr
+rom:7ffac3	nopr
+rom:7ffac5	nopr
+rom:7ffac7	nopr
+rom:7ffac9	nopr
+rom:7ffacb	nopr
+rom:7ffacd	nopr
+rom:7ffacf	nopr
+rom:7ffad1	nopr
+rom:7ffad3	nopr
+rom:7ffad5	nopr
+rom:7ffad7	nopr
+rom:7ffad9	nopr
+rom:7ffadb	nopr
+rom:7ffadd	nopr
+rom:7ffadf	nopr
+rom:7ffae1	nopr
+rom:7ffae3	nopr
+rom:7ffae5	nopr
+rom:7ffae7	nopr
+rom:7ffae9	nopr
+rom:7ffaeb	nopr
+rom:7ffaed	nopr
+rom:7ffaef	nopr
+rom:7ffaf1	nopr
+rom:7ffaf3	nopr
+rom:7ffaf5	nopr
+rom:7ffaf7	nopr
+rom:7ffaf9	nopr
+rom:7ffafb	nopr
+rom:7ffafd	nopr
+rom:7ffaff	nopr
+rom:7ffb01	nopr
+rom:7ffb03	nopr
+rom:7ffb05	nopr
+rom:7ffb07	nopr
+rom:7ffb09	nopr
+rom:7ffb0b	nopr
+rom:7ffb0d	nopr
+rom:7ffb0f	nopr
+rom:7ffb11	nopr
+rom:7ffb13	nopr
+rom:7ffb15	nopr
+rom:7ffb17	nopr
+rom:7ffb19	nopr
+rom:7ffb1b	nopr
+rom:7ffb1d	nopr
+rom:7ffb1f	nopr
+rom:7ffb21	nopr
+rom:7ffb23	nopr
+rom:7ffb25	nopr
+rom:7ffb27	nopr
+rom:7ffb29	nopr
+rom:7ffb2b	nopr
+rom:7ffb2d	nopr
+rom:7ffb2f	nopr
+rom:7ffb31	nopr
+rom:7ffb33	nopr
+rom:7ffb35	nopr
+rom:7ffb37	nopr
+rom:7ffb39	nopr
+rom:7ffb3b	nopr
+rom:7ffb3d	nopr
+rom:7ffb3f	nopr
+rom:7ffb41	nopr
+rom:7ffb43	nopr
+rom:7ffb45	nopr
+rom:7ffb47	nopr
+rom:7ffb49	nopr
+rom:7ffb4b	nopr
+rom:7ffb4d	nopr
+rom:7ffb4f	nopr
+rom:7ffb51	nopr
+rom:7ffb53	nopr
+rom:7ffb55	nopr
+rom:7ffb57	nopr
+rom:7ffb59	nopr
+rom:7ffb5b	nopr
+rom:7ffb5d	nopr
+rom:7ffb5f	nopr
+rom:7ffb61	nopr
+rom:7ffb63	nopr
+rom:7ffb65	nopr
+rom:7ffb67	nopr
+rom:7ffb69	nopr
+rom:7ffb6b	nopr
+rom:7ffb6d	nopr
+rom:7ffb6f	nopr
+rom:7ffb71	nopr
+rom:7ffb73	nopr
+rom:7ffb75	nopr
+rom:7ffb77	nopr
+rom:7ffb79	nopr
+rom:7ffb7b	nopr
+rom:7ffb7d	nopr
+rom:7ffb7f	nopr
+rom:7ffb81	nopr
+rom:7ffb83	nopr
+rom:7ffb85	nopr
+rom:7ffb87	nopr
+rom:7ffb89	nopr
+rom:7ffb8b	nopr
+rom:7ffb8d	nopr
+rom:7ffb8f	nopr
+rom:7ffb91	nopr
+rom:7ffb93	nopr
+rom:7ffb95	nopr
+rom:7ffb97	nopr
+rom:7ffb99	nopr
+rom:7ffb9b	nopr
+rom:7ffb9d	nopr
+rom:7ffb9f	nopr
+rom:7ffba1	nopr
+rom:7ffba3	nopr
+rom:7ffba5	nopr
+rom:7ffba7	nopr
+rom:7ffba9	nopr
+rom:7ffbab	nopr
+rom:7ffbad	nopr
+rom:7ffbaf	nopr
+rom:7ffbb1	nopr
+rom:7ffbb3	nopr
+rom:7ffbb5	nopr
+rom:7ffbb7	nopr
+rom:7ffbb9	nopr
+rom:7ffbbb	nopr
+rom:7ffbbd	nopr
+rom:7ffbbf	nopr
+rom:7ffbc1	nopr
+rom:7ffbc3	nopr
+rom:7ffbc5	nopr
+rom:7ffbc7	nopr
+rom:7ffbc9	nopr
+rom:7ffbcb	nopr
+rom:7ffbcd	nopr
+rom:7ffbcf	nopr
+rom:7ffbd1	nopr
+rom:7ffbd3	nopr
+rom:7ffbd5	nopr
+rom:7ffbd7	nopr
+rom:7ffbd9	nopr
+rom:7ffbdb	nopr
+rom:7ffbdd	nopr
+rom:7ffbdf	nopr
+rom:7ffbe1	nopr
+rom:7ffbe3	nopr
+rom:7ffbe5	nopr
+rom:7ffbe7	nopr
+rom:7ffbe9	nopr
+rom:7ffbeb	nopr
+rom:7ffbed	nopr
+rom:7ffbef	nopr
+rom:7ffbf1	nopr
+rom:7ffbf3	nopr
+rom:7ffbf5	nopr
+rom:7ffbf7	nopr
+rom:7ffbf9	nopr
+rom:7ffbfb	nopr
+rom:7ffbfd	nopr
+rom:7ffbff	nopr
+rom:7ffc01	nopr
+rom:7ffc03	nopr
+rom:7ffc05	nopr
+rom:7ffc07	nopr
+rom:7ffc09	nopr
+rom:7ffc0b	nopr
+rom:7ffc0d	nopr
+rom:7ffc0f	nopr
+rom:7ffc11	nopr
+rom:7ffc13	nopr
+rom:7ffc15	nopr
+rom:7ffc17	nopr
+rom:7ffc19	nopr
+rom:7ffc1b	nopr
+rom:7ffc1d	nopr
+rom:7ffc1f	nopr
+rom:7ffc21	nopr
+rom:7ffc23	nopr
+rom:7ffc25	nopr
+rom:7ffc27	nopr
+rom:7ffc29	nopr
+rom:7ffc2b	nopr
+rom:7ffc2d	nopr
+rom:7ffc2f	nopr
+rom:7ffc31	nopr
+rom:7ffc33	nopr
+rom:7ffc35	nopr
+rom:7ffc37	nopr
+rom:7ffc39	nopr
+rom:7ffc3b	nopr
+rom:7ffc3d	nopr
+rom:7ffc3f	nopr
+rom:7ffc41	nopr
+rom:7ffc43	nopr
+rom:7ffc45	nopr
+rom:7ffc47	nopr
+rom:7ffc49	nopr
+rom:7ffc4b	nopr
+rom:7ffc4d	nopr
+rom:7ffc4f	nopr
+rom:7ffc51	nopr
+rom:7ffc53	nopr
+rom:7ffc55	nopr
+rom:7ffc57	nopr
+rom:7ffc59	nopr
+rom:7ffc5b	nopr
+rom:7ffc5d	nopr
+rom:7ffc5f	nopr
+rom:7ffc61	nopr
+rom:7ffc63	nopr
+rom:7ffc65	nopr
+rom:7ffc67	nopr
+rom:7ffc69	nopr
+rom:7ffc6b	nopr
+rom:7ffc6d	nopr
+rom:7ffc6f	nopr
+rom:7ffc71	nopr
+rom:7ffc73	nopr
+rom:7ffc75	nopr
+rom:7ffc77	nopr
+rom:7ffc79	nopr
+rom:7ffc7b	nopr
+rom:7ffc7d	nopr
+rom:7ffc7f	nopr
+rom:7ffc81	nopr
+rom:7ffc83	nopr
+rom:7ffc85	nopr
+rom:7ffc87	nopr
+rom:7ffc89	nopr
+rom:7ffc8b	nopr
+rom:7ffc8d	nopr
+rom:7ffc8f	nopr
+rom:7ffc91	nopr
+rom:7ffc93	nopr
+rom:7ffc95	nopr
+rom:7ffc97	nopr
+rom:7ffc99	nopr
+rom:7ffc9b	nopr
+rom:7ffc9d	nopr
+rom:7ffc9f	nopr
+rom:7ffca1	nopr
+rom:7ffca3	nopr
+rom:7ffca5	nopr
+rom:7ffca7	nopr
+rom:7ffca9	nopr
+rom:7ffcab	nopr
+rom:7ffcad	nopr
+rom:7ffcaf	nopr
+rom:7ffcb1	nopr
+rom:7ffcb3	nopr
+rom:7ffcb5	nopr
+rom:7ffcb7	nopr
+rom:7ffcb9	nopr
+rom:7ffcbb	nopr
+rom:7ffcbd	nopr
+rom:7ffcbf	nopr
+rom:7ffcc1	nopr
+rom:7ffcc3	nopr
+rom:7ffcc5	nopr
+rom:7ffcc7	nopr
+rom:7ffcc9	nopr
+rom:7ffccb	nopr
+rom:7ffccd	nopr
+rom:7ffccf	nopr
+rom:7ffcd1	nopr
+rom:7ffcd3	nopr
+rom:7ffcd5	nopr
+rom:7ffcd7	nopr
+rom:7ffcd9	nopr
+rom:7ffcdb	nopr
+rom:7ffcdd	nopr
+rom:7ffcdf	nopr
+rom:7ffce1	nopr
+rom:7ffce3	nopr
+rom:7ffce5	nopr
+rom:7ffce7	nopr
+rom:7ffce9	nopr
+rom:7ffceb	nopr
+rom:7ffced	nopr
+rom:7ffcef	nopr
+rom:7ffcf1	nopr
+rom:7ffcf3	nopr
+rom:7ffcf5	nopr
+rom:7ffcf7	nopr
+rom:7ffcf9	nopr
+rom:7ffcfb	nopr
+rom:7ffcfd	nopr
+rom:7ffcff	nopr
+rom:7ffd01	nopr
+rom:7ffd03	nopr
+rom:7ffd05	nopr
+rom:7ffd07	nopr
+rom:7ffd09	nopr
+rom:7ffd0b	nopr
+rom:7ffd0d	nopr
+rom:7ffd0f	nopr
+rom:7ffd11	nopr
+rom:7ffd13	nopr
+rom:7ffd15	nopr
+rom:7ffd17	nopr
+rom:7ffd19	nopr
+rom:7ffd1b	nopr
+rom:7ffd1d	nopr
+rom:7ffd1f	nopr
+rom:7ffd21	nopr
+rom:7ffd23	nopr
+rom:7ffd25	nopr
+rom:7ffd27	nopr
+rom:7ffd29	nopr
+rom:7ffd2b	nopr
+rom:7ffd2d	nopr
+rom:7ffd2f	nopr
+rom:7ffd31	nopr
+rom:7ffd33	nopr
+rom:7ffd35	nopr
+rom:7ffd37	nopr
+rom:7ffd39	nopr
+rom:7ffd3b	nopr
+rom:7ffd3d	nopr
+rom:7ffd3f	nopr
+rom:7ffd41	nopr
+rom:7ffd43	nopr
+rom:7ffd45	nopr
+rom:7ffd47	nopr
+rom:7ffd49	nopr
+rom:7ffd4b	nopr
+rom:7ffd4d	nopr
+rom:7ffd4f	nopr
+rom:7ffd51	nopr
+rom:7ffd53	nopr
+rom:7ffd55	nopr
+rom:7ffd57	nopr
+rom:7ffd59	nopr
+rom:7ffd5b	nopr
+rom:7ffd5d	nopr
+rom:7ffd5f	nopr
+rom:7ffd61	nopr
+rom:7ffd63	nopr
+rom:7ffd65	nopr
+rom:7ffd67	nopr
+rom:7ffd69	nopr
+rom:7ffd6b	nopr
+rom:7ffd6d	nopr
+rom:7ffd6f	nopr
+rom:7ffd71	nopr
+rom:7ffd73	nopr
+rom:7ffd75	nopr
+rom:7ffd77	nopr
+rom:7ffd79	nopr
+rom:7ffd7b	nopr
+rom:7ffd7d	nopr
+rom:7ffd7f	nopr
+rom:7ffd81	nopr
+rom:7ffd83	nopr
+rom:7ffd85	nopr
+rom:7ffd87	nopr
+rom:7ffd89	nopr
+rom:7ffd8b	nopr
+rom:7ffd8d	nopr
+rom:7ffd8f	nopr
+rom:7ffd91	nopr
+rom:7ffd93	nopr
+rom:7ffd95	nopr
+rom:7ffd97	nopr
+rom:7ffd99	nopr
+rom:7ffd9b	nopr
+rom:7ffd9d	nopr
+rom:7ffd9f	nopr
+rom:7ffda1	nopr
+rom:7ffda3	nopr
+rom:7ffda5	nopr
+rom:7ffda7	nopr
+rom:7ffda9	nopr
+rom:7ffdab	nopr
+rom:7ffdad	nopr
+rom:7ffdaf	nopr
+rom:7ffdb1	nopr
+rom:7ffdb3	nopr
+rom:7ffdb5	nopr
+rom:7ffdb7	nopr
+rom:7ffdb9	nopr
+rom:7ffdbb	nopr
+rom:7ffdbd	nopr
+rom:7ffdbf	nopr
+rom:7ffdc1	nopr
+rom:7ffdc3	nopr
+rom:7ffdc5	nopr
+rom:7ffdc7	nopr
+rom:7ffdc9	nopr
+rom:7ffdcb	nopr
+rom:7ffdcd	nopr
+rom:7ffdcf	nopr
+rom:7ffdd1	nopr
+rom:7ffdd3	nopr
+rom:7ffdd5	nopr
+rom:7ffdd7	nopr
+rom:7ffdd9	nopr
+rom:7ffddb	nopr
+rom:7ffddd	nopr
+rom:7ffddf	nopr
+rom:7ffde1	nopr
+rom:7ffde3	nopr
+rom:7ffde5	nopr
+rom:7ffde7	nopr
+rom:7ffde9	nopr
+rom:7ffdeb	nopr
+rom:7ffded	nopr
+rom:7ffdef	nopr
+rom:7ffdf1	nopr
+rom:7ffdf3	nopr
+rom:7ffdf5	nopr
+rom:7ffdf7	nopr
+rom:7ffdf9	nopr
+rom:7ffdfb	nopr
+rom:7ffdfd	nopr
+rom:7ffdff	nopr
+rom:7ffe01	nopr
+rom:7ffe03	nopr
+rom:7ffe05	nopr
+rom:7ffe07	nopr
+rom:7ffe09	nopr
+rom:7ffe0b	nopr
+rom:7ffe0d	nopr
+rom:7ffe0f	nopr
+rom:7ffe11	nopr
+rom:7ffe13	nopr
+rom:7ffe15	nopr
+rom:7ffe17	nopr
+rom:7ffe19	nopr
+rom:7ffe1b	nopr
+rom:7ffe1d	nopr
+rom:7ffe1f	nopr
+rom:7ffe21	nopr
+rom:7ffe23	nopr
+rom:7ffe25	nopr
+rom:7ffe27	nopr
+rom:7ffe29	nopr
+rom:7ffe2b	nopr
+rom:7ffe2d	nopr
+rom:7ffe2f	nopr
+rom:7ffe31	nopr
+rom:7ffe33	nopr
+rom:7ffe35	nopr
+rom:7ffe37	nopr
+rom:7ffe39	nopr
+rom:7ffe3b	nopr
+rom:7ffe3d	nopr
+rom:7ffe3f	nopr
+rom:7ffe41	nopr
+rom:7ffe43	nopr
+rom:7ffe45	nopr
+rom:7ffe47	nopr
+rom:7ffe49	nopr
+rom:7ffe4b	nopr
+rom:7ffe4d	nopr
+rom:7ffe4f	nopr
+rom:7ffe51	nopr
+rom:7ffe53	nopr
+rom:7ffe55	nopr
+rom:7ffe57	nopr
+rom:7ffe59	nopr
+rom:7ffe5b	nopr
+rom:7ffe5d	nopr
+rom:7ffe5f	nopr
+rom:7ffe61	nopr
+rom:7ffe63	nopr
+rom:7ffe65	nopr
+rom:7ffe67	nopr
+rom:7ffe69	nopr
+rom:7ffe6b	nopr
+rom:7ffe6d	nopr
+rom:7ffe6f	nopr
+rom:7ffe71	nopr
+rom:7ffe73	nopr
+rom:7ffe75	nopr
+rom:7ffe77	nopr
+rom:7ffe79	nopr
+rom:7ffe7b	nopr
+rom:7ffe7d	nopr
+rom:7ffe7f	nopr
+rom:7ffe81	nopr
+rom:7ffe83	nopr
+rom:7ffe85	nopr
+rom:7ffe87	nopr
+rom:7ffe89	nopr
+rom:7ffe8b	nopr
+rom:7ffe8d	nopr
+rom:7ffe8f	nopr
+rom:7ffe91	nopr
+rom:7ffe93	nopr
+rom:7ffe95	nopr
+rom:7ffe97	nopr
+rom:7ffe99	nopr
+rom:7ffe9b	nopr
+rom:7ffe9d	nopr
+rom:7ffe9f	nopr
+rom:7ffea1	nopr
+rom:7ffea3	nopr
+rom:7ffea5	nopr
+rom:7ffea7	nopr
+rom:7ffea9	nopr
+rom:7ffeab	nopr
+rom:7ffead	nopr
+rom:7ffeaf	nopr
+rom:7ffeb1	nopr
+rom:7ffeb3	nopr
+rom:7ffeb5	nopr
+rom:7ffeb7	nopr
+rom:7ffeb9	nopr
+rom:7ffebb	nopr
+rom:7ffebd	nopr
+rom:7ffebf	nopr
+rom:7ffec1	nopr
+rom:7ffec3	nopr
+rom:7ffec5	nopr
+rom:7ffec7	nopr
+rom:7ffec9	nopr
+rom:7ffecb	nopr
+rom:7ffecd	nopr
+rom:7ffecf	nopr
+rom:7ffed1	nopr
+rom:7ffed3	nopr
+rom:7ffed5	nopr
+rom:7ffed7	nopr
+rom:7ffed9	nopr
+rom:7ffedb	nopr
+rom:7ffedd	nopr
+rom:7ffedf	nopr
+rom:7ffee1	nopr
+rom:7ffee3	nopr
+rom:7ffee5	nopr
+rom:7ffee7	nopr
+rom:7ffee9	nopr
+rom:7ffeeb	nopr
+rom:7ffeed	nopr
+rom:7ffeef	nopr
+rom:7ffef1	nopr
+rom:7ffef3	nopr
+rom:7ffef5	nopr
+rom:7ffef7	nopr
+rom:7ffef9	nopr
+rom:7ffefb	nopr
+rom:7ffefd	nopr
+rom:7ffeff	nopr
+rom:7fff01	nopr
+rom:7fff03	nopr
+rom:7fff05	nopr
+rom:7fff07	nopr
+rom:7fff09	nopr
+rom:7fff0b	nopr
+rom:7fff0d	nopr
+rom:7fff0f	nopr
+rom:7fff11	nopr
+rom:7fff13	nopr
+rom:7fff15	nopr
+rom:7fff17	nopr
+rom:7fff19	nopr
+rom:7fff1b	nopr
+rom:7fff1d	nopr
+rom:7fff1f	nopr
+rom:7fff21	nopr
+rom:7fff23	nopr
+rom:7fff25	nopr
+rom:7fff27	nopr
+rom:7fff29	nopr
+rom:7fff2b	nopr
+rom:7fff2d	nopr
+rom:7fff2f	nopr
+rom:7fff31	nopr
+rom:7fff33	nopr
+rom:7fff35	nopr
+rom:7fff37	nopr
+rom:7fff39	nopr
+rom:7fff3b	nopr
+rom:7fff3d	nopr
+rom:7fff3f	nopr
+rom:7fff41	nopr
+rom:7fff43	nopr
+rom:7fff45	nopr
+rom:7fff47	nopr
+rom:7fff49	nopr
+rom:7fff4b	nopr
+rom:7fff4d	nopr
+rom:7fff4f	nopr
+rom:7fff51	nopr
+rom:7fff53	nopr
+rom:7fff55	nopr
+rom:7fff57	nopr
+rom:7fff59	nopr
+rom:7fff5b	nopr
+rom:7fff5d	nopr
+rom:7fff5f	nopr
+rom:7fff61	nopr
+rom:7fff63	nopr
+rom:7fff65	nopr
+rom:7fff67	nopr
+rom:7fff69	nopr
+rom:7fff6b	nopr
+rom:7fff6d	nopr
+rom:7fff6f	nopr
+rom:7fff71	nopr
+rom:7fff73	nopr
+rom:7fff75	nopr
+rom:7fff77	nopr
+rom:7fff79	nopr
+rom:7fff7b	nopr
+rom:7fff7d	nopr
+rom:7fff7f	nopr
+rom:7fff81	nopr
+rom:7fff83	nopr
+rom:7fff85	nopr
+rom:7fff87	nopr
+rom:7fff89	nopr
+rom:7fff8b	nopr
+rom:7fff8d	nopr
+rom:7fff8f	nopr
+rom:7fff91	nopr
+rom:7fff93	nopr
+rom:7fff95	nopr
+rom:7fff97	nopr
+rom:7fff99	nopr
+rom:7fff9b	nopr
+rom:7fff9d	nopr
+rom:7fff9f	nopr
+rom:7fffa1	nopr
+rom:7fffa3	nopr
+rom:7fffa5	nopr
+rom:7fffa7	nopr
+rom:7fffa9	nopr
+rom:7fffab	nopr
+rom:7fffad	nopr
+rom:7fffaf	nopr
+rom:7fffb1	nopr
+rom:7fffb3	nopr
+rom:7fffb5	nopr
+rom:7fffb7	nopr
+rom:7fffb9	nopr
+rom:7fffbb	nopr
+rom:7fffbd	nopr
+rom:7fffbf	nopr
+rom:7fffc1	nopr
+rom:7fffc3	nopr
+rom:7fffc5	nopr
+rom:7fffc7	nopr
+rom:7fffc9	nopr
+rom:7fffcb	nopr
+rom:7fffcd	nopr
+rom:7fffcf	nopr
+rom:7fffd1	nopr
+rom:7fffd3	nopr
+rom:7fffd5	nopr
+rom:7fffd7	nopr
+rom:7fffd9	nopr
+rom:7fffdb	nopr
+rom:7fffdd	nopr
+rom:7fffdf	nopr
+rom:7fffe1	nopr
+rom:7fffe3	nopr
+rom:7fffe5	nopr
+rom:7fffe7	nopr
+rom:7fffe9	nopr
+rom:7fffeb	nopr
+rom:7fffed	nopr
+rom:7fffef	nopr
+rom:7ffff1	nopr
+rom:7ffff3	nopr
+rom:7ffff5	nopr
+rom:7ffff7	nopr
+rom:7ffffa	mov.b [++W12],W1
+rom:7ffffc	goto 0x7fc014
