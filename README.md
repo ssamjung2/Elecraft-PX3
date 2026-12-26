@@ -85,3 +85,6 @@ download would settle several at once. When you confirm or correct something, up
 the relevant doc's *Method and open questions* and keep the confidence markers
 honest. The Ghidra scripts under `reverse-engineering/scripts/` reproduce the
 disassembly from the HEX image.
+
+See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full REA analysis workflow (and how
+to reproduce it without REA), the verification standard, and how to submit changes.
