@@ -123,7 +123,7 @@ Reading the full Owner’s Manual, these are the PX3’s native features and whe
 | USB mass storage + real-time clock | This write-up |
 | Processor and interface map | This write-up |
 | Markers (A/B), cursors, fixed-tune mode | Not yet traced |
-| Noise blanker | Not yet traced |
+| Noise blanker | Partially traced — per-band EEPROM-backed setting (handlers `0x10728`/`0x10770`); signal-domain blanking still bench-tier |
 | Opposite-sideband nulling, calibrator signal | Not yet traced |
 | Transverter gain / invert (XV) | Not yet traced |
 | Power-switch jumper, power-on behavior | Manual only (hardware jumper) |
@@ -136,7 +136,7 @@ Still to confirm:
 
 - The byte stream on the PX3–KX3 link that fills the received-text window — confirms the decode-in-KX3 conclusion directly.
 - Which SPI bus carries the external USB host controller, and the identity of that controller.
-- The “Not yet traced” features in the inventory above: markers/cursors/fixed-tune, the noise blanker, opposite-sideband nulling and the calibrator, and transverter handling.
+- The “Not yet traced” features in the inventory above: markers/cursors/fixed-tune, the noise blanker’s signal-domain step (its per-band setting is now traced), the calibrator, and transverter handling. (Opposite-sideband nulling is now traced — see [Stored settings](04-stored-settings.md).)
 
 Most of these are reachable statically; the KX3 link format is the one that a short serial capture on connected hardware would settle fastest.
 

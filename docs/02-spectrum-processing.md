@@ -15,7 +15,7 @@ flowchart TD
     G --> H["Map to 480 columns (0x26CD6 region)<br/>REF = bottom, SCALE = range"]
     H --> I["LCD render (0x161E8)<br/>480 x 272"]
     I --> J["Waterfall (#DSM1)<br/>colour by level, scrolls down"]
-    FE["Front-end conditioning (per-band)<br/>gain 0x53E8, OSB correction 0x5384<br/>(exact pipeline position unconfirmed)"] -.-> E
+    FE["Front-end conditioning (per-band)<br/>gain 0x53E8, OSB correction 0x5384<br/>(per-frame, before transform)"] -.-> E
 ```
 
 
