@@ -125,7 +125,7 @@ Reading the full Owner’s Manual, these are the PX3’s native features and whe
 | Markers (A/B) & cursors | Traced — markers stored as **frequencies** (Marker A at `0x54CA/0x54CE`), EEPROM-backed; "MKR zero" (`0x1060A`) loads the current freq; cursor on/off `0x524E`, waterfall markers `0x5300`. Pixel-drawing is in the display routine (bench-tier). |
 | Fixed-tune mode | Not yet traced |
 | Noise blanker | Partially traced — per-band EEPROM-backed setting (handlers `0x10728`/`0x10770`); signal-domain blanking still bench-tier |
-| Opposite-sideband nulling, calibrator signal | Not yet traced |
+| Opposite-sideband nulling & calibrator | Traced — OSB per-band I/Q null (`0x26CD6`, runs per-frame before the transform); calibrator toggles flag `0x5454` and switches a hardware control bit via `0x2BA0C` (not a software tone) |
 | Transverter gain / invert (XV) | Not yet traced |
 | Power-switch jumper, power-on behavior | Manual only (hardware jumper) |
 
@@ -137,7 +137,7 @@ Still to confirm:
 
 - The byte stream on the PX3–KX3 link that fills the received-text window — confirms the decode-in-KX3 conclusion directly.
 - Which SPI bus carries the external USB host controller, and the identity of that controller.
-- The “Not yet traced” features in the inventory above: fixed-tune mode, the noise blanker’s signal-domain step (its per-band setting is now traced), the cursor/marker *pixel-drawing* (their storage and control are now traced), the calibrator, and transverter handling. (Opposite-sideband nulling is now traced — see [Stored settings](04-stored-settings.md).)
+- The genuinely still-open items: fixed-tune mode, the noise blanker’s signal-domain step (its per-band setting is traced), the cursor/marker *pixel-drawing* (storage and control are traced), the FFT window/radix, and transverter handling.
 
 Most of these are reachable statically; the KX3 link format is the one that a short serial capture on connected hardware would settle fastest.
 
