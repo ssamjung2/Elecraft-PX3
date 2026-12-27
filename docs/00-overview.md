@@ -1,6 +1,6 @@
 # 0. Overview & architecture
 
-> Part of the [PX3 firmware reverse-engineering notes](../README.md). Static analysis of firmware **01.48**; **not verified on hardware**. Confidence varies by section — each doc's *Method and open questions* is the ledger.
+> Part of the [PX3 technical analysis](../README.md). Static analysis of firmware **01.48**; **not verified on hardware**. Confidence varies by section — each doc's *Method and open questions* is the ledger.
 
 The PX3 is a panadapter and companion display for the Elecraft KX3. It takes the
 KX3's quadrature (I/Q) receive audio, computes a spectrum, and draws it — plus a

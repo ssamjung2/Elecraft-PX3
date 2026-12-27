@@ -1,6 +1,6 @@
 # PX3 firmware 01.48: USB, keyboard, and text
 
-> Part of the [PX3 firmware reverse-engineering notes](../README.md). Static analysis of firmware **01.48**; **not verified on hardware**. See *Method and open questions* at the end for what is confirmed vs. still open.
+> Part of the [PX3 technical analysis](../README.md). Static analysis of firmware **01.48**; **not verified on hardware**. See *Method and open questions* at the end for what is confirmed vs. still open.
 
 ## At a glance
 

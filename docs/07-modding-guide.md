@@ -1,6 +1,6 @@
 # 7. Modding guide
 
-> Part of the [PX3 firmware reverse-engineering notes](../README.md). Static analysis of firmware **01.48**; **not verified on hardware**. Nothing here has been flashed to a real PX3 — treat it as a researched plan, not a tested procedure, and keep a known-good image on hand.
+> Part of the [PX3 technical analysis](../README.md). Static analysis of firmware **01.48**; **not verified on hardware**. Nothing here has been flashed to a real PX3 — treat it as a researched plan, not a tested procedure, and keep a known-good image on hand.
 
 This guide pulls the other write-ups together into one question: **how would you add
 a feature to the PX3?** The short answer is that the firmware is unusually open — no

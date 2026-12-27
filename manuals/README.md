@@ -1,7 +1,7 @@
 # Reference manuals
 
 This folder holds **local copies** of Elecraft's PX3 documentation, kept for reference
-while reverse-engineering the firmware. They are Elecraft's copyrighted publications and
+while analyzing the firmware. They are Elecraft's copyrighted publications and
 are **not committed to this repository** (the PDFs are gitignored); download them from
 Elecraft:
 

@@ -1,6 +1,6 @@
 # 8. Memory map
 
-> Part of the [PX3 firmware reverse-engineering notes](../README.md). Static analysis of firmware **01.48**; **not verified on hardware**. Addresses are consolidated from the other write-ups; confidence varies and is noted per entry.
+> Part of the [PX3 technical analysis](../README.md). Static analysis of firmware **01.48**; **not verified on hardware**. Addresses are consolidated from the other write-ups; confidence varies and is noted per entry.
 
 This is the consolidated map of the PX3's three address spaces — **program flash**, **data
 RAM**, and the external **config EEPROM** — annotated with the routines and variables

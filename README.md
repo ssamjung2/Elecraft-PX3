@@ -1,6 +1,6 @@
-# Elecraft PX3 — firmware reverse engineering
+# Elecraft PX3 — technical analysis
 
-Reverse-engineering notes, documentation, and diagrams for the **Elecraft PX3**
+Technical analysis, documentation, and diagrams for the **Elecraft PX3**
 panadapter's firmware, **version 01.48** (`px3m0148.hex`). The goal is to make the
 PX3's design legible — enough that someone new can understand how it works and how a
 firmware mod or hack could be built.
@@ -43,7 +43,7 @@ A [glossary](GLOSSARY.md) explains the recurring terms (DCI, PSV, RTSP, OSB, Q15
 
 ## Status & confidence
 
-This is static reverse engineering. Treat every claim as "best reading of the
+This is static analysis. Treat every claim as "best reading of the
 disassembly," not ground truth. Each doc ends with a **Method and open questions**
 section listing exactly what is and isn't pinned down. The recurring honesty markers:
 
