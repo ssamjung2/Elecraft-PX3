@@ -14,3 +14,6 @@ px3m0148.hex
 
 # macOS
 .DS_Store
+
+# Local copies of Elecraft's copyrighted manuals — keep local, don't publish.
+manuals/*.pdf

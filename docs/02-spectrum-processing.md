@@ -74,7 +74,7 @@ This is static analysis of the 01.48 image in Ghidra (dsPIC33E), cross-checked a
 
 Still to confirm:
 
-- [ ] The transform’s radix and window function — the size looks like \~1024 and it is inlined in `0x1728E` rather than a separate routine. A search for window-coefficient tables (Hann, Hamming, Blackman constants) found none, matching the missing twiddle table, so any window is computed per frame and a plain rectangular window cannot be ruled out. The inner loop also mixes integer multiply (`mul.su`/`mul.uu`) with the float ops, which makes the radix hard to read off statically.
+- [ ] The transform’s radix and window function — the size looks like \~1024 and it is inlined in `0x1728E` rather than a separate routine. A search of the firmware for window-coefficient tables found none, and a scan for the *defining float constants* of the common windows — Hamming (`0.54`/`0.46`), Blackman (`0.42`/`0.08`) and Blackman-Harris — found none of them either; only `0.5` and `1.0` are present. That rules those windows out: if a window is applied it is a **Hann** window (`0.5·(1−cos)`, computed per frame like the twiddles), but a plain **rectangular** window (no weighting) still cannot be fully ruled out without finding the per-sample multiply inside the monolith. The inner loop also mixes integer multiply (`mul.su`/`mul.uu`) with the float ops, which makes the radix hard to read off statically.
 - [ ] The twiddle-factor table — there is none in program memory; the factors are computed on the fly (the `0x4DF6` guess is retracted)
 - [ ] The sample rate, which depends on the codec’s clock (DCI `DCICON3` is left at zero)
 - [ ] The magnitude formula and the role of the ±2848 float constant near `0x18128`

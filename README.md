@@ -101,3 +101,17 @@ This repository is dual-licensed:
 The raw `reverse-engineering/` disassembly, decompilation, and decoded binaries are a
 separate matter from either license: they are derivative works of Elecraft's firmware
 (see the copyright note above) — redistribute them at your own discretion.
+
+## References & further reading
+
+This analysis is cross-checked against Elecraft's official PX3 documentation. Those
+manuals are Elecraft's copyrighted works and are **not redistributed here** — download
+them from Elecraft:
+
+- [PX3 Owner's Manual (E740229, Rev A9)](https://ftp.elecraft.com/PX3/Manuals%20Downloads/E740229%20PX3%20Owner's%20Manual.pdf)
+- [PX3 Programmer's Reference (Rev A6)](https://ftp.elecraft.com/PX3/Manuals%20Downloads/PX3_Pgmrs_Ref_A6.pdf)
+- [PX3 Panadapter FAQ](https://ftp.elecraft.com/PX3/Manuals%20Downloads/PX3%20Panadapter%20FAQ.pdf)
+- [All PX3 manuals (Elecraft)](https://elecraft.com/pages/px3-high-performance-portable-panadapter-manuals) · [K3S/K3/KX3/KX2 Programmer's Reference](https://elecraft.com/pages/programmers-reference-manuals)
+
+Local copies can be kept in `manuals/` for reference; the PDFs there are gitignored so
+the copyrighted files stay out of the repo (see [`manuals/README.md`](manuals/README.md)).
