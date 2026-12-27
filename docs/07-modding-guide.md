@@ -89,15 +89,17 @@ a connected radio plus a logic analyzer is the faster route than more static ana
 
 **The clock, if you're thinking about a logger.** A QSO logger is a natural mod — the
 frequency/mode already arrive from the KX3, the FAT32 file-write path already exists
-(it's what config-save and screenshots use), and the firmware already has date/time
-*formatters* (`%04d-%02d-%02d`, `%02d:%02d:%02d`) and a `Set Clock` menu. The catch is
-the timestamp: the PX3's clock is a **software calendar clock**, not a hardware RTC (the
-dsPIC RTCC is unused and no RTC chip was found), so it almost certainly resets at
-power-off and would have to be re-set each session — or the log left un-timestamped and
-time added on the PC. Before building a logger, pin down three things that static
-analysis hasn't: where the clock fields live in RAM, what ticks them, and whether they
-persist (the `Set Clock` handler at `0x119CC` is the place to start, but it sits in a
-region the current disassembly didn't cover).
+(it's what config-save and screenshots use), and the firmware already keeps a usable
+clock. That clock is now fully mapped: a **software calendar clock** (not a hardware RTC —
+the dsPIC RTCC is unused and there's no RTC chip), with six fields at RAM
+`0x564C–0x5656`, a FAT-packed copy at `0x7008/0x700A`, a set/commit routine at `0x19F48`,
+and a tick/rollover routine at `0x2CBF6` driven off a general-purpose timer. It's
+EEPROM-backed (parameter offsets `0x322–0x32D`), so it **persists across power-off** and
+resumes from its last value — but it drifts behind real time by the off-duration, since
+nothing ticks while powered down. For a logger that means timestamps are usable but
+should be treated as approximate unless the operator re-sets the clock; the cleanest
+design reads the FAT-format words at `0x7008/0x700A` directly (same source the file
+timestamps use).
 
 ---
 

@@ -65,7 +65,7 @@ dsPIC over a serial bus. See [USB, keyboard & text](06-usb-keyboard-and-text.md)
 | GPIO | `0x0E12`, `0x0E50`–`0x0E66` | Front-panel switches (PORTC) and LCD control lines. |
 | USB OTG | `0x05xx` | **Unused** — USB is handled externally. |
 | NVM | `0x0728` (NVMCON), `0x072E` (NVMKEY) | Flash self-programming for updates. |
-| RTC | — (none) | **No hardware real-time clock.** The dsPIC RTCC peripheral is unused and no external RTC chip was found; a *software* calendar clock is kept in firmware (set via *Set Clock*, used for file timestamps) and likely does not survive power-off. |
+| RTC | — (none) | **No hardware real-time clock.** The dsPIC RTCC peripheral is unused and no external RTC chip was found; a *software* calendar clock is kept in firmware (fields at RAM `0x564C–0x5656`, FAT-packed at `0x7008/0x700A`), ticked off a general-purpose timer and used for file timestamps. It is EEPROM-backed, so it **persists across power-off** but drifts behind real time by the off-duration (nothing ticks while powered down). |
 
 ## Flash memory map
 

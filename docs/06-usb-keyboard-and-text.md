@@ -44,14 +44,25 @@ The mass-storage functions, all under the MSD menu, are:
 | Export macros + messages | `XportMacr` | a file |
 | Import macros + messages | `ImportMacr` | reads it back |
 
-File timestamps come from a **firmware-maintained calendar clock** (year / month /
-day / hour / minute / second), set through `MSD menu → Set Clock` (handler `0x119CC`);
-the firmware formats dates as `%.2d/%.2d/%.4d %.2d:%.2d:%.2d`. Note this is **not** the
-dsPIC's hardware RTCC peripheral — that block is never touched — and no external I²C RTC
-chip was found, so the clock is kept in software. That almost certainly means it does
-**not** survive power-off and has to be re-set each session (easy to confirm on the
-bench: set it, power-cycle, check). Its exact storage and tick source aren't pinned down
-(`0x119CC` lands in a region the saved disassembly didn't cover). The MSD must be FAT32.
+File timestamps come from a **software calendar clock** (confirmed by disassembly — it
+is **not** the dsPIC's hardware RTCC, which is never touched, and there is no external
+RTC chip). It is kept in two forms:
+
+- Six human-readable fields in RAM — year `0x564C`, month `0x564E`, day `0x5650`, hour
+  `0x5652`, minute `0x5654`, second `0x5656`.
+- A **FAT/DOS-packed** copy at `0x7008` (date) and `0x700A` (time), plus a fine-resolution
+  byte at `0x7012`. The commit routine `0x19F48` packs the fields into FAT format
+  (`(year−1980)<<9 | month<<5 | day`; `hour<<11 | min<<5 | sec/2`), which is exactly the
+  format used to timestamp files on the USB stick.
+
+`MSD menu → Set Clock` (handler `0x119CC`) edits the six fields; a tick routine
+(`0x2CBF6`) advances them with full rollover, driven off a general-purpose timer
+(`0x0114/0x0116`) and polled from the main loop rather than a dedicated 1 Hz interrupt.
+The six fields are **EEPROM-backed** (parameter-map offsets `0x322–0x32D`) and reloaded
+at config-restore, so the clock **does persist across power-off** — it resumes from its
+last saved value. But nothing ticks while the unit is off (no battery-backed RTC), so it
+comes back **behind real time by roughly the power-off duration** rather than resetting.
+The MSD must be FAT32.
 Firmware itself can also be loaded from the stick — that path is the boot loader
 (separate write-up).
 
