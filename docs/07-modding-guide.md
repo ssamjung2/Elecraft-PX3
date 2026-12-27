@@ -103,4 +103,4 @@ timestamps use).
 
 ---
 
-*Previous: [← USB, keyboard & text](06-usb-keyboard-and-text.md) · [Back to README](../README.md)*
+*Previous: [← USB, keyboard & text](06-usb-keyboard-and-text.md) · [Memory map →](08-memory-map.md) · [Back to README](../README.md)*

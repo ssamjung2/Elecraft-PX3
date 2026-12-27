@@ -24,6 +24,7 @@ New to this? Read in this order:
 6. **[Boot loader & firmware update](docs/05-boot-loader-and-update.md)** — the separate v01.17 loader, the download protocol, and the (checksum-only) integrity check.
 7. **[USB, keyboard & text](docs/06-usb-keyboard-and-text.md)** — the external USB host, the keyboard/text subsystem, and where CW/RTTY/PSK decoding actually happens.
 8. **[Modding guide](docs/07-modding-guide.md)** — how to actually build and flash a mod: hook points, the checksum, recovery, and toolchain.
+9. **[Memory map](docs/08-memory-map.md)** — consolidated map of program flash, data RAM, and the config EEPROM, annotated with every routine and variable traced so far.
 
 A [glossary](GLOSSARY.md) explains the recurring terms (DCI, PSV, RTSP, OSB, Q15, …).
 
@@ -34,7 +35,7 @@ A [glossary](GLOSSARY.md) explains the recurring terms (DCI, PSV, RTSP, OSB, Q15
 | Path | Contents |
 | --- | --- |
 | `README.md` | This page. |
-| `docs/` | The eight write-ups above, with embedded Mermaid diagrams. |
+| `docs/` | The nine write-ups above, with embedded Mermaid diagrams. |
 | `GLOSSARY.md` | Terms and abbreviations. |
 | `reverse-engineering/` | Raw working artifacts: disassembly, decompilation, the decoded EEPROM map, strings, Ghidra scripts. **See the copyright note below before publishing these.** |
 
