@@ -23,3 +23,6 @@ docs/07-modding-guide.md
 
 # Personal working notes (kept local)
 px3fwnotes.rtf
+
+# Local proof-of-concept custom firmware — keep local, do not publish.
+local-poc/
