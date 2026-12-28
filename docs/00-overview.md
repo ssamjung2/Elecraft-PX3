@@ -124,3 +124,5 @@ saves a lot of fruitless searching in the PX3 image.
 ---
 
 *Next: [Command & menu map →](01-command-and-menu-map.md) · [Back to README](../README.md)*
+
+> See also: [Shared Elecraft heritage](https://github.com/ssamjung2/Elecraft-KX3/blob/main/docs/07-elecraft-heritage.md) — the design and protocol lineage the PX3 shares with the KX3.
