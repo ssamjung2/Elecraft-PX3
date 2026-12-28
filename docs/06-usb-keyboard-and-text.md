@@ -143,4 +143,4 @@ Most of these are reachable statically; the KX3 link format is the one that a sh
 
 ---
 
-*[← 5. Boot loader & update](05-boot-loader-and-update.md) · [7. Modding guide →](07-modding-guide.md) · [README](../README.md)*
+*[← 5. Boot loader & update](05-boot-loader-and-update.md) · [README](../README.md)*

@@ -19,7 +19,7 @@ flowchart TB
         direction TB
         V["0x000000–0x000210<br/>Vectors (reset → app 0x210)"]
         APP["0x000210–0x02CDA8<br/>Application code (01.48)"]
-        FREE["0x02CDA8–~0x04FFFF<br/>Erased — free space for mods (~72 Kwords)"]
+        FREE["0x02CDA8–~0x04FFFF<br/>Erased / unused (~72 Kwords)"]
         CONST["~0x050000–0x055800<br/>Constant data / strings / tables"]
         BL["0x07FC000+<br/>Boot loader v01.17 (separate)"]
         V --> APP --> FREE --> CONST --> BL
@@ -51,7 +51,7 @@ table adds the **routines** that live in each region.
 | --- | --- |
 | `0x000000`–`0x000210` | Interrupt/reset vectors. Reset jumps to the application at `0x210`. |
 | `0x000210`–`0x02CDA8` | **Application.** Key routines below. |
-| `0x02CDA8`–~`0x04FFFF` | Erased — the free space a mod would use (see the [modding guide](07-modding-guide.md)). |
+| `0x02CDA8`–~`0x04FFFF` | Erased / unused flash. |
 | ~`0x050000`–`0x055800` | Constant data, strings, and tables (in the firmware's `low16` image the file offset equals the program address, which is how the strings were located). |
 | `0x07FC000`+ | **Boot loader v01.17** — separate program with its own flash routines; see [boot loader & update](05-boot-loader-and-update.md). |
 
@@ -132,4 +132,4 @@ item — see [Stored settings](04-stored-settings.md).
 
 ---
 
-*Previous: [← Modding guide](07-modding-guide.md) · [Back to README](../README.md)*
+*[Back to README](../README.md)*

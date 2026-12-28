@@ -17,3 +17,9 @@ px3m0148.hex
 
 # Local copies of Elecraft's copyrighted manuals — keep local, don't publish.
 manuals/*.pdf
+
+# Modding guide hidden for now (kept locally)
+docs/07-modding-guide.md
+
+# Personal working notes (kept local)
+px3fwnotes.rtf

@@ -2,8 +2,7 @@
 
 Technical analysis, documentation, and diagrams for the **Elecraft PX3**
 panadapter's firmware, **version 01.48** (`px3m0148.hex`). The goal is to make the
-PX3's design legible — enough that someone new can understand how it works and how a
-firmware mod or hack could be built.
+PX3's design legible — enough that someone new can understand how it works and how it's built.
 
 The PX3 is a 480×272 panadapter/companion display for the Elecraft KX3, built around
 a Microchip **dsPIC33EP512MU810**. Everything here was recovered by **static
@@ -23,8 +22,7 @@ New to this? Read in this order:
 5. **[Stored settings](docs/04-stored-settings.md)** — the config EEPROM, the access stack, and the decoded parameter table.
 6. **[Boot loader & firmware update](docs/05-boot-loader-and-update.md)** — the separate v01.17 loader, the download protocol, and the (checksum-only) integrity check.
 7. **[USB, keyboard & text](docs/06-usb-keyboard-and-text.md)** — the external USB host, the keyboard/text subsystem, and where CW/RTTY/PSK decoding actually happens.
-8. **[Modding guide](docs/07-modding-guide.md)** — how to actually build and flash a mod: hook points, the checksum, recovery, and toolchain.
-9. **[Memory map](docs/08-memory-map.md)** — consolidated map of program flash, data RAM, and the config EEPROM, annotated with every routine and variable traced so far.
+8. **[Memory map](docs/08-memory-map.md)** — consolidated map of program flash, data RAM, and the config EEPROM, annotated with every routine and variable traced so far.
 
 A [glossary](GLOSSARY.md) explains the recurring terms (DCI, PSV, RTSP, OSB, Q15, …).
 
@@ -35,7 +33,7 @@ A [glossary](GLOSSARY.md) explains the recurring terms (DCI, PSV, RTSP, OSB, Q15
 | Path | Contents |
 | --- | --- |
 | `README.md` | This page. |
-| `docs/` | The nine write-ups above, with embedded Mermaid diagrams. |
+| `docs/` | The eight write-ups above, with embedded Mermaid diagrams. |
 | `GLOSSARY.md` | Terms and abbreviations. |
 | `reverse-engineering/` | Raw working artifacts: disassembly, decompilation, the decoded EEPROM map, strings, Ghidra scripts. **See the copyright note below before publishing these.** |
 
@@ -57,24 +55,12 @@ the docs on purpose — they show how the analysis was validated.
 
 ---
 
-## For the impatient: can I mod it?
-
-Yes, and the firmware is unusually friendly to it:
-
-- **No digital signature.** The only check on a new image is a plain 32-bit additive checksum — integrity, not authenticity. A correctly-summed custom image is accepted.
-- **Recoverable.** The boot loader is a separate program with its own flash routines; a bad application flash is recoverable (PWR-held-at-power-on), so you're unlikely to brick it — as long as you leave the loader itself alone.
-- **Documented hook points.** The `#` command dispatcher, the menu table, and the EEPROM parameter store are all mapped — the natural places to add a feature.
-
-The [modding guide](docs/07-modding-guide.md) walks through it end to end.
-
----
-
 ## Caveats before you publish this repo
 
 Two things worth understanding if you fork or republish:
 
 - **Copyright.** The write-ups, diagrams, and the EEPROM map are original analysis — facts about how the device behaves, which reverse engineering for interoperability generally protects. The **raw disassembly and decompilation** (`reverse-engineering/listing.txt`, `decomp.c`, `aux_*.c/txt`) and the **decoded firmware binaries** (`main.bin`, `aux.bin`) are *derivative works of Elecraft's copyrighted firmware*. Publishing those publicly is legally greyer than publishing the analysis. Consider keeping `reverse-engineering/` out of the public repo (a `.gitignore` entry) and shipping only the docs, diagrams, scripts, and the parameter map — or ask Elecraft. **Do not** commit the original `px3m0148.hex` image.
-- **Not Elecraft.** This is independent, unofficial work. It is not endorsed by or affiliated with Elecraft. Firmware you build from it is yours; flashing it is at your own risk, and anything that changes on-air behavior (via the KX3) is your responsibility to keep within your license and local regulations.
+- **Not Elecraft.** This is independent, unofficial work. It is not endorsed by or affiliated with Elecraft.
 
 ---
 
