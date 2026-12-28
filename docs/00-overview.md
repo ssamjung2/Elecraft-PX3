@@ -67,6 +67,28 @@ dsPIC over a serial bus. See [USB, keyboard & text](06-usb-keyboard-and-text.md)
 | NVM | `0x0728` (NVMCON), `0x072E` (NVMKEY) | Flash self-programming for updates. |
 | RTC | — (none) | **No hardware real-time clock.** The dsPIC RTCC peripheral is unused and no external RTC chip was found; a *software* calendar clock is kept in firmware (fields at RAM `0x564C–0x5656`, FAT-packed at `0x7008/0x700A`), ticked off a general-purpose timer and used for file timestamps. It is EEPROM-backed, so it **persists across power-off** but drifts behind real time by the off-duration (nothing ticks while powered down). |
 
+## Hardware building blocks (firmware-derived)
+
+There is no public PX3 schematic, so — unlike the [KX3's schematic-confirmed IC
+inventory](https://github.com/ssamjung2/Elecraft-KX3) — the components below are **inferred from what
+the firmware demonstrably drives**. Each is backed by the register usage in the
+[Peripheral map](#peripheral-map) above; this is the same information viewed as "parts on the board"
+rather than "registers inside the dsPIC."
+
+| Component | Evidence in firmware | Role |
+| --- | --- | --- |
+| **dsPIC33EP512MU810** | the whole image; upper flash region `rom:0x7FC000–0x7FFFFF` seen as a separate aux/config block | the single control + DSP processor (no co-processor exists) |
+| **Serial config EEPROM** (I²C `0x50`) | I2C1 driver; every stored setting maps here (see [stored settings](04-stored-settings.md)) | all persistent settings + the software clock backing store |
+| **Audio codec** (on the DCI bus) | DCI register block `0x0280`+ fed with I/Q samples | digitises the KX3's I/Q RX audio into the sample stream the FFT consumes (exact codec part not named in firmware) |
+| **480×272 colour LCD + controller** | SPI + GPIO control lines (`0x0E12`, `0x0E50`–`0x0E66`) | the panadapter/waterfall display |
+| **External USB-host interface** | reached over a serial/SPI bus — the dsPIC's *own* USB module is unused (no `0x05xx` accesses) | hosts the USB keyboard (see [USB, keyboard & text](06-usb-keyboard-and-text.md)) |
+| **(no RTC chip)** | dsPIC RTCC unused; no external RTC found | timekeeping is a software calendar clock, EEPROM-backed (drifts while powered off) |
+
+So at the board level the PX3 is deliberately spare: one dsPIC doing both control and spectrum DSP, a
+codec in front of it for the I/Q, an LCD behind it, an I²C EEPROM for state, and an outboard USB-host
+part for the keyboard. Compare the KX3, which splits control and DSP across two processors — the PX3
+folds both into the single dsPIC.
+
 ## Flash memory map
 
 Program flash, as it appears in the 01.48 image. The additive update checksum
