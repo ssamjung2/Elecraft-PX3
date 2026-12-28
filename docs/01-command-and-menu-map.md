@@ -276,6 +276,35 @@ The function at `0xFA04` chooses these steps for `#MAA` and `#MBA` when no step 
 - **Macro file name:** the reference says `macros.txt`. In the firmware, both export and import use `px3macro.txt`.
 - **Firmware load command:** the reference lists `#LD`. The firmware compares against `LDM`.
 
+## The KX3 serial bridge
+
+The PX3 sits inline between the PC and the KX3: the computer's CAT software connects to the
+PX3, and the PX3 connects to the KX3. It is a **transparent bidirectional bridge** that also
+*snoops* the traffic to drive its own display.
+
+- **Two UARTs.** `U1` faces the **KX3**; `U2` faces the **host/PC** (the boot loader receives
+  firmware downloads on U2, which fixes the orientation). Small accessors wrap each port:
+  U1 read `0x2458` / write `0x2492`, U2 read `0x2480` / write `0x246A`, with `strlen`
+  (`0x24A8`) and `strncpy` (`0x24B4`) beside them.
+- **Passthrough runs in the two RX interrupts.** The U1-RX handler (`0x189D0`) forwards each
+  byte from the KX3 to the host (U1→U2); the U2-RX handler (`0x18F68`) forwards each host
+  byte to the KX3 (U2→U1). PC↔KX3 CAT traffic therefore flows through untouched.
+- **The PX3 snoops the KX3→host stream** into a buffer at `0x405C` and parses it in the
+  combined spectrum/serial routine (`0x1728E`): it splits on `;` / `|`, strips the high bit,
+  and uses an `strncmp` matcher (`0x2570`) to recognise response prefixes, then reads fixed
+  fields out of the response to update display state (RIT/XIT flags, DATA sub-mode, the
+  frequency). The field layout it reads matches the KX3 **`IF`** status response — the one
+  message carrying frequency, mode, RIT/XIT and DATA sub-mode together, which is exactly what
+  a panadapter needs from a single poll.
+- **The PX3 also polls the KX3 actively**, writing command bytes to the KX3 UART (`U1TXREG`,
+  `0x0224`) from many sites rather than relying only on snooped host traffic — consistent
+  with keeping the display live when no PC is attached. (`FI`, the KX3's "I.F. center
+  frequency" command, is documented as "intended for use with panadapters.")
+
+Having *both* firmwares is the advantage here: the PX3's parser can be read directly against
+the KX3's own CAT response formats (see the companion
+[KX3 project](https://github.com/ssamjung2/Elecraft-KX3)), so each side explains the other.
+
 ## Open questions
 
 - [ ] Export macros once on a PX3 to confirm the file is `px3macro.txt`
