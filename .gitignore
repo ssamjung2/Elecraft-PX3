@@ -26,3 +26,6 @@ px3fwnotes.rtf
 
 # Local proof-of-concept custom firmware — keep local, do not publish.
 local-poc/
+
+# Local planning/design notes (modding) — keep local.
+local-notes/
