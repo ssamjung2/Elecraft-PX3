@@ -89,3 +89,10 @@ Still to confirm:
 ---
 
 *[← 1. Command & menu map](01-command-and-menu-map.md) · [3. Service mode →](03-service-mode.md) · [README](../README.md)*
+
+> **Correction (2026-12-29 audit):** an earlier revision described the I/Q capture as
+> "DMA-assisted" via "DMA control registers 0x0820/0x0822." That is a misidentification —
+> 0x0820/0x0822 are **IEC0/IEC1 (interrupt-enable)** registers (0x0800 = IFS0, confirmed by
+> the U1RX ISR clearing IFS0<11>). The per-frame code **masks interrupts** around the DCI
+> acquisition; capture is **interrupt-driven** (DCI ISR 0x2A640 reads RXBUF0–3 directly).
+> The dsPIC's DMA controller (0x0B00 block) is **disabled/unused** firmware-wide.
